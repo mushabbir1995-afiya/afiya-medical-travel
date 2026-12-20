@@ -3,7 +3,6 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getSessionUser } from "@/lib/auth";
 import { whatsappHref } from "@/lib/config";
 import "./globals.css";
 
@@ -26,8 +25,7 @@ export const metadata: Metadata = {
     "World-class treatment in Hyderabad, fully arranged. Free treatment quotes, visa invitation letters, interpreters, and hospital coordination for international patients.",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const user = await getSessionUser();
+export default function RootLayout({ children }: LayoutProps<"/">) {
   const wa = whatsappHref();
 
   return (
@@ -36,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader whatsappHref={wa} signedIn={Boolean(user)} />
+        <SiteHeader whatsappHref={wa} />
         <div id="main" className="flex-1">
           {children}
         </div>

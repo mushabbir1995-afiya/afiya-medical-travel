@@ -9,17 +9,11 @@ const NAV = [
   { href: "/#hyderabad", label: "Why Hyderabad" },
   { href: "/#specialties", label: "Specialties" },
   { href: "/#journey", label: "How it works" },
-  { href: "/#markets", label: "Markets" },
+  { href: "/#countries", label: "Countries" },
   { href: "/#faq", label: "FAQ" },
 ];
 
-export function SiteHeader({
-  whatsappHref,
-  signedIn,
-}: {
-  whatsappHref: string;
-  signedIn: boolean;
-}) {
+export function SiteHeader({ whatsappHref }: { whatsappHref: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -38,9 +32,6 @@ export function SiteHeader({
             <WhatsAppIcon />
             WhatsApp
           </a>
-          <Link className="btn btn-outline" href={signedIn ? "/portal" : "/sign-in"}>
-            {signedIn ? "Patient portal" : "Sign in"}
-          </Link>
           <Link className="btn btn-primary" href="/quote">
             Get a free quote
           </Link>
@@ -66,9 +57,6 @@ export function SiteHeader({
             <WhatsAppIcon />
             WhatsApp
           </a>
-          <Link className="btn btn-outline" href={signedIn ? "/portal" : "/sign-in"}>
-            {signedIn ? "Patient portal" : "Sign in"}
-          </Link>
           <Link className="btn btn-primary" href="/quote">
             Get a free quote
           </Link>
