@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountrySwitch } from "@/components/CountrySwitch";
-import { VisaNotes } from "@/components/VisaNotes";
+import { CountryVisaNotes } from "@/components/CountryVisaNotes";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 import { COUNTRY_PAGES, getCountryPage } from "@/lib/country-pages";
@@ -25,9 +25,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const country = getCountryPage(slug);
   if (!country) notFound();
-  const wa = whatsappHref(
-    `Hello Afiya Medical Travel, I am writing from ${country.name} and would like a free treatment quote for care in Hyderabad.`,
-  );
+  const wa = whatsappHref();
 
   return (
     <main className="wrap page-main">
@@ -42,24 +40,31 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
         <CountrySwitch currentSlug={country.slug} />
       </div>
 
-      <section className="card mt-6 p-6">
-        <h2 className="serif text-2xl text-teal-deep">Language</h2>
-        <p className="mt-3 leading-7 text-ink-soft">{country.languageNote}</p>
-      </section>
+      <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <section className="card p-6">
+          <h2 className="block-title">Language</h2>
+          <p className="mt-3 leading-7 text-ink-soft">{country.languageNote}</p>
+        </section>
 
-      <section className="card mt-5 p-6">
-        <h2 className="serif text-2xl text-teal-deep">Travel notes</h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
-          <li>Treatment is arranged in Hyderabad. Arrival is at Rajiv Gandhi International Airport, and airport pickup can be arranged.</li>
-          <li>One companion can be planned with the stay and pickup. The Indian mission decides any attendant visa.</li>
-          <li>Share a short summary first: country, treatment or diagnosis, whether reports are ready, travel timeframe, and companion yes or no.</li>
-          <li>You can attach PDF or image medical reports on the quote form. Do not attach passport scans, and do not send passport numbers in the first message.</li>
-          <li>A written hospital quote comes after report review. Afiya does not guarantee a visa, a hospital place, or a travel date.</li>
-        </ul>
-      </section>
+        <section className="card p-6">
+          <h2 className="block-title">Travel notes</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
+            <li>Treatment is arranged in Hyderabad. Arrival is at Rajiv Gandhi International Airport, and airport pickup can be arranged.</li>
+            <li>One companion can be planned with the stay and pickup.</li>
+            <li>A written hospital quote comes after report review.</li>
+            <li>
+              For the first message, see{" "}
+              <Link href="/start?view=general" className="font-semibold text-teal underline">
+                what to send first
+              </Link>
+              . Do not send passport numbers in that first message.
+            </li>
+          </ul>
+        </section>
+      </div>
 
       <div className="mt-5">
-        <VisaNotes />
+        <CountryVisaNotes />
       </div>
 
       <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">

@@ -23,10 +23,6 @@ const HYDERABAD_PROS = [
     text: "Rajiv Gandhi International Airport connects Hyderabad with the Gulf, East Africa, and South Asia. For many families that means a shorter flight than a long-haul trip to Europe or North America.",
   },
   {
-    title: "Language support on the ground",
-    text: "We arrange interpreters in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
-  },
-  {
     title: "A written quote before you travel",
     text: "Hospital charges depend on the diagnosis and the plan of care. You request a quote, reports are reviewed, and the partner hospital can share a written figure before you book flights.",
   },
@@ -52,14 +48,6 @@ const AFIYA_STANDS_OUT = [
   {
     title: "Medical visa invitation letter",
     text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa.",
-  },
-  {
-    title: "Airport pickup",
-    text: "Arrival transfer from Hyderabad airport can be arranged for you and your companion.",
-  },
-  {
-    title: "Interpreters",
-    text: "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages.",
   },
   {
     title: "Stay and practical support on request",
@@ -176,7 +164,7 @@ const FAQS = [
   },
   {
     q: "Do you arrange the medical visa?",
-    a: "We can help get the hospital's invitation letter after a hospital accepts the case. The Indian mission for your country issues the visa. Afiya does not issue visas, and a visa is not guaranteed. Requirements can differ by country, so confirm them with that mission.",
+    a: "We can help get the hospital's invitation letter after a hospital accepts the case. The Indian mission issues the visa. The medical visa notes above cover the hospital letter and attendant rules.",
   },
   {
     q: "Can a family member travel with me?",
@@ -202,13 +190,13 @@ export default function HomePage() {
   return (
     <main>
       <section className="hero">
-        <div className="wrap grid items-center gap-10 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-20">
+        <div className="wrap grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
           <div>
-            <p className="text-sm font-semibold tracking-[0.18em] text-gold uppercase">World-class treatment in Hyderabad, fully arranged</p>
-            <h1 className="serif mt-4 max-w-xl text-4xl leading-tight md:text-6xl">
+            <p className="hero-kicker">World-class treatment in Hyderabad, fully arranged</p>
+            <h1 className="serif mt-4 max-w-xl text-4xl leading-[1.08] md:text-[3.35rem]">
               Specialist treatment in Hyderabad, guided from first report to recovery.
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">
+            <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">
               Afiya Medical Travel helps international patients reach accredited hospitals in Hyderabad
               for specialist care, with a coordinator, interpreter, and a written hospital quote before you fly.
             </p>
@@ -222,65 +210,65 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-          <aside className="rounded-[28px] border border-white/15 bg-white/10 p-6 backdrop-blur">
-            <p className="text-sm font-semibold text-gold">What patients ask first</p>
-            <ul className="mt-4 space-y-4 text-sm leading-6 text-white/90">
+          <aside className="hero-panel">
+            <p className="hero-panel-title">What patients ask first</p>
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-white/85">
               <li>Which Hyderabad hospital fits this diagnosis?</li>
               <li>What will the package cost, and what is included?</li>
               <li>How soon can we travel, and who meets us at Hyderabad airport?</li>
               <li>Will someone interpret in English, Spanish, German, Arabic, or another language?</li>
             </ul>
-            <p className="mt-6 text-sm text-white/75">
+            <p className="mt-6 text-sm text-white/70">
               Welcome · Hola · Willkommen · أهلاً وسهلاً · Bienvenue · Karibu
             </p>
           </aside>
         </div>
       </section>
 
-      <section className="wrap -mt-8 grid gap-4 md:grid-cols-4" aria-label="Why Hyderabad">
-        {TRUST.map((item) => (
-          <article key={item.title} className="card p-5">
-            <h2 className="font-semibold text-teal-deep">{item.title}</h2>
-            <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
-          </article>
-        ))}
+      <section className="trust-band" aria-label="Why Hyderabad">
+        <div className="wrap trust-strip">
+          {TRUST.map((item) => (
+            <article key={item.title} className="trust-item">
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section id="hyderabad" className="wrap scroll-mt-24 py-16">
+      <section id="hyderabad" className="wrap section-block scroll-mt-24">
         <p className="eyebrow">Why Hyderabad</p>
         <h2 className="serif section-title">How treatment in Hyderabad helps international patients</h2>
         <p className="section-copy">
           Patients choose Hyderabad for specialist hospital care, airport access, and coordinated support.
-          Afiya Medical Travel is a facilitator, not a hospital.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {HYDERABAD_PROS.map((item) => (
             <article key={item.title} className="card p-5">
-              <h3 className="font-semibold text-teal-deep">{item.title}</h3>
+              <h3 className="card-title">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="stands-out" className="wrap scroll-mt-24 pb-16">
+      <section id="stands-out" className="wrap section-block scroll-mt-24 pt-0">
         <p className="eyebrow">Why patients coordinate with us</p>
         <h2 className="serif section-title">How Afiya stands out</h2>
         <p className="section-copy">
-          Afiya Medical Travel is a facilitator, not a hospital. These are the parts of treatment in Hyderabad
-          we arrange around the hospital&apos;s care.
+          These are the parts of treatment in Hyderabad we arrange around the hospital&apos;s care.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {AFIYA_STANDS_OUT.map((item) => (
             <article key={item.title} className="card p-5">
-              <h3 className="font-semibold text-teal-deep">{item.title}</h3>
+              <h3 className="card-title">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="specialties" className="wrap scroll-mt-24 py-16">
+      <section id="specialties" className="wrap section-block scroll-mt-24">
         <p className="eyebrow">Specialties</p>
         <h2 className="serif section-title">Nine major Hyderabad specialties</h2>
         <p className="section-copy">
@@ -293,15 +281,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="journey" className="scroll-mt-24 bg-sand/70 py-16">
+      <section id="journey" className="section-band scroll-mt-24">
         <div className="wrap">
           <p className="eyebrow">Patient journey</p>
           <h2 className="serif section-title">How it works</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-5">
             {JOURNEY.map((item) => (
-              <li key={item.step} className="card p-5">
-                <span className="text-sm font-bold text-copper">{item.step}</span>
-                <h3 className="mt-2 font-semibold text-teal-deep">{item.title}</h3>
+              <li key={item.step} className="journey-step">
+                <span className="journey-index">{item.step}</span>
+                <h3 className="card-title mt-2">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
               </li>
             ))}
@@ -309,15 +297,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="start" className="wrap scroll-mt-24 py-16">
+      <section id="start" className="wrap section-block scroll-mt-24">
         <p className="eyebrow">Before you write</p>
         <h2 className="serif section-title">What to send first</h2>
         <p className="section-copy">
-          A short first message is enough to start. Use WhatsApp or the quote form. Do not send passport
-          numbers in the first message.
+          A short first message is enough to start. Use WhatsApp or the quote form.
         </p>
         <div className="mt-8">
-          <StartGuide />
+          <StartGuide detailsTitle="Include these details" />
         </div>
         <p className="mt-6">
           <Link href="/start" className="font-semibold text-teal underline">
@@ -326,13 +313,13 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section id="countries" className="wrap scroll-mt-24 py-16">
+      <section id="countries" className="wrap section-block scroll-mt-24">
         <p className="eyebrow">International patients</p>
         <h2 className="serif section-title">Countries we serve</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {COUNTRY_GROUPS.map((group) => (
             <article key={group.title} className="card p-5">
-              <h3 className="serif text-2xl text-teal-deep">{group.title}</h3>
+              <h3 className="block-title">{group.title}</h3>
               <ul className="country-chips mt-4">
                 {group.countries.map((country) => {
                   const slug = countrySlugForName(country.name);
@@ -380,7 +367,7 @@ export default function HomePage() {
       </section>
 
       <section className="wrap py-10">
-        <div className="hero rounded-[28px] px-6 py-10 md:px-10">
+        <div className="hero cta-panel px-6 py-10 md:px-10">
           <h2 className="serif text-3xl md:text-4xl">Ready for a written treatment plan?</h2>
           <p className="mt-3 max-w-2xl text-white/85">
             Send a short summary and we will reply with next steps, hospital options, and a written quote after review.

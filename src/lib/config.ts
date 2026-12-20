@@ -14,8 +14,26 @@ export function isWhatsAppPlaceholder(number = getWhatsAppNumber()): boolean {
   return number === WHATSAPP_PLACEHOLDER;
 }
 
-export const WHATSAPP_INQUIRY =
-  "Hello Afiya Medical Travel, I would like a free treatment quote for care in Hyderabad.";
+const WHATSAPP_DETAILS = [
+  "Country:",
+  "Treatment or diagnosis:",
+  "Reports ready: yes or no",
+  "Travel timeframe:",
+  "Companion: yes or no",
+  "Please do not send passport numbers in this first message.",
+].join("\n");
+
+export function whatsappInquiry(options?: { specialty?: string; reference?: string }): string {
+  const help = options?.specialty
+    ? `I would like help with ${options.specialty} in Hyderabad.`
+    : "I would like help with treatment in Hyderabad.";
+  const lines = ["Hello Afiya Medical Travel,", help];
+  if (options?.reference) lines.push(`Tracking reference: ${options.reference}`);
+  lines.push(WHATSAPP_DETAILS);
+  return lines.join("\n");
+}
+
+export const WHATSAPP_INQUIRY = whatsappInquiry();
 
 export function whatsappHref(message = WHATSAPP_INQUIRY): string {
   return `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(message)}`;

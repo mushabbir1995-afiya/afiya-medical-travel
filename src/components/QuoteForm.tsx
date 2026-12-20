@@ -84,6 +84,7 @@ export function QuoteForm({
 
   return (
     <form className="card grid gap-4 p-5 md:grid-cols-2 md:p-7" onSubmit={onSubmit} noValidate>
+      <p className="form-group md:col-span-2">Your details</p>
       <div className="field">
         <label htmlFor="fullName">Full name</label>
         <input id="fullName" name="fullName" autoComplete="name" required defaultValue={defaultName} />
@@ -109,6 +110,7 @@ export function QuoteForm({
         <label htmlFor="phone">WhatsApp / phone number</label>
         <input id="phone" name="phone" type="tel" autoComplete="tel" required defaultValue={defaultPhone} placeholder="+971 50 000 0000" />
       </div>
+      <p className="form-group md:col-span-2">Care request</p>
       <div className="field">
         <label htmlFor="specialty">Specialty</label>
         <select
@@ -169,6 +171,7 @@ export function QuoteForm({
           See our <Link href="/privacy" className="font-semibold text-teal underline">privacy policy</Link>.
         </p>
       </div>
+      <p className="form-group md:col-span-2">Reports</p>
       <div className="field md:col-span-2">
         <label htmlFor="reports">Medical reports, optional</label>
         <input

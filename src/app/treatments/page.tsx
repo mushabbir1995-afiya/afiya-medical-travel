@@ -15,19 +15,20 @@ export default function TreatmentsIndexPage() {
       <p className="section-copy max-w-3xl">
         Listed in the order international patients most often ask about for care in Hyderabad. Read what each
         specialty covers, the usual timeline, and what to send before you travel.
-        The first message can be short: country, treatment or diagnosis, whether reports are ready,
-        travel timeframe, and whether a companion will travel. One companion can be planned with the
-        stay and airport pickup. Do not send passport numbers in the first message.
-        Afiya Medical Travel is a facilitator, not a hospital. Each guide includes typical Hyderabad NRI and
-        international-patient cost estimates. Those figures are not a quote or a guarantee. The hospital figure
-        is confirmed after report review. Request a quote or message us on WhatsApp.
+        Each guide includes typical Hyderabad NRI and international-patient cost estimates. Those figures are
+        not a quote or a guarantee. The hospital figure is confirmed after report review.
+        {" "}
+        <Link href="/start?view=general" className="font-semibold text-teal underline">
+          See what to send first
+        </Link>
+        .
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {SPECIALTIES.map((specialty) => (
-          <article key={specialty.id} className="card p-6">
-            <h2 className="serif text-2xl text-teal-deep">{specialty.name}</h2>
+          <article key={specialty.id} className="card flex h-full flex-col p-6">
+            <h2 className="block-title">{specialty.name}</h2>
             <p className="mt-2 leading-7 text-ink-soft">{specialty.summary}</p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row">
               <Link className="btn btn-outline" href={`/treatments/${specialty.id}`}>
                 Read the guide
               </Link>

@@ -19,11 +19,11 @@ export function SiteHeader({ whatsappHref }: { whatsappHref: string }) {
 
   return (
     <header className="site-header">
-      <div className="wrap flex items-center justify-between gap-4 py-3">
+      <div className="wrap flex items-center justify-between gap-4 py-2.5">
         <Logo />
-        <nav className="desktop-nav items-center gap-5" aria-label="Primary">
+        <nav className="desktop-nav items-center gap-6" aria-label="Primary">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="text-sm font-semibold text-ink-soft no-underline hover:text-teal">
+            <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}

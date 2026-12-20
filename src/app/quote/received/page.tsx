@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappHref } from "@/lib/config";
+import { whatsappHref, whatsappInquiry } from "@/lib/config";
 
 export const metadata = { title: "Quote request received" };
 
@@ -12,11 +11,7 @@ export default async function QuoteReceivedPage({
 }) {
   const { ref } = await searchParams;
   const reference = ref && /^AFIYA-[A-Z0-9]{6,12}$/.test(ref) ? ref : null;
-  const wa = whatsappHref(
-    reference
-      ? `Hello Afiya Medical Travel, my tracking reference is ${reference}.`
-      : undefined,
-  );
+  const wa = whatsappHref(reference ? whatsappInquiry({ reference }) : undefined);
 
   return (
     <main className="wrap page-main">
@@ -42,9 +37,6 @@ export default async function QuoteReceivedPage({
           </a>
           <Link className="btn btn-outline" href="/">Return home</Link>
         </div>
-      </div>
-      <div className="mt-8">
-        <StartGuide />
       </div>
     </main>
   );

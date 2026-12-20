@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappHref } from "@/lib/config";
+import { whatsappHref, whatsappInquiry } from "@/lib/config";
 import { SPECIALTIES } from "@/lib/specialties";
 import {
   ARRANGED_SUPPORT,
@@ -33,9 +32,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
 
   const quoteHref = `/quote?specialty=${guide.specialty.id}`;
   const estimateRange = specialtyEstimateRange(guide.estimates);
-  const wa = whatsappHref(
-    `Hello Afiya Medical Travel, I would like a free treatment quote for ${guide.specialty.name} in Hyderabad.`,
-  );
+  const wa = whatsappHref(whatsappInquiry({ specialty: guide.specialty.name }));
 
   return (
     <main className="wrap page-main">
@@ -64,7 +61,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </div>
 
       <section className="card mt-10 p-6">
-        <h2 className="serif text-3xl text-teal-deep">What this specialty covers</h2>
+        <h2 className="block-title">What this specialty covers</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
           {guide.covers.map((item) => (
             <li key={item}>{item}</li>
@@ -73,37 +70,35 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">Common procedures and typical stay</h2>
+        <h2 className="block-title">Common procedures and typical stay</h2>
         <p className="mt-3 leading-7 text-ink-soft">
           These stays are planning guides only. The hospital confirms the actual stay after reviewing your reports.
         </p>
-        <ul className="mt-5 grid gap-3">
+        <ul className="mt-4">
           {guide.specialty.procedures.map((procedure) => (
-            <li key={procedure.name} className="rounded-2xl border border-line bg-white px-4 py-3">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="font-semibold text-teal-deep">{procedure.name}</p>
-                  <p className="text-sm text-ink-soft">Typical stay: {procedure.stay}</p>
-                </div>
-                <Link
-                  className="font-semibold text-teal underline"
-                  href={`/quote?specialty=${guide.specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
-                >
-                  Request a quote
-                </Link>
+            <li key={procedure.name} className="procedure-row">
+              <div>
+                <p className="font-semibold text-teal-deep">{procedure.name}</p>
+                <p className="text-sm text-ink-soft">Typical stay: {procedure.stay}</p>
               </div>
+              <Link
+                className="font-semibold text-teal underline"
+                href={`/quote?specialty=${guide.specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
+              >
+                Request a quote
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">Typical treatment timeline</h2>
-        <ol className="mt-5 grid gap-4">
+        <h2 className="block-title">Typical treatment timeline</h2>
+        <ol className="mt-5 grid gap-4 md:grid-cols-2">
           {guide.timeline.map((step, index) => (
-            <li key={step.title} className="rounded-2xl border border-line bg-white px-4 py-4">
-              <p className="text-sm font-bold text-copper">{String(index + 1).padStart(2, "0")}</p>
-              <h3 className="mt-1 font-semibold text-teal-deep">{step.title}</h3>
+            <li key={step.title} className="journey-step">
+              <p className="journey-index">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="card-title mt-1">{step.title}</h3>
               <p className="mt-2 leading-7 text-ink-soft">{step.text}</p>
             </li>
           ))}
@@ -112,7 +107,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
 
       <section className="mt-5 grid gap-5 md:grid-cols-2">
         <article className="card p-6">
-          <h2 className="serif text-3xl text-teal-deep">Records to send</h2>
+          <h2 className="block-title">Records to send</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
             {guide.records.map((item) => (
               <li key={item}>{item}</li>
@@ -120,7 +115,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
           </ul>
         </article>
         <article className="card p-6">
-          <h2 className="serif text-3xl text-teal-deep">Useful for international patients</h2>
+          <h2 className="block-title">Useful for international patients</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
             {guide.useful.map((item) => (
               <li key={item}>{item}</li>
@@ -130,7 +125,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">How Hyderabad care stands out</h2>
+        <h2 className="block-title">How Hyderabad care stands out</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
           {guide.hyderabad.map((item) => (
             <li key={item}>{item}</li>
@@ -139,17 +134,17 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">How Afiya stands out</h2>
+        <h2 className="block-title">How Afiya stands out</h2>
         <p className="mt-3 leading-7 text-ink-soft">
-          Afiya Medical Travel is a facilitator, not a hospital. We coordinate specialist hospital care in
-          Hyderabad, review reports before you travel, get the hospital&apos;s invitation letter for your
-          medical visa, and arrange airport pickup and interpreters. Stay and practical support can be
-          arranged on request. Coordination is written, and you can reach a coordinator on WhatsApp.
+          We coordinate specialist hospital care in Hyderabad, review reports before you travel, get the
+          hospital&apos;s invitation letter for your medical visa, and arrange airport pickup and interpreters.
+          Stay and practical support can be arranged on request. Coordination is written, and you can reach
+          a coordinator on WhatsApp.
         </p>
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">Typical cost range</h2>
+        <h2 className="block-title">Typical cost range</h2>
         <p className="mt-3 leading-7 text-ink-soft">
           {guide.estimates.length > 0
             ? "These figures are typical Hyderabad NRI and international-patient estimates for planning. They are not a quote and not a guarantee. NRI and international hospital charges can differ from local rates. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."
@@ -179,23 +174,21 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="serif text-3xl text-teal-deep">Arranged on request</h2>
+        <h2 className="block-title">Arranged on request</h2>
         <p className="mt-3 leading-7 text-ink-soft">{ARRANGED_SUPPORT}</p>
       </section>
 
-      <section className="mt-8">
-        <p className="eyebrow">Before you write</p>
-        <h2 className="serif section-title">What to send first</h2>
-        <div className="mt-6">
-          <StartGuide />
-        </div>
-      </section>
+      <p className="mt-8">
+        <Link href="/start?view=general" className="font-semibold text-teal underline">
+          See what to send first
+        </Link>
+      </p>
 
-      <section className="hero mt-8 rounded-[28px] px-6 py-10 md:px-10">
+      <section className="hero cta-panel mt-8 px-6 py-10 md:px-10">
         <h2 className="serif text-3xl md:text-4xl">Ready for a written quote?</h2>
         <p className="mt-3 max-w-2xl text-white/85">
           Send a short summary for {guide.specialty.name}. We will reply with next steps and a written
-          hospital quote after review. {guide.estimates.length > 0 ? "Figures on this page are estimates, not a quote." : "This page does not publish a package estimate."}
+          hospital quote after review.
         </p>
         <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
           <Link className="btn btn-primary" href={quoteHref}>
