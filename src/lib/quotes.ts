@@ -134,6 +134,53 @@ export async function addNote(quoteId: string, userId: string, body: string): Pr
   return rows[0];
 }
 
+export type QuoteFileMeta = {
+  id: string;
+  quote_id: string;
+  original_name: string;
+  content_type: string;
+  byte_size: number;
+  created_at: string;
+};
+
+export type QuoteFileRecord = QuoteFileMeta & {
+  content: Buffer | Uint8Array;
+};
+
+export async function saveQuoteFiles(
+  quoteId: string,
+  files: { name: string; type: string; bytes: Buffer }[],
+): Promise<void> {
+  for (const file of files) {
+    await sql(
+      `insert into quote_files (id, quote_id, original_name, content_type, byte_size, content)
+       values ($1, $2, $3, $4, $5, $6)`,
+      [randomUUID(), quoteId, file.name, file.type, file.bytes.length, file.bytes],
+    );
+  }
+}
+
+export async function listQuoteFiles(quoteId: string): Promise<QuoteFileMeta[]> {
+  return sql<QuoteFileMeta>(
+    `select id, quote_id, original_name, content_type, byte_size, created_at
+     from quote_files where quote_id = $1 order by created_at asc`,
+    [quoteId],
+  );
+}
+
+export async function getQuoteFile(fileId: string): Promise<QuoteFileRecord | null> {
+  const rows = await sql<QuoteFileRecord>(
+    `select id, quote_id, original_name, content_type, byte_size, created_at, content
+     from quote_files where id = $1`,
+    [fileId],
+  );
+  return rows[0] ?? null;
+}
+
+export async function deleteQuote(quoteId: string): Promise<void> {
+  await sql(`delete from quote_requests where id = $1`, [quoteId]);
+}
+
 export async function claimQuotesForUser(userId: string, email: string, quoteIds: string[]): Promise<void> {
   for (const quoteId of quoteIds.slice(0, 10)) {
     await sql(

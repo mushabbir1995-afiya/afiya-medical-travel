@@ -21,7 +21,8 @@ export default async function QuotePage({
       <h1 className="serif section-title">Tell us about the care you need</h1>
       <p className="section-copy">
         A coordinator reviews every request. You will receive a tracking reference as soon as the form is saved.
-        This form takes a written summary only. It does not accept medical file uploads.
+        You can add a written summary and, if you wish, attach PDF or image medical reports.
+        Do not attach passport scans.
         {specialty ? ` Specialty pre-selected: ${getSpecialty(specialty)?.name}.` : ""}
       </p>
       <div className="mt-8">

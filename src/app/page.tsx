@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SpecialtyExplorer } from "@/components/SpecialtyExplorer";
+import { VisaNotes } from "@/components/VisaNotes";
+import { countrySlugForName } from "@/lib/country-pages";
 import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
@@ -166,7 +168,7 @@ const COUNTRY_GROUPS = [
 const FAQS = [
   {
     q: "Are the cost ranges a quote?",
-    a: "No. Treatment pages show typical USD estimates for planning. They are not a quote or a guarantee. Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp.",
+    a: "No. Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. They are not a quote or a guarantee. Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp.",
   },
   {
     q: "Are you a hospital?",
@@ -174,7 +176,7 @@ const FAQS = [
   },
   {
     q: "Do you arrange the medical visa?",
-    a: "We get the hospital's invitation letter for your medical visa and share a document checklist. The visa itself is issued by the Indian mission or e-visa system for your country.",
+    a: "We can help get the hospital's invitation letter after a hospital accepts the case. The Indian mission for your country issues the visa. Afiya does not issue visas, and a visa is not guaranteed. Requirements can differ by country, so confirm them with that mission.",
   },
   {
     q: "Can a family member travel with me?",
@@ -282,8 +284,9 @@ export default function HomePage() {
         <p className="eyebrow">Specialties</p>
         <h2 className="serif section-title">Nine major Hyderabad specialties</h2>
         <p className="section-copy">
-          Filter or search common procedures, open a treatment guide, then request a quote. Hospital charges are confirmed
-          after report review. Typical stays are planning guides only.
+          Listed in the order international patients most often ask about for care in Hyderabad. Filter or search
+          common procedures, open a treatment guide, then request a quote. Hospital charges are confirmed after
+          report review. Typical stays are planning guides only.
         </p>
         <div className="mt-8">
           <SpecialtyExplorer />
@@ -331,12 +334,21 @@ export default function HomePage() {
             <article key={group.title} className="card p-5">
               <h3 className="serif text-2xl text-teal-deep">{group.title}</h3>
               <ul className="country-chips mt-4">
-                {group.countries.map((country) => (
-                  <li key={country.name} className="country-chip">
-                    <span aria-hidden="true">{country.flag}</span>
-                    <span>{country.name}</span>
-                  </li>
-                ))}
+                {group.countries.map((country) => {
+                  const slug = countrySlugForName(country.name);
+                  return (
+                    <li key={country.name} className="country-chip">
+                      <span aria-hidden="true">{country.flag}</span>
+                      {slug ? (
+                        <Link href={`/countries/${slug}`} className="no-underline">
+                          {country.name}
+                        </Link>
+                      ) : (
+                        <span>{country.name}</span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </article>
           ))}
@@ -348,6 +360,10 @@ export default function HomePage() {
           </a>
           . We help patients from any country.
         </p>
+      </section>
+
+      <section className="wrap pb-8">
+        <VisaNotes />
       </section>
 
       <section id="faq" className="wrap scroll-mt-24 pb-8">

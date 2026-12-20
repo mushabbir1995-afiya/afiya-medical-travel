@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { HoneypotField } from "@/components/HoneypotField";
+import { REPORT_ACCEPT, REPORT_MAX_BYTES, REPORT_MAX_FILES } from "@/lib/report-limits";
 import { COUNTRIES, SPECIALTIES, TIMEFRAMES, getSpecialty } from "@/lib/specialties";
 
 type Props = {
@@ -39,31 +40,35 @@ export function QuoteForm({
     setError("");
     setPending(true);
     const form = new FormData(event.currentTarget);
-    const payload = {
-      fullName: String(form.get("fullName") ?? ""),
-      country: String(form.get("country") ?? ""),
-      email: String(form.get("email") ?? ""),
-      phone: String(form.get("phone") ?? ""),
-      specialty: String(form.get("specialty") ?? ""),
-      procedure: String(form.get("procedure") ?? ""),
-      timeframe: String(form.get("timeframe") ?? ""),
-      medicalSummary: String(form.get("medicalSummary") ?? ""),
-      website: String(form.get("website") ?? ""),
-    };
+    const reports = form.getAll("reports").filter((item): item is File => item instanceof File && item.size > 0);
+    if (reports.length > REPORT_MAX_FILES) {
+      setError(`Please attach no more than ${REPORT_MAX_FILES} report files.`);
+      setPending(false);
+      return;
+    }
+    if (reports.reduce((sum, file) => sum + file.size, 0) > REPORT_MAX_BYTES) {
+      setError("Please keep the attached reports to 4 MB in total.");
+      setPending(false);
+      return;
+    }
+    if (reports.some((file) => /passport|passeport/i.test(file.name))) {
+      setError("Please do not attach passport scans. Send medical reports only.");
+      setPending(false);
+      return;
+    }
 
     try {
       const response = await fetch("/api/quotes", {
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
+        body: form,
       });
       const data = (await response.json()) as { error?: string; reference?: string; id?: string };
       if (!response.ok) {
         setError(data.error || "We could not save your request. Please try again.");
         return;
       }
-      sessionStorage.setItem("afiya_quote_name", payload.fullName);
-      sessionStorage.setItem("afiya_quote_email", payload.email);
+      sessionStorage.setItem("afiya_quote_name", String(form.get("fullName") ?? ""));
+      sessionStorage.setItem("afiya_quote_email", String(form.get("email") ?? ""));
       if (successPath === "portal" && data.id) {
         router.push(`/portal/cases/${data.id}`);
         router.refresh();
@@ -160,9 +165,23 @@ export function QuoteForm({
           placeholder="Country, treatment or diagnosis, whether reports are ready, travel timeframe, and companion yes or no. Do not include passport numbers."
         />
         <p className="hint">
-          This form does not accept medical file uploads, and we do not store uploaded medical files in the database.
-          Please do not include passport numbers. You can share detailed reports after we confirm a secure channel.
+          Please do not include passport numbers.
           See our <Link href="/privacy" className="font-semibold text-teal underline">privacy policy</Link>.
+        </p>
+      </div>
+      <div className="field md:col-span-2">
+        <label htmlFor="reports">Medical reports, optional</label>
+        <input
+          id="reports"
+          name="reports"
+          type="file"
+          accept={REPORT_ACCEPT}
+          multiple
+        />
+        <p className="hint">
+          Attach PDF, JPG, PNG, or WebP reports. You can add up to {REPORT_MAX_FILES} files, and all files together
+          must be 4 MB or smaller. Other file types are rejected. Reports are stored privately and only the site
+          owner can open them. Do not attach passport scans.
         </p>
       </div>
       <HoneypotField />

@@ -42,11 +42,11 @@ If neither is set, the site uses the placeholder `910000000000` so WhatsApp butt
 
 Patients can browse and request quotes without an account. Optional email-and-password accounts let them track request status and add follow-up notes. Passwords are stored as bcrypt hashes. Sign-in is rate limited by IP address and by email.
 
-The owner reviews every quote at `/admin` with `ADMIN_PASSWORD`. Each new quote sends an email to `NOTIFY_EMAIL` when `RESEND_API_KEY` is set. Forms include a hidden honeypot field. The quote form does not accept medical file uploads, and the database stores only the text summary.
+The owner reviews every quote at `/admin` with `ADMIN_PASSWORD`. Each new quote sends an email to `NOTIFY_EMAIL` when `RESEND_API_KEY` is set. Forms include a hidden honeypot field. The quote form accepts PDF, JPG, PNG, or WebP medical reports, up to 3 files and 4 MB in total. Those files are stored privately in the database, and only the owner can open them from the admin case page. Passport scans are not accepted.
 
 On this computer, if `ADMIN_PASSWORD` is unset, the first admin visit creates a local password in `.admin-local-password`. That file is not committed.
 
-Treatment pages show typical USD estimates for planning. Those figures are not a quote or a guarantee. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The first-message guide is at `/start`. Public pages are listed in `/sitemap.xml`, and `/robots.txt` points crawlers to that sitemap. The site states on every page that Afiya Medical Travel is a facilitator, not a hospital.
+Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. Those figures are not a quote or a guarantee. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The first-message guide is at `/start`. If the host can detect a listed visitor country, `/start` opens that country page. Each listed country also has a page at `/countries/<name>`. Public pages are listed in `/sitemap.xml`, and `/robots.txt` points crawlers to that sitemap. The site states on every page that Afiya Medical Travel is a facilitator, not a hospital.
 
 ## Scripts
 

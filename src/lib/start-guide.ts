@@ -14,6 +14,6 @@ export const COMPANION_NOTE =
 
 export const FIRST_REPLY_POINTS = [
   "Afiya Medical Travel is a facilitator, not a hospital. The treating hospital decides diagnosis, treatment, and hospital charges.",
-  "Send a short first summary only. Reports are shared after that summary, through a channel we confirm with you.",
+  "Send a short first summary. You can attach PDF or image medical reports on the quote form. Do not attach passport scans.",
   "Start on WhatsApp or the quote form.",
 ] as const;

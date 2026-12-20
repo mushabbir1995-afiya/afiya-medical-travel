@@ -4,7 +4,7 @@ import { SPECIALTIES } from "@/lib/specialties";
 export const metadata = {
   title: "Treatment guides",
   description:
-    "Guides to cardiac, orthopedic, cancer, GI, IVF, dental, eye, transplant, and neurosurgery care coordinated in Hyderabad.",
+    "Guides to cancer, heart, orthopedic, GI, neurosurgery, eye, transplant, fertility, and dental care coordinated in Hyderabad.",
 };
 
 export default function TreatmentsIndexPage() {
@@ -13,12 +13,14 @@ export default function TreatmentsIndexPage() {
       <p className="eyebrow">Treatment guides</p>
       <h1 className="serif section-title">Care pathways in Hyderabad</h1>
       <p className="section-copy max-w-3xl">
-        Read what each specialty covers, the usual timeline, and what to send before you travel.
+        Listed in the order international patients most often ask about for care in Hyderabad. Read what each
+        specialty covers, the usual timeline, and what to send before you travel.
         The first message can be short: country, treatment or diagnosis, whether reports are ready,
         travel timeframe, and whether a companion will travel. One companion can be planned with the
         stay and airport pickup. Do not send passport numbers in the first message.
-        Afiya Medical Travel is a facilitator, not a hospital. Each guide includes typical cost estimates.
-        Those figures are not a quote or a guarantee. The hospital figure is confirmed after report review.
+        Afiya Medical Travel is a facilitator, not a hospital. Each guide includes typical Hyderabad NRI and
+        international-patient cost estimates. Those figures are not a quote or a guarantee. The hospital figure
+        is confirmed after report review. Request a quote or message us on WhatsApp.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {SPECIALTIES.map((specialty) => (

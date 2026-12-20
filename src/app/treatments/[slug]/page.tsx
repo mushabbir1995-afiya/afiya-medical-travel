@@ -151,12 +151,13 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       <section className="card mt-5 p-6">
         <h2 className="serif text-3xl text-teal-deep">Typical cost range</h2>
         <p className="mt-3 leading-7 text-ink-soft">
-          These figures are estimates for planning. They are not a quote and not a guarantee. The hospital
-          figure is confirmed after report review.
+          {guide.estimates.length > 0
+            ? "These figures are typical Hyderabad NRI and international-patient estimates for planning. They are not a quote and not a guarantee. NRI and international hospital charges can differ from local rates. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."
+            : "This page does not show a package estimate. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."}
         </p>
         {estimateRange ? (
           <p className="mt-4 text-lg font-semibold text-teal-deep">
-            Estimate for the procedures on this page: {estimateRange}
+            NRI / international estimate for the procedures on this page: {estimateRange}
           </p>
         ) : null}
         {guide.estimateNote ? (
@@ -168,7 +169,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
               <li key={estimate.procedure} className="estimate-row">
                 <p className="font-semibold text-teal-deep">{estimate.procedure}</p>
                 <p className="text-sm text-ink-soft">
-                  Estimate: {formatUsdEstimate(estimate.min, estimate.max)}
+                  NRI / international estimate: {formatUsdEstimate(estimate.min, estimate.max)}
                   {estimate.unit ? ` ${estimate.unit}` : ""}
                 </p>
               </li>
@@ -194,7 +195,7 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
         <h2 className="serif text-3xl md:text-4xl">Ready for a written quote?</h2>
         <p className="mt-3 max-w-2xl text-white/85">
           Send a short summary for {guide.specialty.name}. We will reply with next steps and a written
-          hospital quote after review. Figures on this page are estimates, not a quote.
+          hospital quote after review. {guide.estimates.length > 0 ? "Figures on this page are estimates, not a quote." : "This page does not publish a package estimate."}
         </p>
         <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
           <Link className="btn btn-primary" href={quoteHref}>

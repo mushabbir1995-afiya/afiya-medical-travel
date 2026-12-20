@@ -1,7 +1,8 @@
 import { getSessionUserFromRequest } from "@/lib/auth";
 import { rememberClaim } from "@/lib/claim";
 import { notifyNewQuote } from "@/lib/mail";
-import { createQuote } from "@/lib/quotes";
+import { createQuote, deleteQuote, saveQuoteFiles } from "@/lib/quotes";
+import { readReportFiles, REPORT_MAX_BYTES } from "@/lib/report-files";
 import {
   COUNTRIES,
   SPECIALTY_IDS,
@@ -17,16 +18,43 @@ import {
   isPhone,
   jsonError,
   rateLimit,
-  rejectsFileUpload,
 } from "@/lib/security";
 
-export async function POST(request: Request) {
-  const blocked = assertSameOrigin(request);
-  if (blocked) return blocked;
-  const upload = rejectsFileUpload(request);
-  if (upload) return upload;
-  if (!rateLimit(clientKey(request, "quote"), 8, 15 * 60 * 1000)) {
-    return jsonError("Too many requests. Please wait a few minutes and try again.", 429);
+type QuoteFields = {
+  fullName: string;
+  country: string;
+  email: string;
+  phone: string;
+  specialty: string;
+  procedure: string;
+  timeframe: string;
+  medicalSummary: string;
+  website: string;
+};
+
+async function readSubmission(request: Request): Promise<{ fields: QuoteFields; files: File[] } | Response> {
+  const type = (request.headers.get("content-type") ?? "").toLowerCase();
+  if (type.includes("multipart/form-data")) {
+    const length = Number(request.headers.get("content-length") ?? "0");
+    if (length > REPORT_MAX_BYTES + 512 * 1024) {
+      return jsonError("Please keep the attached reports to 4 MB in total.", 400);
+    }
+    const form = await request.formData();
+    const files = form.getAll("reports").filter((item): item is File => item instanceof File);
+    return {
+      fields: {
+        fullName: String(form.get("fullName") ?? ""),
+        country: String(form.get("country") ?? ""),
+        email: String(form.get("email") ?? ""),
+        phone: String(form.get("phone") ?? ""),
+        specialty: String(form.get("specialty") ?? ""),
+        procedure: String(form.get("procedure") ?? ""),
+        timeframe: String(form.get("timeframe") ?? ""),
+        medicalSummary: String(form.get("medicalSummary") ?? ""),
+        website: String(form.get("website") ?? ""),
+      },
+      files,
+    };
   }
 
   let body: Record<string, unknown>;
@@ -35,19 +63,45 @@ export async function POST(request: Request) {
   } catch {
     return jsonError("Please send the form again.", 400);
   }
+  return {
+    fields: {
+      fullName: String(body.fullName ?? ""),
+      country: String(body.country ?? ""),
+      email: String(body.email ?? ""),
+      phone: String(body.phone ?? ""),
+      specialty: String(body.specialty ?? ""),
+      procedure: String(body.procedure ?? ""),
+      timeframe: String(body.timeframe ?? ""),
+      medicalSummary: String(body.medicalSummary ?? ""),
+      website: String(body.website ?? ""),
+    },
+    files: [],
+  };
+}
 
-  if (honeypotFilled(body)) {
+export async function POST(request: Request) {
+  const blocked = assertSameOrigin(request);
+  if (blocked) return blocked;
+  if (!rateLimit(clientKey(request, "quote"), 8, 15 * 60 * 1000)) {
+    return jsonError("Too many requests. Please wait a few minutes and try again.", 429);
+  }
+
+  const submission = await readSubmission(request);
+  if (submission instanceof Response) return submission;
+  const { fields, files } = submission;
+
+  if (honeypotFilled({ website: fields.website })) {
     return Response.json({ ok: true, reference: "AFIYA-RECEIVED" });
   }
 
-  const fullName = cleanText(body.fullName, 120);
-  const country = cleanText(body.country, 80);
-  const email = cleanText(body.email, 254).toLowerCase();
-  const phone = cleanText(body.phone, 40);
-  const specialty = cleanText(body.specialty, 40);
-  const procedure = cleanText(body.procedure, 160);
-  const timeframe = cleanText(body.timeframe, 80);
-  const medicalSummary = cleanMultiline(body.medicalSummary, 4000);
+  const fullName = cleanText(fields.fullName, 120);
+  const country = cleanText(fields.country, 80);
+  const email = cleanText(fields.email, 254).toLowerCase();
+  const phone = cleanText(fields.phone, 40);
+  const specialty = cleanText(fields.specialty, 40);
+  const procedure = cleanText(fields.procedure, 160);
+  const timeframe = cleanText(fields.timeframe, 80);
+  const medicalSummary = cleanMultiline(fields.medicalSummary, 4000);
 
   if (fullName.length < 2) return jsonError("Please enter your full name.", 400);
   if (!COUNTRIES.includes(country as (typeof COUNTRIES)[number])) {
@@ -63,6 +117,9 @@ export async function POST(request: Request) {
     return jsonError("Please share a short medical summary so our team can review your case.", 400);
   }
 
+  const reports = await readReportFiles(files);
+  if (reports.error) return jsonError(reports.error, 400);
+
   const user = await getSessionUserFromRequest(request);
   const quote = await createQuote({
     userId: user?.id ?? null,
@@ -76,13 +133,20 @@ export async function POST(request: Request) {
     medicalSummary,
   });
 
+  try {
+    await saveQuoteFiles(quote.id, reports.files);
+  } catch {
+    await deleteQuote(quote.id).catch(() => undefined);
+    return jsonError("We could not store the attached reports. Please try again.", 500);
+  }
+
   if (!user) await rememberClaim(quote.id);
-  await notifyNewQuote(quote).catch(() => {
+  await notifyNewQuote(quote, reports.files.length).catch(() => {
     console.error("quote email failed");
   });
 
   return Response.json(
-    { ok: true, reference: quote.reference, id: quote.id, linked: Boolean(user) },
+    { ok: true, reference: quote.reference, id: quote.id, linked: Boolean(user), files: reports.files.length },
     { headers: { "cache-control": "no-store" } },
   );
 }

@@ -12,7 +12,20 @@ export type Specialty = {
   procedures: Procedure[];
 };
 
+// Patient-demand order for international patients coming to Hyderabad.
 export const SPECIALTIES: Specialty[] = [
+  {
+    id: "oncology",
+    name: "Oncology & Cancer Care",
+    short: "Oncology",
+    summary: "Medical, surgical, and radiation oncology, with report review by the treating hospital.",
+    procedures: [
+      { name: "Chemotherapy cycle planning", stay: "Varies" },
+      { name: "Radiation therapy course", stay: "4–6 weeks" },
+      { name: "Surgical tumour resection", stay: "7–14 days" },
+      { name: "Immunotherapy cycle planning", stay: "Varies" },
+    ],
+  },
   {
     id: "cardiac",
     name: "Cardiac Care & Heart Surgery",
@@ -38,18 +51,6 @@ export const SPECIALTIES: Specialty[] = [
     ],
   },
   {
-    id: "oncology",
-    name: "Oncology & Cancer Care",
-    short: "Oncology",
-    summary: "Medical, surgical, and radiation oncology, with report review by the treating hospital.",
-    procedures: [
-      { name: "Chemotherapy cycle planning", stay: "Varies" },
-      { name: "Radiation therapy course", stay: "4–6 weeks" },
-      { name: "Surgical tumour resection", stay: "7–14 days" },
-      { name: "Immunotherapy cycle planning", stay: "Varies" },
-    ],
-  },
-  {
     id: "gastro",
     name: "Gastroenterology & Liver/GI Care",
     short: "GI & Liver",
@@ -62,27 +63,15 @@ export const SPECIALTIES: Specialty[] = [
     ],
   },
   {
-    id: "ivf",
-    name: "IVF & Fertility",
-    short: "IVF",
-    summary: "Fertility assessment and IVF coordination with registered ART clinics.",
-    note: "IVF and related ART services are regulated under Indian law, including the ART Act. Eligibility and treatment are decided by the registered clinic after review.",
+    id: "neuro",
+    name: "Neurosurgery & Spine Care",
+    short: "Neuro & Spine",
+    summary: "Brain tumour, aneurysm, spine decompression, and complex neurosurgical care.",
     procedures: [
-      { name: "IVF cycle", stay: "14–21 days" },
-      { name: "ICSI cycle", stay: "14–21 days" },
-      { name: "Egg freezing", stay: "10–14 days" },
-    ],
-  },
-  {
-    id: "dental-cosmetic",
-    name: "Dental & Cosmetic Surgery",
-    short: "Dental & Cosmetic",
-    summary: "Implants, full-mouth rehabilitation, and selected cosmetic procedures.",
-    procedures: [
-      { name: "Dental implant (per implant)", stay: "3–7 days" },
-      { name: "Full-mouth rehabilitation", stay: "7–14 days" },
-      { name: "Porcelain veneers (per tooth)", stay: "5–7 days" },
-      { name: "Rhinoplasty", stay: "7–10 days" },
+      { name: "Brain tumour surgery", stay: "10–14 days" },
+      { name: "Spine decompression / fusion", stay: "10–14 days" },
+      { name: "Aneurysm clipping or coiling", stay: "10–14 days" },
+      { name: "Deep brain stimulation", stay: "10–14 days" },
     ],
   },
   {
@@ -110,15 +99,27 @@ export const SPECIALTIES: Specialty[] = [
     ],
   },
   {
-    id: "neuro",
-    name: "Neurosurgery & Spine Care",
-    short: "Neuro & Spine",
-    summary: "Brain tumour, aneurysm, spine decompression, and complex neurosurgical care.",
+    id: "ivf",
+    name: "IVF & Fertility",
+    short: "IVF",
+    summary: "Fertility assessment and IVF coordination with registered ART clinics.",
+    note: "IVF and related ART services are regulated under Indian law, including the ART Act. Eligibility and treatment are decided by the registered clinic after review.",
     procedures: [
-      { name: "Brain tumour surgery", stay: "10–14 days" },
-      { name: "Spine decompression / fusion", stay: "10–14 days" },
-      { name: "Aneurysm clipping or coiling", stay: "10–14 days" },
-      { name: "Deep brain stimulation", stay: "10–14 days" },
+      { name: "IVF cycle", stay: "14–21 days" },
+      { name: "ICSI cycle", stay: "14–21 days" },
+      { name: "Egg freezing", stay: "10–14 days" },
+    ],
+  },
+  {
+    id: "dental-cosmetic",
+    name: "Dental & Cosmetic Surgery",
+    short: "Dental & Cosmetic",
+    summary: "Implants, full-mouth rehabilitation, and selected cosmetic procedures.",
+    procedures: [
+      { name: "Dental implant (per implant)", stay: "3–7 days" },
+      { name: "Full-mouth rehabilitation", stay: "7–14 days" },
+      { name: "Porcelain veneers (per tooth)", stay: "5–7 days" },
+      { name: "Rhinoplasty", stay: "7–10 days" },
     ],
   },
 ];

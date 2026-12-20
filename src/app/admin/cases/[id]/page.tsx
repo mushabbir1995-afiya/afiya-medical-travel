@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AdminStatusForm } from "@/components/AdminStatusForm";
 import { isAdmin } from "@/lib/admin";
-import { getQuoteById, listNotes } from "@/lib/quotes";
+import { getQuoteById, listNotes, listQuoteFiles } from "@/lib/quotes";
 import { getSpecialty } from "@/lib/specialties";
 
 export const metadata = {
@@ -19,6 +19,7 @@ export default async function AdminCasePage({ params }: { params: Promise<{ id: 
   const quote = await getQuoteById(id);
   if (!quote) notFound();
   const notes = await listNotes(quote.id);
+  const files = await listQuoteFiles(quote.id);
 
   return (
     <main className="wrap py-12">
@@ -37,6 +38,26 @@ export default async function AdminCasePage({ params }: { params: Promise<{ id: 
         <p><strong>Timeframe:</strong> {quote.timeframe}</p>
         <p><strong>Status:</strong> {quote.status}</p>
         <p className="md:col-span-2 whitespace-pre-wrap"><strong>Medical summary:</strong> {quote.medical_summary}</p>
+      </section>
+
+      <section className="card mt-6 p-6">
+        <h2 className="serif text-2xl text-teal-deep">Medical reports</h2>
+        {files.length === 0 ? (
+          <p className="mt-3 text-ink-soft">No report files were attached to this request.</p>
+        ) : (
+          <ul className="mt-4 grid gap-3">
+            {files.map((file) => (
+              <li key={file.id} className="rounded-2xl bg-sand/70 p-4">
+                <a className="font-semibold text-teal underline" href={`/api/admin/files/${file.id}`}>
+                  Open {file.original_name}
+                </a>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {file.content_type} · {Math.max(1, Math.round(file.byte_size / 1024))} KB
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="card mt-6 p-6">
