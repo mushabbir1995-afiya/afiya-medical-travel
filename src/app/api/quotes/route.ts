@@ -1,5 +1,6 @@
 import { getSessionUserFromRequest } from "@/lib/auth";
 import { rememberClaim } from "@/lib/claim";
+import { notifyNewQuote } from "@/lib/mail";
 import { createQuote } from "@/lib/quotes";
 import {
   COUNTRIES,
@@ -11,15 +12,19 @@ import {
   cleanMultiline,
   cleanText,
   clientKey,
+  honeypotFilled,
   isEmail,
   isPhone,
   jsonError,
   rateLimit,
+  rejectsFileUpload,
 } from "@/lib/security";
 
 export async function POST(request: Request) {
   const blocked = assertSameOrigin(request);
   if (blocked) return blocked;
+  const upload = rejectsFileUpload(request);
+  if (upload) return upload;
   if (!rateLimit(clientKey(request, "quote"), 8, 15 * 60 * 1000)) {
     return jsonError("Too many requests. Please wait a few minutes and try again.", 429);
   }
@@ -31,7 +36,7 @@ export async function POST(request: Request) {
     return jsonError("Please send the form again.", 400);
   }
 
-  if (cleanText(body.company, 80)) {
+  if (honeypotFilled(body)) {
     return Response.json({ ok: true, reference: "AFIYA-RECEIVED" });
   }
 
@@ -72,6 +77,9 @@ export async function POST(request: Request) {
   });
 
   if (!user) await rememberClaim(quote.id);
+  await notifyNewQuote(quote).catch(() => {
+    console.error("quote email failed");
+  });
 
   return Response.json(
     { ok: true, reference: quote.reference, id: quote.id, linked: Boolean(user) },

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
+import { HoneypotField } from "@/components/HoneypotField";
 import { COUNTRIES, SPECIALTIES, TIMEFRAMES, getSpecialty } from "@/lib/specialties";
 
 type Props = {
@@ -47,7 +48,7 @@ export function QuoteForm({
       procedure: String(form.get("procedure") ?? ""),
       timeframe: String(form.get("timeframe") ?? ""),
       medicalSummary: String(form.get("medicalSummary") ?? ""),
-      company: String(form.get("company") ?? ""),
+      website: String(form.get("website") ?? ""),
     };
 
     try {
@@ -159,14 +160,12 @@ export function QuoteForm({
           placeholder="Diagnosis, current symptoms, reports you can share, and any questions about travel or a companion."
         />
         <p className="hint">
+          This form does not accept medical file uploads, and we do not store uploaded medical files in the database.
           Please do not include passport numbers. You can share detailed reports after we confirm a secure channel.
           See our <Link href="/privacy" className="font-semibold text-teal underline">privacy policy</Link>.
         </p>
       </div>
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
-      </div>
+      <HoneypotField />
       {error ? (
         <p className="md:col-span-2 text-sm font-semibold" style={{ color: "var(--danger)" }} role="alert">
           {error}

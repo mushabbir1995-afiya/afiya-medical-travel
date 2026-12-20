@@ -5,14 +5,18 @@ import {
   assertSameOrigin,
   cleanText,
   clientKey,
+  honeypotFilled,
   isEmail,
   jsonError,
   rateLimit,
+  rejectsFileUpload,
 } from "@/lib/security";
 
 export async function POST(request: Request) {
   const blocked = assertSameOrigin(request);
   if (blocked) return blocked;
+  const upload = rejectsFileUpload(request);
+  if (upload) return upload;
   if (!rateLimit(clientKey(request, "signup"), 8, 15 * 60 * 1000)) {
     return jsonError("Too many attempts. Please wait and try again.", 429);
   }
@@ -22,6 +26,10 @@ export async function POST(request: Request) {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
     return jsonError("Please send the form again.", 400);
+  }
+
+  if (honeypotFilled(body)) {
+    return Response.json({ ok: true });
   }
 
   const fullName = cleanText(body.fullName, 120);

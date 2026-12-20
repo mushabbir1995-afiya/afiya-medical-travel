@@ -19,11 +19,13 @@ This business site should not go on Vercel Hobby, because that free plan is limi
 
 A $0 setup that allows a business site:
 
-1. Create a free [Neon](https://neon.com) project and copy its Postgres connection string.
+1. Create a free [Neon](https://neon.com) project in **AWS US East (Ohio)** (`aws-us-east-2`) and copy its Postgres connection string. Neon cannot change a project's region later.
 2. Create a free [Netlify](https://www.netlify.com) account. The Free plan does not take a card and cannot charge overage.
 3. Connect this repository in Netlify. The build command is `npm run build`.
-4. In Netlify, set `DATABASE_URL` to the Neon connection string, and set `WHATSAPP_NUMBER` to the live WhatsApp Business number.
+4. In Netlify, set `DATABASE_URL` to the Neon connection string, `WHATSAPP_NUMBER` to the live WhatsApp Business number, `ADMIN_PASSWORD` to the owner admin password, `NOTIFY_EMAIL` to the address that should receive new quote alerts, and `RESEND_API_KEY` from [Resend](https://resend.com). Until a sending domain is verified, leave `EMAIL_FROM` unset so mail uses Resend's onboarding sender, which can deliver only to the Resend account email.
 5. Deploy. The build runs the SQL migrations in `migrations/`.
+
+Netlify Free keeps serverless functions in US East (Ohio), airport code `cmh`. That is the closest function region to a Neon database in Ohio. Choosing another function region requires Netlify Pro or Enterprise. If the Neon project is in a different region, pick the closest Netlify region: `cmh` Ohio, `iad` N. Virginia, `pdx` Oregon, `fra` Frankfurt, `lhr` London, `sin` Singapore, `syd` Sydney, or `gru` São Paulo.
 
 Neon Free sleeps after idle time and has monthly compute and storage limits. Netlify Free includes 300 credits a month and pauses the site if those credits run out. Neither free plan is a substitute for a paid production host if patient traffic grows.
 
@@ -38,7 +40,11 @@ If neither is set, the site uses the placeholder `910000000000` so WhatsApp butt
 
 ## Patient portal
 
-Patients can browse and request quotes without an account. Optional email-and-password accounts let them track request status and add follow-up notes.
+Patients can browse and request quotes without an account. Optional email-and-password accounts let them track request status and add follow-up notes. Passwords are stored as bcrypt hashes. Sign-in is rate limited by IP address and by email.
+
+The owner reviews every quote at `/admin` with `ADMIN_PASSWORD`. Each new quote sends an email to `NOTIFY_EMAIL` when `RESEND_API_KEY` is set. Forms include a hidden honeypot field. The quote form does not accept medical file uploads, and the database stores only the text summary.
+
+On this computer, if `ADMIN_PASSWORD` is unset, the first admin visit creates a local password in `.admin-local-password`. That file is not committed.
 
 The public site does not publish USD price ranges. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The site states on every page that Afiya Medical Travel is a facilitator, not a hospital.
 

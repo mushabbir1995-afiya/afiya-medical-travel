@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { HoneypotField } from "@/components/HoneypotField";
 
 export function NoteForm({ quoteId }: { quoteId: string }) {
   const router = useRouter();
@@ -13,12 +14,14 @@ export function NoteForm({ quoteId }: { quoteId: string }) {
     setError("");
     setPending(true);
     const form = event.currentTarget;
-    const body = String(new FormData(form).get("body") ?? "");
+    const data = new FormData(form);
+    const body = String(data.get("body") ?? "");
+    const website = String(data.get("website") ?? "");
     try {
       const response = await fetch(`/api/portal/quotes/${quoteId}/notes`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ body }),
+        body: JSON.stringify({ body, website }),
       });
       const data = (await response.json()) as { error?: string };
       if (!response.ok) {
@@ -45,6 +48,7 @@ export function NoteForm({ quoteId }: { quoteId: string }) {
           placeholder="Visa dates, companion details, updated reports, or a question for the care team."
         />
       </div>
+      <HoneypotField id="note-website" />
       {error ? (
         <p className="text-sm font-semibold" style={{ color: "var(--danger)" }} role="alert">
           {error}

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         <section className="card p-6">
           <h2 className="serif text-2xl text-teal-deep">What we collect</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
-            <li>Quote details: name, country of residence, email, WhatsApp or phone number, specialty, procedure, travel timeframe, and the medical summary you choose to share.</li>
+            <li>Quote details: name, country of residence, email, WhatsApp or phone number, specialty, procedure, travel timeframe, and the medical summary you choose to share. The quote form does not accept medical file uploads, and uploaded medical files are not stored in our database.</li>
             <li>Account details: name, email, and a hashed password if you create a patient portal account.</li>
             <li>Follow-up notes you add to a saved request, such as travel dates or medical updates.</li>
             <li>A session cookie so you can stay signed in, and a short-lived cookie that can attach a quote submitted on this device to an account created with the same email.</li>
@@ -28,8 +28,9 @@ export default function PrivacyPage() {
           <h2 className="serif text-2xl text-teal-deep">How we use it</h2>
           <p className="mt-3 leading-7 text-ink-soft">
             We use this information to review your request, coordinate with partner hospitals, prepare a
-            hospital quote, arrange invitation letters and travel support, and reply to you. We do not sell
-            patient information.
+            hospital quote, arrange invitation letters and travel support, and reply to you. When a new quote
+            request is saved, we send an email notice to the coordination team. The site owner can review
+            requests and update their status on a password-protected admin page. We do not sell patient information.
           </p>
         </section>
 
@@ -47,8 +48,9 @@ export default function PrivacyPage() {
           <h2 className="serif text-2xl text-teal-deep">Medical information</h2>
           <p className="mt-3 leading-7 text-ink-soft">
             Please share only what is needed for an initial review. Do not send passport numbers or full
-            identity documents through the public quote form. Hospital records remain with the treating
-            hospital.
+            identity documents through the public quote form. The form does not accept medical file uploads,
+            and we do not store uploaded medical files in the database. Share detailed reports later through
+            a secure channel we confirm with you. Hospital records remain with the treating hospital.
           </p>
         </section>
 

@@ -32,6 +32,7 @@ yarn-error.log*
 
 # local PGlite data
 .pglite/
+.admin-local-password
 
 # env files (can opt-in for committing if needed)
 .env*

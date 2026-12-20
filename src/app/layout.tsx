@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | Afiya Medical Travel",
   },
   description:
-    "Medical travel concierge in Hyderabad, India. Free treatment quotes, visa invitation letters, interpreters, and hospital coordination for international patients.",
+    "World-class treatment in Hyderabad, fully arranged. Free treatment quotes, visa invitation letters, interpreters, and hospital coordination for international patients.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

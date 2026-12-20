@@ -1,3 +1,6 @@
+import { randomUUID } from "node:crypto";
+import { sql } from "./db";
+
 const buckets = new Map<string, { count: number; resetAt: number }>();
 
 export function clientKey(request: Request, scope: string): string {
@@ -16,6 +19,37 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   if (current.count >= limit) return false;
   current.count += 1;
   return true;
+}
+
+async function storedCount(key: string, windowMs: number): Promise<number> {
+  const since = new Date(Date.now() - windowMs).toISOString();
+  const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  await sql("delete from rate_limit_events where created_at < $1", [cutoff]);
+  const rows = await sql<{ count: string }>(
+    "select count(*)::text as count from rate_limit_events where bucket = $1 and created_at >= $2",
+    [key, since],
+  );
+  return Number(rows[0]?.count ?? 0);
+}
+
+export async function loginLimitReached(key: string, limit: number, windowMs: number): Promise<boolean> {
+  return (await storedCount(key, windowMs)) >= limit;
+}
+
+export async function recordRateLimit(key: string): Promise<void> {
+  await sql("insert into rate_limit_events (id, bucket) values ($1, $2)", [randomUUID(), key]);
+}
+
+export function honeypotFilled(body: Record<string, unknown>): boolean {
+  return cleanText(body.website, 80).length > 0 || cleanText(body.company, 80).length > 0;
+}
+
+export function rejectsFileUpload(request: Request): Response | null {
+  const type = (request.headers.get("content-type") ?? "").toLowerCase();
+  if (type.includes("multipart/form-data")) {
+    return jsonError("This form does not accept file uploads. Medical files are not stored in our database.", 400);
+  }
+  return null;
 }
 
 /** Reject cross-site state changes. Do not compare Origin with Host: the published host rewrites Host. */

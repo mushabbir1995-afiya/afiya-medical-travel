@@ -6,6 +6,7 @@ import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const NAV = [
+  { href: "/#hyderabad", label: "Why Hyderabad" },
   { href: "/#specialties", label: "Specialties" },
   { href: "/#journey", label: "How it works" },
   { href: "/#markets", label: "Markets" },

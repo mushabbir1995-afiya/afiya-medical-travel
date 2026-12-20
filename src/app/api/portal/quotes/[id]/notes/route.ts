@@ -1,6 +1,12 @@
 import { getSessionUserFromRequest } from "@/lib/auth";
 import { addNote, getQuoteForUser } from "@/lib/quotes";
-import { assertSameOrigin, cleanMultiline, jsonError } from "@/lib/security";
+import {
+  assertSameOrigin,
+  cleanMultiline,
+  honeypotFilled,
+  jsonError,
+  rejectsFileUpload,
+} from "@/lib/security";
 
 export async function POST(
   request: Request,
@@ -8,6 +14,8 @@ export async function POST(
 ) {
   const blocked = assertSameOrigin(request);
   if (blocked) return blocked;
+  const upload = rejectsFileUpload(request);
+  if (upload) return upload;
 
   const user = await getSessionUserFromRequest(request);
   if (!user) return jsonError("Please sign in to add a note.", 401);
@@ -21,6 +29,10 @@ export async function POST(
     body = (await request.json()) as Record<string, unknown>;
   } catch {
     return jsonError("Please send the note again.", 400);
+  }
+
+  if (honeypotFilled(body)) {
+    return Response.json({ ok: true }, { headers: { "cache-control": "private, no-store" } });
   }
 
   const note = cleanMultiline(body.body, 2000);

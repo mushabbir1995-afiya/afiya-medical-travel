@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Netlify Free runs functions in cmh (US East, Ohio). Create the Neon project in
+# AWS US East (Ohio), aws-us-east-2, so the database sits in that same region.
+# Choosing a different function region is a Netlify Pro or Enterprise setting.
+# If the Neon project is later created in another region, set the function region
+# to the closest Netlify code: cmh Ohio, iad N. Virginia, pdx Oregon, fra Frankfurt,
+# lhr London, sin Singapore, syd Sydney, or gru São Paulo.

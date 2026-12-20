@@ -81,6 +81,23 @@ export async function createQuote(input: {
   throw new Error("Could not allocate a tracking reference.");
 }
 
+export async function listAllQuotes(): Promise<QuoteRecord[]> {
+  return sql<QuoteRecord>(`select * from quote_requests order by created_at desc`);
+}
+
+export async function getQuoteById(quoteId: string): Promise<QuoteRecord | null> {
+  const rows = await sql<QuoteRecord>(`select * from quote_requests where id = $1`, [quoteId]);
+  return rows[0] ?? null;
+}
+
+export async function updateQuoteStatus(quoteId: string, status: QuoteStatus): Promise<QuoteRecord | null> {
+  const rows = await sql<QuoteRecord>(
+    `update quote_requests set status = $2, updated_at = now() where id = $1 returning *`,
+    [quoteId, status],
+  );
+  return rows[0] ?? null;
+}
+
 export async function listQuotesForUser(userId: string): Promise<QuoteRecord[]> {
   return sql<QuoteRecord>(
     `select * from quote_requests where user_id = $1 order by created_at desc`,

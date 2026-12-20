@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState, useSyncExternalStore } from "react";
+import { HoneypotField } from "@/components/HoneypotField";
 
 function subscribeToQuoteDefaults() {
   return () => undefined;
@@ -36,6 +37,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
       fullName: String(form.get("fullName") ?? ""),
       email: String(form.get("email") ?? ""),
       password: String(form.get("password") ?? ""),
+      website: String(form.get("website") ?? ""),
     };
     try {
       const response = await fetch(mode === "signup" ? "/api/auth/signup" : "/api/auth/signin", {
@@ -81,6 +83,7 @@ export function AuthForm({ mode }: { mode: "signin" | "signup" }) {
         />
         {mode === "signup" ? <p className="hint">Use at least 8 characters.</p> : null}
       </div>
+      <HoneypotField id={mode === "signup" ? "signup-website" : "signin-website"} />
       {error ? (
         <p className="text-sm font-semibold" style={{ color: "var(--danger)" }} role="alert">
           {error}

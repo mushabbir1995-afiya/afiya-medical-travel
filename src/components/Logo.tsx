@@ -1,25 +1,38 @@
 import Link from "next/link";
 
+export const LOGO_TAGLINE = "World-class treatment in Hyderabad, fully arranged";
+
+function LogoMark() {
+  return (
+    <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="18" fill="#0f5c56" />
+      <rect x="3.25" y="3.25" width="57.5" height="57.5" rx="15.5" fill="none" stroke="#c4a15a" strokeWidth="1.5" />
+      <path
+        d="M19 43.5V32.2C19 23.4 24.6 17.5 32 17.5C39.4 17.5 45 23.4 45 32.2V43.5"
+        fill="none"
+        stroke="#f3eee4"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path d="M32 26.5v11.5M26.2 32.2h11.6" stroke="#e0a57a" strokeWidth="2.3" strokeLinecap="round" />
+      <path d="M17 48.5h30" stroke="#c4a15a" strokeWidth="1.7" strokeLinecap="round" />
+      <circle cx="32" cy="48.5" r="1.7" fill="#c4a15a" />
+    </svg>
+  );
+}
+
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3 no-underline" aria-label="Afiya Medical Travel home">
-      <span
-        className="grid h-10 w-10 place-items-center rounded-2xl"
-        style={{ background: light ? "rgba(255,255,255,0.12)" : "#0f5c56" }}
-        aria-hidden="true"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M12 3c3.4 3.2 6 5.2 6 9.2A6 6 0 1 1 6 12.2C6 8.2 8.6 6.2 12 3z" fill="#f3eee4" />
-          <path d="M12 9v6M9 12h6" stroke="#b86a3d" strokeWidth="1.8" strokeLinecap="round" />
-        </svg>
-      </span>
-      <span className="leading-tight">
-        <span className={`brand-name block text-[1.05rem] font-semibold ${light ? "text-white" : "text-teal-deep"}`}>
-          Afiya Medical Travel
-        </span>
-        <span className={`block text-xs ${light ? "text-white/75" : "text-ink-soft"}`}>
-          Hyderabad · India
-        </span>
+    <Link
+      href="/"
+      className={`logo-lockup no-underline ${light ? "logo-lockup-light" : ""}`}
+      aria-label={`Afiya Medical Travel home. ${LOGO_TAGLINE}`}
+    >
+      <LogoMark />
+      <span className="logo-copy">
+        <span className="logo-name serif">Afiya</span>
+        <span className="logo-kicker">Medical Travel</span>
+        <span className="logo-tagline">{LOGO_TAGLINE}</span>
       </span>
     </Link>
   );

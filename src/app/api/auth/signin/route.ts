@@ -10,15 +10,21 @@ import {
   assertSameOrigin,
   cleanText,
   clientKey,
+  honeypotFilled,
   isEmail,
   jsonError,
-  rateLimit,
+  loginLimitReached,
+  recordRateLimit,
+  rejectsFileUpload,
 } from "@/lib/security";
 
 export async function POST(request: Request) {
   const blocked = assertSameOrigin(request);
   if (blocked) return blocked;
-  if (!rateLimit(clientKey(request, "signin"), 12, 15 * 60 * 1000)) {
+  const upload = rejectsFileUpload(request);
+  if (upload) return upload;
+  const signinBucket = clientKey(request, "signin");
+  if (await loginLimitReached(signinBucket, 8, 15 * 60 * 1000)) {
     return jsonError("Too many attempts. Please wait and try again.", 429);
   }
 
@@ -29,14 +35,26 @@ export async function POST(request: Request) {
     return jsonError("Please send the form again.", 400);
   }
 
+  if (honeypotFilled(body)) {
+    await recordRateLimit(signinBucket);
+    return jsonError("Email or password is incorrect.", 401);
+  }
+
   const email = cleanText(body.email, 254).toLowerCase();
   const password = typeof body.password === "string" ? body.password : "";
   if (!isEmail(email) || password.length < 1 || password.length > 128) {
+    await recordRateLimit(signinBucket);
     return jsonError("Email or password is incorrect.", 401);
+  }
+  const emailBucket = `signin-email:${email}`;
+  if (await loginLimitReached(emailBucket, 5, 15 * 60 * 1000)) {
+    return jsonError("Too many attempts. Please wait and try again.", 429);
   }
 
   const user = await findUserByEmail(email);
   if (!user || !(await verifyPassword(password, user.password_hash))) {
+    await recordRateLimit(signinBucket);
+    await recordRateLimit(emailBucket);
     return jsonError("Email or password is incorrect.", 401);
   }
 

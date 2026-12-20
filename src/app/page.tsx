@@ -10,6 +10,33 @@ const TRUST = [
   { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review, not from a published price list." },
 ];
 
+const HYDERABAD_PROS = [
+  {
+    title: "Specialist hospital care",
+    text: "Hyderabad has hospitals with teams in heart surgery, joint replacement, cancer care, transplants, fertility, eye care, and spine treatment. We match your reports to a partner hospital; the hospital provides the treatment.",
+  },
+  {
+    title: "Shorter journeys for many patients",
+    text: "Rajiv Gandhi International Airport connects Hyderabad with the Gulf, East Africa, and South Asia. For many families that means a shorter flight than a long-haul trip to Europe or North America.",
+  },
+  {
+    title: "Language support on the ground",
+    text: "Hospital teams commonly work in English. We arrange Arabic, French, Swahili, and other interpreters for consultations, admission, and ward rounds.",
+  },
+  {
+    title: "A written quote before you travel",
+    text: "Hospital charges depend on the diagnosis and the plan of care. You request a quote, reports are reviewed, and the partner hospital can share a written figure before you book flights.",
+  },
+  {
+    title: "Support around the hospital stay",
+    text: "A coordinator helps with the invitation letter used for a medical visa, airport pickup, a recovery-friendly stay, and remote follow-up after you return home.",
+  },
+  {
+    title: "Care for you and a companion",
+    text: "Most patients travel with one family member. Planning can cover rooms, local transport, and interpreter support for both of you.",
+  },
+];
+
 const JOURNEY = [
   { step: "01", title: "Free report review", text: "Share your reports. A coordinator helps arrange hospital review and a written quote for your case." },
   { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we issue the invitation letter used for an Indian medical visa." },
@@ -76,7 +103,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="wrap grid items-center gap-10 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-20">
           <div>
-            <p className="text-sm font-semibold tracking-[0.18em] text-gold uppercase">Hyderabad medical travel</p>
+            <p className="text-sm font-semibold tracking-[0.18em] text-gold uppercase">World-class treatment in Hyderabad, fully arranged</p>
             <h1 className="serif mt-4 max-w-xl text-4xl leading-tight md:text-6xl">
               Specialist treatment in Hyderabad, guided from first report to recovery.
             </h1>
@@ -116,6 +143,23 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
           </article>
         ))}
+      </section>
+
+      <section id="hyderabad" className="wrap scroll-mt-24 py-16">
+        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Why Hyderabad</p>
+        <h2 className="serif mt-2 text-4xl text-teal-deep">How treatment in Hyderabad helps international patients</h2>
+        <p className="mt-3 max-w-2xl text-ink-soft">
+          Patients choose Hyderabad for specialist hospital care, airport access, and coordinated support.
+          Afiya Medical Travel is a facilitator, not a hospital.
+        </p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {HYDERABAD_PROS.map((item) => (
+            <article key={item.title} className="card p-5">
+              <h3 className="font-semibold text-teal-deep">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section id="specialties" className="wrap scroll-mt-24 py-16">
