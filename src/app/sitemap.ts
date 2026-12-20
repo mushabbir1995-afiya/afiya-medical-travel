@@ -1,0 +1,21 @@
+import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/config";
+import { TREATMENT_GUIDES } from "@/lib/treatments";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const site = getSiteUrl();
+  const pages = ["/", "/start", "/treatments", "/quote", "/privacy"];
+
+  return [
+    ...pages.map((path) => ({
+      url: `${site}${path === "/" ? "" : path}`,
+      changeFrequency: "weekly" as const,
+      priority: path === "/" ? 1 : 0.8,
+    })),
+    ...TREATMENT_GUIDES.map((guide) => ({
+      url: `${site}/treatments/${guide.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
+  ];
+}

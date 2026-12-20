@@ -157,7 +157,7 @@ export function QuoteForm({
           id="medicalSummary"
           name="medicalSummary"
           required
-          placeholder="Diagnosis, current symptoms, reports you can share, and any questions about travel, a companion, or the stay you prefer."
+          placeholder="Country, treatment or diagnosis, whether reports are ready, travel timeframe, and companion yes or no. Do not include passport numbers."
         />
         <p className="hint">
           This form does not accept medical file uploads, and we do not store uploaded medical files in the database.

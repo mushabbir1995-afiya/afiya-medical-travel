@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 
@@ -30,8 +31,9 @@ export default async function QuoteReceivedPage({
           <p className="mt-5">Your request was saved. Keep the confirmation from the form submission.</p>
         )}
         <p className="mt-4 leading-7 text-ink-soft">
-          Status starts as Received. Message us on WhatsApp with your tracking reference to follow the
-          request, add visa or medical updates, and hear when a hospital quote is ready.
+          Status starts as Received. Afiya Medical Travel is a facilitator, not a hospital. Reports are
+          shared after this first summary, through a channel we confirm with you. Message us on WhatsApp
+          with your tracking reference to follow the request.
         </p>
         <div className="mt-8 flex flex-col gap-3">
           <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
@@ -40,6 +42,9 @@ export default async function QuoteReceivedPage({
           </a>
           <Link className="btn btn-outline" href="/">Return home</Link>
         </div>
+      </div>
+      <div className="mt-8">
+        <StartGuide />
       </div>
     </main>
   );

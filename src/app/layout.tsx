@@ -3,7 +3,7 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { whatsappHref } from "@/lib/config";
+import { getSiteUrl, whatsappHref } from "@/lib/config";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -17,6 +17,7 @@ const serif = Fraunces({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Afiya Medical Travel | Treatment in Hyderabad",
     template: "%s | Afiya Medical Travel",

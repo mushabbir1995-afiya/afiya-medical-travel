@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SpecialtyExplorer } from "@/components/SpecialtyExplorer";
+import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 
@@ -33,7 +34,7 @@ const HYDERABAD_PROS = [
   },
   {
     title: "Care for you and a companion",
-    text: "Most patients travel with one family member. We can coordinate rooms to your requested class, budget, and other preferences, plus local transport and interpreter support for both of you.",
+    text: "One companion can be planned with the stay and airport pickup. Say yes or no when you first write.",
   },
 ];
 
@@ -177,7 +178,7 @@ const FAQS = [
   },
   {
     q: "Can a family member travel with me?",
-    a: "Yes. Most patients travel with one companion. We can help plan rooms, local transport, and interpreter support for both of you.",
+    a: "Yes. One companion can be planned with the stay and airport pickup. Say yes or no when you first write. Rooms, local transport, and interpreter support can be planned for both of you.",
   },
   {
     q: "Can you arrange the stay?",
@@ -303,6 +304,23 @@ export default function HomePage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section id="start" className="wrap scroll-mt-24 py-16">
+        <p className="eyebrow">Before you write</p>
+        <h2 className="serif section-title">What to send first</h2>
+        <p className="section-copy">
+          A short first message is enough to start. Use WhatsApp or the quote form. Do not send passport
+          numbers in the first message.
+        </p>
+        <div className="mt-8">
+          <StartGuide />
+        </div>
+        <p className="mt-6">
+          <Link href="/start" className="font-semibold text-teal underline">
+            Open the first-message guide
+          </Link>
+        </p>
       </section>
 
       <section id="countries" className="wrap scroll-mt-24 py-16">
