@@ -33,7 +33,7 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
           <p className="mt-3 text-sm leading-6 text-white/80">
             Hyderabad, Telangana, India
             <br />
-            Rajiv Gandhi International Airport (HYD)
+            Rajiv Gandhi International Airport, Hyderabad
             <br />
             <a href={whatsappHref} className="underline" target="_blank" rel="noopener noreferrer">
               Chat on WhatsApp
