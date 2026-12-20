@@ -6,7 +6,7 @@ import { whatsappHref } from "@/lib/config";
 const TRUST = [
   { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad. The hospital remains responsible for treatment." },
   { title: "Interpreters", text: "Arabic, French, Swahili, and other languages for consultations and ward rounds." },
-  { title: "HYD airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
+  { title: "Hyderabad airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
   { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review, not from a published price list." },
 ];
 
@@ -126,7 +126,7 @@ export default function HomePage() {
             <ul className="mt-4 space-y-4 text-sm leading-6 text-white/90">
               <li>Which Hyderabad hospital fits this diagnosis?</li>
               <li>What will the package cost, and what is included?</li>
-              <li>How soon can we travel, and who meets us at HYD?</li>
+              <li>How soon can we travel, and who meets us at Hyderabad airport?</li>
               <li>Will someone interpret in Arabic, French, or Swahili?</li>
             </ul>
             <p className="mt-6 text-sm text-white/75">
