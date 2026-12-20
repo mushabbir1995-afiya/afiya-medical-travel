@@ -129,11 +129,11 @@ const COUNTRY_GROUPS = [
 const FAQS = [
   {
     q: "Are the cost ranges a quote?",
-    a: "Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. The hospital figure is confirmed after report review, and that written figure is the quote for your case.",
+    a: "Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. The hospital figure is confirmed after report review, and that written figure is the quote for your case.",
   },
   {
     q: "Who provides the treatment?",
-    a: "Niyyah Medical Travel coordinates appointments, travel support, and communication with the hospital or clinic.",
+    a: "The hospital or clinic provides the treatment. Niyyah Medical Travel coordinates appointments, travel support, and communication.",
   },
   {
     q: "Do you arrange the medical visa?",
@@ -215,9 +215,12 @@ export default function HomePage() {
         <p className="section-copy">
           Patients choose Hyderabad for specialist hospital care, airport access, and coordinated support.
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {HYDERABAD_PROS.map((item) => (
-            <article key={item.title} className="card p-5">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {HYDERABAD_PROS.map((item, index) => (
+            <article
+              key={item.title}
+              className={`card p-5 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${index === HYDERABAD_PROS.length - 1 ? "md:col-span-2 lg:col-span-3" : ""}`}
+            >
               <h3 className="card-title">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
             </article>

@@ -113,7 +113,7 @@ export function QuoteForm({
         <label htmlFor="phone">WhatsApp / phone number</label>
         <input id="phone" name="phone" type="tel" autoComplete="tel" required defaultValue={defaultPhone} placeholder="+971 50 000 0000" />
       </div>
-      <div className="field">
+      <div className="field md:col-span-2">
         <label htmlFor="language">Preferred language</label>
         <select
           id="language"

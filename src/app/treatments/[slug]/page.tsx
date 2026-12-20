@@ -122,6 +122,9 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
 
       <section className="card mt-5 p-6">
         <h2 className="block-title">How Hyderabad care stands out</h2>
+        <p className="mt-3 leading-7 text-ink-soft">
+          These points cover hospital care in Hyderabad and the travel support arranged around it.
+        </p>
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
           {guide.hyderabad.map((item) => (
             <li key={item}>{item}</li>

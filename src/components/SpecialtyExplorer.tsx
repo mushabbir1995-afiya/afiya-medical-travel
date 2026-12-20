@@ -82,33 +82,22 @@ export function SpecialtyExplorer() {
                   Request a quote
                 </Link>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[520px] text-left text-sm">
-                  <thead className="text-ink-soft">
-                    <tr>
-                      <th className="px-5 py-3 font-semibold">Common procedure</th>
-                      <th className="px-5 py-3 font-semibold">Typical stay</th>
-                      <th className="px-5 py-3 font-semibold"> </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {specialty.procedures.map((procedure) => (
-                      <tr key={procedure.name} className="border-t border-line">
-                        <td className="px-5 py-3 font-medium">{procedure.name}</td>
-                        <td className="px-5 py-3">{procedure.stay}</td>
-                        <td className="px-5 py-3">
-                          <Link
-                            className="font-semibold text-teal underline"
-                            href={`/quote?specialty=${specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
-                          >
-                            Request a quote
-                          </Link>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="px-5">
+                {specialty.procedures.map((procedure) => (
+                  <li key={procedure.name} className="procedure-row">
+                    <div>
+                      <p className="font-semibold text-teal-deep">{procedure.name}</p>
+                      <p className="text-sm text-ink-soft">Typical stay: {procedure.stay}</p>
+                    </div>
+                    <Link
+                      className="font-semibold text-teal underline"
+                      href={`/quote?specialty=${specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
+                    >
+                      Request a quote
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))
         )}
