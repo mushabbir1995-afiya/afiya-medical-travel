@@ -3,7 +3,7 @@ import { Logo } from "./Logo";
 
 export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
   return (
-    <footer className="mt-16 border-t border-line bg-teal-deep text-white">
+    <footer className="site-footer mt-8 border-t border-line bg-teal-deep text-white">
       <div className="border-b border-white/10 bg-[#083532]">
         <div className="wrap py-4 text-sm leading-6 text-white">
           <p>

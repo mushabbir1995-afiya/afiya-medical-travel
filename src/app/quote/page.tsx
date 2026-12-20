@@ -15,10 +15,10 @@ export default async function QuotePage({
   const procedure = params.procedure?.slice(0, 160) ?? "";
 
   return (
-    <main className="wrap py-12">
-      <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Free treatment quote</p>
-      <h1 className="serif mt-2 text-4xl text-teal-deep">Tell us about the care you need</h1>
-      <p className="mt-3 max-w-2xl text-ink-soft">
+    <main className="wrap page-main">
+      <p className="eyebrow">Free treatment quote</p>
+      <h1 className="serif section-title">Tell us about the care you need</h1>
+      <p className="section-copy">
         A coordinator reviews every request. You will receive a tracking reference as soon as the form is saved.
         This form takes a written summary only. It does not accept medical file uploads.
         {specialty ? ` Specialty pre-selected: ${getSpecialty(specialty)?.name}.` : ""}

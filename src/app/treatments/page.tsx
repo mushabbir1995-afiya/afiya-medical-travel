@@ -9,13 +9,13 @@ export const metadata = {
 
 export default function TreatmentsIndexPage() {
   return (
-    <main className="wrap py-12">
-      <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Treatment guides</p>
-      <h1 className="serif mt-2 text-4xl text-teal-deep">Care pathways in Hyderabad</h1>
-      <p className="mt-4 max-w-3xl leading-7 text-ink-soft">
+    <main className="wrap page-main">
+      <p className="eyebrow">Treatment guides</p>
+      <h1 className="serif section-title">Care pathways in Hyderabad</h1>
+      <p className="section-copy max-w-3xl">
         Read what each specialty covers, the usual timeline, and what to send before you travel.
-        Afiya Medical Travel is a facilitator, not a hospital. Hospital charges are confirmed after
-        report review. This site does not publish price lists.
+        Afiya Medical Travel is a facilitator, not a hospital. Each guide includes typical cost estimates.
+        Those figures are not a quote or a guarantee. The hospital figure is confirmed after report review.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {SPECIALTIES.map((specialty) => (

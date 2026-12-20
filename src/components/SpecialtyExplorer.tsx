@@ -37,7 +37,7 @@ export function SpecialtyExplorer() {
             placeholder="e.g. knee replacement, IVF, cataract"
           />
         </div>
-        <p className="hint">Hospital quotes are prepared after report review. This site does not publish price lists.</p>
+        <p className="hint">Hospital quotes are prepared after report review. Treatment guides show typical estimates only.</p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by specialty">

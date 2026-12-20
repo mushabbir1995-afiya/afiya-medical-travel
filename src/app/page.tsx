@@ -7,7 +7,7 @@ const TRUST = [
   { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad. The hospital remains responsible for treatment." },
   { title: "Interpreters", text: "English, Spanish, German, Arabic, French, Swahili, and other languages for consultations and ward rounds." },
   { title: "Hyderabad airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
-  { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review, not from a published price list." },
+  { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review. Treatment guides show typical estimates only." },
 ];
 
 const HYDERABAD_PROS = [
@@ -34,6 +34,41 @@ const HYDERABAD_PROS = [
   {
     title: "Care for you and a companion",
     text: "Most patients travel with one family member. We can coordinate rooms to your requested class, budget, and other preferences, plus local transport and interpreter support for both of you.",
+  },
+];
+
+const AFIYA_STANDS_OUT = [
+  {
+    title: "Hyderabad specialist hospitals",
+    text: "We work with accredited hospitals in Hyderabad and match your reports to a partner team. The hospital provides the treatment.",
+  },
+  {
+    title: "Report review before travel",
+    text: "A coordinator helps arrange hospital review of your reports and a written quote before you book flights.",
+  },
+  {
+    title: "Medical visa invitation letter",
+    text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa.",
+  },
+  {
+    title: "Airport pickup",
+    text: "Arrival transfer from Hyderabad airport can be arranged for you and your companion.",
+  },
+  {
+    title: "Interpreters",
+    text: "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages.",
+  },
+  {
+    title: "Stay and practical support on request",
+    text: "We can coordinate the stay to your requested class, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request.",
+  },
+  {
+    title: "Written coordination",
+    text: "Next steps, hospital options, and the written hospital quote are shared in writing after report review.",
+  },
+  {
+    title: "WhatsApp access",
+    text: "You can message a coordinator on WhatsApp to ask about treatment, travel, or the stay.",
   },
 ];
 
@@ -129,8 +164,8 @@ const COUNTRY_GROUPS = [
 
 const FAQS = [
   {
-    q: "Why are there no prices on this site?",
-    a: "Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. We do not publish sample USD ranges. Request a quote and the partner hospital can provide a written figure after reviewing your reports.",
+    q: "Are the cost ranges a quote?",
+    a: "No. Treatment pages show typical USD estimates for planning. They are not a quote or a guarantee. Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp.",
   },
   {
     q: "Are you a hospital?",
@@ -146,7 +181,7 @@ const FAQS = [
   },
   {
     q: "Can you arrange the stay?",
-    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
+    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
   },
   {
     q: "Which languages do interpreters cover?",
@@ -209,9 +244,9 @@ export default function HomePage() {
       </section>
 
       <section id="hyderabad" className="wrap scroll-mt-24 py-16">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Why Hyderabad</p>
-        <h2 className="serif mt-2 text-4xl text-teal-deep">How treatment in Hyderabad helps international patients</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">
+        <p className="eyebrow">Why Hyderabad</p>
+        <h2 className="serif section-title">How treatment in Hyderabad helps international patients</h2>
+        <p className="section-copy">
           Patients choose Hyderabad for specialist hospital care, airport access, and coordinated support.
           Afiya Medical Travel is a facilitator, not a hospital.
         </p>
@@ -225,10 +260,27 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="stands-out" className="wrap scroll-mt-24 pb-16">
+        <p className="eyebrow">Why patients coordinate with us</p>
+        <h2 className="serif section-title">How Afiya stands out</h2>
+        <p className="section-copy">
+          Afiya Medical Travel is a facilitator, not a hospital. These are the parts of treatment in Hyderabad
+          we arrange around the hospital&apos;s care.
+        </p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {AFIYA_STANDS_OUT.map((item) => (
+            <article key={item.title} className="card p-5">
+              <h3 className="font-semibold text-teal-deep">{item.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section id="specialties" className="wrap scroll-mt-24 py-16">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Specialties</p>
-        <h2 className="serif mt-2 text-4xl text-teal-deep">Nine major Hyderabad specialties</h2>
-        <p className="mt-3 max-w-2xl text-ink-soft">
+        <p className="eyebrow">Specialties</p>
+        <h2 className="serif section-title">Nine major Hyderabad specialties</h2>
+        <p className="section-copy">
           Filter or search common procedures, open a treatment guide, then request a quote. Hospital charges are confirmed
           after report review. Typical stays are planning guides only.
         </p>
@@ -239,8 +291,8 @@ export default function HomePage() {
 
       <section id="journey" className="scroll-mt-24 bg-sand/70 py-16">
         <div className="wrap">
-          <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Patient journey</p>
-          <h2 className="serif mt-2 text-4xl text-teal-deep">How it works</h2>
+          <p className="eyebrow">Patient journey</p>
+          <h2 className="serif section-title">How it works</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-5">
             {JOURNEY.map((item) => (
               <li key={item.step} className="card p-5">
@@ -254,8 +306,8 @@ export default function HomePage() {
       </section>
 
       <section id="countries" className="wrap scroll-mt-24 py-16">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">International patients</p>
-        <h2 className="serif mt-2 text-4xl text-teal-deep">Countries we serve</h2>
+        <p className="eyebrow">International patients</p>
+        <h2 className="serif section-title">Countries we serve</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {COUNTRY_GROUPS.map((group) => (
             <article key={group.title} className="card p-5">
@@ -281,10 +333,11 @@ export default function HomePage() {
       </section>
 
       <section id="faq" className="wrap scroll-mt-24 pb-8">
-        <h2 className="serif text-4xl text-teal-deep">Questions patients ask</h2>
+        <p className="eyebrow">FAQ</p>
+        <h2 className="serif section-title">Questions patients ask</h2>
         <div className="mt-6 grid gap-3">
           {FAQS.map((item) => (
-            <details key={item.q} className="card p-5">
+            <details key={item.q} className="card faq-item p-5">
               <summary className="cursor-pointer font-semibold text-teal-deep">{item.q}</summary>
               <p className="mt-3 leading-7 text-ink-soft">{item.a}</p>
             </details>
