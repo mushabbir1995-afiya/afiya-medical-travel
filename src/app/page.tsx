@@ -29,18 +29,18 @@ const HYDERABAD_PROS = [
   },
   {
     title: "Support around the hospital stay",
-    text: "A coordinator helps get the hospital's invitation letter for your medical visa, plus airport pickup, a recovery-friendly stay, and remote follow-up after you return home.",
+    text: "A coordinator helps get the hospital's invitation letter for your medical visa, plus airport pickup and a stay coordinated to your requested class, budget, and other preferences. Ask on the quote form or WhatsApp.",
   },
   {
     title: "Care for you and a companion",
-    text: "Most patients travel with one family member. Planning can cover rooms, local transport, and interpreter support for both of you.",
+    text: "Most patients travel with one family member. We can coordinate rooms to your requested class, budget, and other preferences, plus local transport and interpreter support for both of you.",
   },
 ];
 
 const JOURNEY = [
   { step: "01", title: "Free report review", text: "Share your reports. A coordinator helps arrange hospital review and a written quote for your case." },
   { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa." },
-  { step: "03", title: "Airport pickup & stay", text: "Arrival transfer, a recovery-friendly stay, and local orientation for you and your companion." },
+  { step: "03", title: "Airport pickup & stay", text: "Arrival transfer and a recovery stay coordinated to your request, including class of stay, budget, and other preferences." },
   { step: "04", title: "Hospital & interpreter", text: "Appointments, admission, and daily coordination, with an interpreter beside you when you need one." },
   { step: "05", title: "Tele-follow-up", text: "After you return home, we help schedule remote reviews with the treating team." },
 ];
@@ -145,6 +145,10 @@ const FAQS = [
     a: "Yes. Most patients travel with one companion. We can help plan rooms, local transport, and interpreter support for both of you.",
   },
   {
+    q: "Can you arrange the stay?",
+    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
+  },
+  {
     q: "Which languages do interpreters cover?",
     a: "English, Spanish, German, Arabic, French, and Swahili are regularly arranged. Other languages can be requested when you submit your quote.",
   },
@@ -225,7 +229,7 @@ export default function HomePage() {
         <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Specialties</p>
         <h2 className="serif mt-2 text-4xl text-teal-deep">Nine major Hyderabad specialties</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Filter or search common procedures, then request a quote. Hospital charges are confirmed
+          Filter or search common procedures, open a treatment guide, then request a quote. Hospital charges are confirmed
           after report review. Typical stays are planning guides only.
         </p>
         <div className="mt-8">
