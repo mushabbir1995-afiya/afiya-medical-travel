@@ -50,7 +50,7 @@ const SHARED_USEFUL = [
   "We can coordinate the recovery stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
   "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
   "Typical stays on this site are planning guides only. The treating hospital decides the actual length of stay after reviewing your reports.",
-  "Typical cost figures on the treatment guide are estimates only, not a quote or a guarantee. The hospital figure is confirmed after report review.",
+  "Typical cost figures on the treatment guide are Hyderabad NRI and international-patient estimates only, not a quote or a guarantee. The hospital figure is confirmed after report review.",
 ];
 
 const SHARED_HYDERABAD = [
@@ -61,6 +61,41 @@ const SHARED_HYDERABAD = [
 ];
 
 export const TREATMENT_GUIDES: TreatmentGuide[] = [
+  {
+    slug: "oncology",
+    covers: [
+      "Medical, surgical, and radiation oncology, with report review by the treating hospital.",
+      "Requests often involve chemotherapy planning, radiation courses, tumour surgery, or immunotherapy planning.",
+      "Cancer care depends on the diagnosis, stage, and previous treatment. The hospital decides the plan. This site does not promise an outcome.",
+    ],
+    timeline: [
+      { title: "Records first", text: "Oncology review needs pathology, imaging, and previous treatment notes. Incomplete records can delay a useful opinion." },
+      { title: "Hospital opinion and quote", text: "The treating team reviews the case and may suggest further tests. A written quote follows that review." },
+      { title: "Travel if accepted", text: "If the hospital accepts the case, we get the invitation letter for your medical visa and help plan the stay." },
+      { title: "Treatment window", text: "Surgery may involve a defined hospital stay. Chemotherapy, radiation, or immunotherapy can require a longer stay or repeat visits." },
+      { title: "Follow-up", text: "We help schedule remote reviews and share the hospital's follow-up plan after you return home." },
+    ],
+    records: [
+      ...SHARED_RECORDS,
+      "Biopsy or pathology reports, staging scans, operative notes, and a list of chemotherapy, radiation, or immunotherapy already given.",
+    ],
+    useful: [
+      ...SHARED_USEFUL,
+      "Tell the coordinator if treatment may last several weeks. Stay length for cancer care often varies and is set by the hospital.",
+    ],
+    hyderabad: [
+      ...SHARED_HYDERABAD,
+      "Cancer care is coordinated with partner hospitals. The treating team decides eligibility, the treatment plan, and what can safely be continued at home.",
+    ],
+    estimates: [
+      { procedure: "Chemotherapy cycle planning", min: 500, max: 1500, unit: "per cycle" },
+      { procedure: "Radiation therapy course", min: 4000, max: 10000 },
+      { procedure: "Surgical tumour resection", min: 5000, max: 13000 },
+      { procedure: "Immunotherapy cycle planning", min: 2000, max: 7000, unit: "per cycle" },
+    ],
+    estimateNote:
+      "Chemotherapy and immunotherapy figures are per cycle. Radiation and tumour-surgery figures depend on the technique and the operation. A full course depends on the plan the hospital sets after reviewing your reports.",
+  },
   {
     slug: "cardiac",
     covers: [
@@ -88,11 +123,13 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Heart care in Hyderabad is coordinated with partner heart institutes. The hospital remains responsible for the procedure and recovery advice.",
     ],
     estimates: [
-      { procedure: "Coronary angioplasty with stent", min: 3500, max: 5500 },
-      { procedure: "Coronary artery bypass (CABG)", min: 5500, max: 8500 },
-      { procedure: "Heart valve replacement", min: 7000, max: 12000 },
-      { procedure: "Pacemaker implantation", min: 4000, max: 7000 },
+      { procedure: "Coronary angioplasty with stent", min: 3000, max: 6800 },
+      { procedure: "Coronary artery bypass (CABG)", min: 5500, max: 11000 },
+      { procedure: "Heart valve replacement", min: 7000, max: 14500 },
+      { procedure: "Pacemaker implantation", min: 4500, max: 9000 },
     ],
+    estimateNote:
+      "Stent count, valve type, and pacemaker device can move the hospital figure within or beyond these estimates.",
   },
   {
     slug: "orthopedics",
@@ -121,46 +158,13 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Orthopedic planning in Hyderabad can combine hospital surgery with a recovery-friendly stay, arranged around the treating team's advice.",
     ],
     estimates: [
-      { procedure: "Total knee replacement (one knee)", min: 5500, max: 8000 },
-      { procedure: "Total hip replacement", min: 6000, max: 9000 },
-      { procedure: "ACL reconstruction", min: 3500, max: 5500 },
-      { procedure: "Shoulder arthroscopy", min: 3000, max: 5000 },
-    ],
-  },
-  {
-    slug: "oncology",
-    covers: [
-      "Medical, surgical, and radiation oncology, with report review by the treating hospital.",
-      "Requests often involve chemotherapy planning, radiation courses, tumour surgery, or immunotherapy planning.",
-      "Cancer care depends on the diagnosis, stage, and previous treatment. The hospital decides the plan. This site does not promise an outcome.",
-    ],
-    timeline: [
-      { title: "Records first", text: "Oncology review needs pathology, imaging, and previous treatment notes. Incomplete records can delay a useful opinion." },
-      { title: "Hospital opinion and quote", text: "The treating team reviews the case and may suggest further tests. A written quote follows that review." },
-      { title: "Travel if accepted", text: "If the hospital accepts the case, we get the invitation letter for your medical visa and help plan the stay." },
-      { title: "Treatment window", text: "Surgery may involve a defined hospital stay. Chemotherapy, radiation, or immunotherapy can require a longer stay or repeat visits." },
-      { title: "Follow-up", text: "We help schedule remote reviews and share the hospital's follow-up plan after you return home." },
-    ],
-    records: [
-      ...SHARED_RECORDS,
-      "Biopsy or pathology reports, staging scans, operative notes, and a list of chemotherapy, radiation, or immunotherapy already given.",
-    ],
-    useful: [
-      ...SHARED_USEFUL,
-      "Tell the coordinator if treatment may last several weeks. Stay length for cancer care often varies and is set by the hospital.",
-    ],
-    hyderabad: [
-      ...SHARED_HYDERABAD,
-      "Cancer care is coordinated with partner hospitals. The treating team decides eligibility, the treatment plan, and what can safely be continued at home.",
-    ],
-    estimates: [
-      { procedure: "Chemotherapy cycle planning", min: 800, max: 2500, unit: "per cycle" },
-      { procedure: "Radiation therapy course", min: 3000, max: 6500 },
-      { procedure: "Surgical tumour resection", min: 5000, max: 12000 },
-      { procedure: "Immunotherapy cycle planning", min: 2000, max: 6000, unit: "per cycle" },
+      { procedure: "Total knee replacement (one knee)", min: 4500, max: 7500 },
+      { procedure: "Total hip replacement", min: 5000, max: 8000 },
+      { procedure: "ACL reconstruction", min: 2500, max: 4500 },
+      { procedure: "Shoulder arthroscopy", min: 3000, max: 5500 },
     ],
     estimateNote:
-      "Chemotherapy and immunotherapy figures are per cycle. A full course depends on the plan the hospital sets after reviewing your reports.",
+      "Implant choice and whether one or both joints are treated can change the hospital figure confirmed after report review.",
   },
   {
     slug: "gastro",
@@ -189,80 +193,48 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "GI and liver care is arranged with partner hospitals in Hyderabad. The hospital decides the procedure and the recovery plan.",
     ],
     estimates: [
-      { procedure: "Laparoscopic gallbladder removal", min: 2500, max: 4000 },
+      { procedure: "Laparoscopic gallbladder removal", min: 2000, max: 4000 },
       { procedure: "ERCP", min: 1500, max: 3000 },
-      { procedure: "Bariatric / metabolic surgery", min: 4500, max: 7500 },
-      { procedure: "Liver resection", min: 6000, max: 11000 },
+      { procedure: "Bariatric / metabolic surgery", min: 5500, max: 13000 },
+      { procedure: "Liver resection", min: 7000, max: 15000 },
     ],
+    estimateNote:
+      "Sleeve and bypass operations sit at different points in the bariatric estimate. The hospital confirms the figure after report review.",
   },
   {
-    slug: "ivf",
+    slug: "neuro",
     covers: [
-      "Fertility assessment and IVF coordination with registered ART clinics.",
-      "Common requests include an IVF cycle, an ICSI cycle, and egg freezing.",
-      "IVF and related ART services are regulated under Indian law, including the ART Act. Eligibility and treatment are decided by the registered clinic after review.",
+      "Brain tumour, aneurysm, spine decompression, and complex neurosurgical care.",
+      "Common requests include brain tumour surgery, spine decompression or fusion, aneurysm clipping or coiling, and deep brain stimulation.",
+      "The neurosurgery team decides whether surgery, further imaging, or another treatment is appropriate.",
     ],
     timeline: [
-      { title: "Clinic review", text: "Share fertility reports. A coordinator helps arrange review by a registered ART clinic." },
-      { title: "Plan and quote", text: "The clinic decides whether treatment is appropriate. A written quote follows that review." },
-      { title: "Travel if accepted", text: "If the clinic accepts the case, we get the invitation letter for your medical visa and help plan the stay." },
-      { title: "Cycle timing", text: "An IVF or ICSI cycle often needs about two to three weeks in Hyderabad. Egg freezing may be shorter. The clinic sets the actual dates." },
-      { title: "Follow-up", text: "The clinic advises on medicines and the next review. We help arrange remote follow-up after you return home." },
+      { title: "Scan and report review", text: "Share MRI, CT, and neurology notes. A coordinator helps arrange hospital review." },
+      { title: "Quote and travel", text: "A written quote follows review. If the hospital accepts the case, we get the invitation letter for your medical visa." },
+      { title: "Hospital evaluation", text: "The neurosurgery team reviews the scans, may repeat imaging, and explains the proposed plan." },
+      { title: "Surgery and stay", text: "Brain and spine procedures usually need a hospital stay and a recovery period before a long flight. The hospital sets both." },
+      { title: "Follow-up", text: "We help arrange remote reviews and share the hospital's rehabilitation advice after you return home." },
     ],
     records: [
       ...SHARED_RECORDS,
-      "Hormone tests, ultrasound reports, semen analysis if relevant, and notes from any previous fertility treatment.",
+      "MRI or CT images and reports, neurology notes, and details of weakness, seizures, or previous spine or brain surgery.",
     ],
     useful: [
       ...SHARED_USEFUL,
-      "Cycle dates can change after the clinic reviews you in person. Keep travel dates flexible until the clinic confirms the plan.",
+      "A companion is important after brain or spine surgery. Ask the hospital about mobility, wound care, and when flying is safe.",
     ],
     hyderabad: [
       ...SHARED_HYDERABAD,
-      "Fertility care is coordinated with registered ART clinics. The clinic decides eligibility and treatment under Indian law.",
+      "Neurosurgery and spine care are coordinated with partner hospitals. The treating team decides the procedure and recovery plan.",
     ],
     estimates: [
-      { procedure: "IVF cycle", min: 2500, max: 4000 },
-      { procedure: "ICSI cycle", min: 3000, max: 4500 },
-      { procedure: "Egg freezing", min: 2000, max: 3500 },
+      { procedure: "Brain tumour surgery", min: 6000, max: 15000 },
+      { procedure: "Spine decompression / fusion", min: 5000, max: 15000 },
+      { procedure: "Aneurysm clipping or coiling", min: 6500, max: 15000 },
+      { procedure: "Deep brain stimulation", min: 18000, max: 30000 },
     ],
     estimateNote:
-      "These estimates cover the listed clinic procedures only. Medicines, extra tests, and cycle changes can alter the clinic figure confirmed after review.",
-  },
-  {
-    slug: "dental-cosmetic",
-    covers: [
-      "Dental implants, full-mouth rehabilitation, veneers, and selected cosmetic procedures such as rhinoplasty.",
-      "The treating dentist or surgeon decides whether a procedure is suitable after examining you and reviewing records.",
-      "Cosmetic and dental plans often need more than one visit, so the stay depends on healing and the hospital or clinic advice.",
-    ],
-    timeline: [
-      { title: "Record review", text: "Share dental X-rays, photos, or previous treatment notes. The clinic reviews what is realistic for your case." },
-      { title: "Quote and travel", text: "A written quote follows review. If the clinic accepts the case, we get the invitation letter for your medical visa." },
-      { title: "In-person assessment", text: "The dentist or surgeon examines you and confirms the plan before treatment starts." },
-      { title: "Treatment and healing", text: "Implants, full-mouth work, and rhinoplasty usually need several days in Hyderabad for treatment and early healing checks." },
-      { title: "Follow-up", text: "We help arrange remote review and share aftercare advice from the treating team." },
-    ],
-    records: [
-      ...SHARED_RECORDS,
-      "Dental X-rays or OPG, photos of the teeth or area of concern, and notes on previous implants, crowns, or surgery.",
-    ],
-    useful: [
-      ...SHARED_USEFUL,
-      "Some dental plans need a later review visit. Ask the clinic before you assume one trip will complete every stage.",
-    ],
-    hyderabad: [
-      ...SHARED_HYDERABAD,
-      "Dental and cosmetic care is arranged with partner clinics or hospitals. The treating clinician decides the plan and the healing timeline.",
-    ],
-    estimates: [
-      { procedure: "Dental implant (per implant)", min: 600, max: 1200, unit: "per implant" },
-      { procedure: "Full-mouth rehabilitation", min: 6000, max: 12000 },
-      { procedure: "Porcelain veneers (per tooth)", min: 250, max: 450, unit: "per tooth" },
-      { procedure: "Rhinoplasty", min: 2200, max: 3800 },
-    ],
-    estimateNote:
-      "Implant and veneer figures are per implant or per tooth. A full plan depends on how many teeth the clinic treats.",
+      "Fusion, implanted devices, and the length of ICU stay can move the hospital figure. The hospital confirms that figure after report review.",
   },
   {
     slug: "ophthalmology",
@@ -291,12 +263,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Eye care is coordinated with partner hospitals. The ophthalmology team decides the procedure and when you can travel.",
     ],
     estimates: [
-      { procedure: "Cataract surgery (per eye)", min: 800, max: 1600, unit: "per eye" },
-      { procedure: "LASIK / refractive surgery (both eyes)", min: 1200, max: 2200 },
-      { procedure: "Retinal surgery", min: 2500, max: 4800 },
+      { procedure: "Cataract surgery (per eye)", min: 800, max: 2000, unit: "per eye" },
+      { procedure: "LASIK / refractive surgery (both eyes)", min: 800, max: 1800 },
+      { procedure: "Retinal surgery", min: 1500, max: 3500 },
     ],
     estimateNote:
-      "Corneal transplant evaluation is listed on this page as evaluation, not as a priced transplant. The hospital confirms that charge after report review.",
+      "Lens type can change the cataract estimate. Corneal transplant evaluation is listed on this page as evaluation, not as a priced transplant package. The hospital confirms that charge after report review.",
   },
   {
     slug: "transplants",
@@ -326,40 +298,76 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     ],
     estimates: [],
     estimateNote:
-      "This page is about evaluation at an authorised transplant centre, as per Indian law. It is not an offer of a transplant, and this site does not publish a transplant package range. The centre confirms evaluation charges after reviewing your reports.",
+      "This page is about evaluation at an authorised transplant centre, as per Indian law. It is not an offer of a transplant. This site does not publish a transplant package range, because acceptance, donor rules, ICU stay, and the centre's authorisation process decide the charge. The centre confirms evaluation charges after reviewing your reports.",
   },
   {
-    slug: "neuro",
+    slug: "ivf",
     covers: [
-      "Brain tumour, aneurysm, spine decompression, and complex neurosurgical care.",
-      "Common requests include brain tumour surgery, spine decompression or fusion, aneurysm clipping or coiling, and deep brain stimulation.",
-      "The neurosurgery team decides whether surgery, further imaging, or another treatment is appropriate.",
+      "Fertility assessment and IVF coordination with registered ART clinics.",
+      "Common requests include an IVF cycle, an ICSI cycle, and egg freezing.",
+      "IVF and related ART services are regulated under Indian law, including the ART Act. Eligibility and treatment are decided by the registered clinic after review.",
     ],
     timeline: [
-      { title: "Scan and report review", text: "Share MRI, CT, and neurology notes. A coordinator helps arrange hospital review." },
-      { title: "Quote and travel", text: "A written quote follows review. If the hospital accepts the case, we get the invitation letter for your medical visa." },
-      { title: "Hospital evaluation", text: "The neurosurgery team reviews the scans, may repeat imaging, and explains the proposed plan." },
-      { title: "Surgery and stay", text: "Brain and spine procedures usually need a hospital stay and a recovery period before a long flight. The hospital sets both." },
-      { title: "Follow-up", text: "We help arrange remote reviews and share the hospital's rehabilitation advice after you return home." },
+      { title: "Clinic review", text: "Share fertility reports. A coordinator helps arrange review by a registered ART clinic." },
+      { title: "Plan and quote", text: "The clinic decides whether treatment is appropriate. A written quote follows that review." },
+      { title: "Travel if accepted", text: "If the clinic accepts the case, we get the invitation letter for your medical visa and help plan the stay." },
+      { title: "Cycle timing", text: "An IVF or ICSI cycle often needs about two to three weeks in Hyderabad. Egg freezing may be shorter. The clinic sets the actual dates." },
+      { title: "Follow-up", text: "The clinic advises on medicines and the next review. We help arrange remote follow-up after you return home." },
     ],
     records: [
       ...SHARED_RECORDS,
-      "MRI or CT images and reports, neurology notes, and details of weakness, seizures, or previous spine or brain surgery.",
+      "Hormone tests, ultrasound reports, semen analysis if relevant, and notes from any previous fertility treatment.",
     ],
     useful: [
       ...SHARED_USEFUL,
-      "A companion is important after brain or spine surgery. Ask the hospital about mobility, wound care, and when flying is safe.",
+      "Cycle dates can change after the clinic reviews you in person. Keep travel dates flexible until the clinic confirms the plan.",
     ],
     hyderabad: [
       ...SHARED_HYDERABAD,
-      "Neurosurgery and spine care are coordinated with partner hospitals. The treating team decides the procedure and recovery plan.",
+      "Fertility care is coordinated with registered ART clinics. The clinic decides eligibility and treatment under Indian law.",
     ],
     estimates: [
-      { procedure: "Brain tumour surgery", min: 7000, max: 14000 },
-      { procedure: "Spine decompression / fusion", min: 5500, max: 10000 },
-      { procedure: "Aneurysm clipping or coiling", min: 8000, max: 15000 },
-      { procedure: "Deep brain stimulation", min: 16000, max: 26000 },
+      { procedure: "IVF cycle", min: 2500, max: 5000 },
+      { procedure: "ICSI cycle", min: 3000, max: 5000 },
+      { procedure: "Egg freezing", min: 1600, max: 3500 },
     ],
+    estimateNote:
+      "These estimates cover the listed clinic procedures only. Medicines, extra tests, storage, and cycle changes can alter the clinic figure confirmed after review.",
+  },
+  {
+    slug: "dental-cosmetic",
+    covers: [
+      "Dental implants, full-mouth rehabilitation, veneers, and selected cosmetic procedures such as rhinoplasty.",
+      "The treating dentist or surgeon decides whether a procedure is suitable after examining you and reviewing records.",
+      "Cosmetic and dental plans often need more than one visit, so the stay depends on healing and the hospital or clinic advice.",
+    ],
+    timeline: [
+      { title: "Record review", text: "Share dental X-rays, photos, or previous treatment notes. The clinic reviews what is realistic for your case." },
+      { title: "Quote and travel", text: "A written quote follows review. If the clinic accepts the case, we get the invitation letter for your medical visa." },
+      { title: "In-person assessment", text: "The dentist or surgeon examines you and confirms the plan before treatment starts." },
+      { title: "Treatment and healing", text: "Implants, full-mouth work, and rhinoplasty usually need several days in Hyderabad for treatment and early healing checks." },
+      { title: "Follow-up", text: "We help arrange remote review and share aftercare advice from the treating team." },
+    ],
+    records: [
+      ...SHARED_RECORDS,
+      "Dental X-rays or OPG, photos of the teeth or area of concern, and notes on previous implants, crowns, or surgery.",
+    ],
+    useful: [
+      ...SHARED_USEFUL,
+      "Some dental plans need a later review visit. Ask the clinic before you assume one trip will complete every stage.",
+    ],
+    hyderabad: [
+      ...SHARED_HYDERABAD,
+      "Dental and cosmetic care is arranged with partner clinics or hospitals. The treating clinician decides the plan and the healing timeline.",
+    ],
+    estimates: [
+      { procedure: "Dental implant (per implant)", min: 500, max: 1500, unit: "per implant" },
+      { procedure: "Full-mouth rehabilitation", min: 4500, max: 9000 },
+      { procedure: "Porcelain veneers (per tooth)", min: 120, max: 250, unit: "per tooth" },
+      { procedure: "Rhinoplasty", min: 1500, max: 4000 },
+    ],
+    estimateNote:
+      "Implant and veneer figures are per implant or per tooth. A full plan depends on how many teeth the clinic treats and the material used.",
   },
 ];
 

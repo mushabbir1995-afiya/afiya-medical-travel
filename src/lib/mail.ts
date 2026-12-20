@@ -9,7 +9,7 @@ function fromAddress(): string {
   return process.env.EMAIL_FROM?.trim() || "Afiya Medical Travel <beth.t@example.com>";
 }
 
-export async function notifyNewQuote(quote: QuoteRecord): Promise<void> {
+export async function notifyNewQuote(quote: QuoteRecord, fileCount = 0): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
   const to = notifyEmail();
   if (!apiKey || !to) {
@@ -33,7 +33,9 @@ export async function notifyNewQuote(quote: QuoteRecord): Promise<void> {
     "Medical summary:",
     quote.medical_summary,
     "",
-    "Open the admin page to update the status. Medical files are not attached; this site does not store uploaded medical files.",
+    fileCount > 0
+      ? `Open the admin page to update the status and open ${fileCount} privately stored report file${fileCount === 1 ? "" : "s"}. Report files are not attached to this email.`
+      : "Open the admin page to update the status. No report files were attached to this request.",
   ].join("\n");
 
   const response = await fetch("https://api.resend.com/emails", {

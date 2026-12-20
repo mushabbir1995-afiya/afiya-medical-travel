@@ -31,9 +31,9 @@ export default async function QuoteReceivedPage({
           <p className="mt-5">Your request was saved. Keep the confirmation from the form submission.</p>
         )}
         <p className="mt-4 leading-7 text-ink-soft">
-          Status starts as Received. Afiya Medical Travel is a facilitator, not a hospital. Reports are
-          shared after this first summary, through a channel we confirm with you. Message us on WhatsApp
-          with your tracking reference to follow the request.
+          Status starts as Received. Afiya Medical Travel is a facilitator, not a hospital. If you attached
+          medical reports, they were stored privately for the site owner. Do not send passport scans.
+          Message us on WhatsApp with your tracking reference to follow the request.
         </p>
         <div className="mt-8 flex flex-col gap-3">
           <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
