@@ -39,9 +39,14 @@ export function specialtyEstimateRange(estimates: CostEstimate[]): string | null
 }
 
 const SHARED_USEFUL = [
-  "One companion can be planned with the stay and airport pickup. Say yes or no when you first write.",
-  "The recovery stay can be coordinated to the requested class, budget, and other preferences.",
-  "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages.",
+  "One companion can be planned with the stay and airport pickup. Say yes or no when you first write. Rooms, local transport, and interpreter support can be planned for both of you.",
+  "The recovery stay can be coordinated to the requested class, budget, and other preferences. Ask on the quote form or WhatsApp.",
+  "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
+];
+
+const SHARED_HYDERABAD = [
+  "Hyderabad has hospitals with specialist teams across the procedures listed on this site. We work with accredited hospitals.",
+  "Rajiv Gandhi International Airport connects Hyderabad with the Gulf, East Africa, and South Asia, which can mean a shorter journey for many families.",
 ];
 
 const SHARED_RECORDS = [
@@ -75,6 +80,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Tell the coordinator if treatment may last several weeks. Stay length for cancer care often varies and is set by the hospital.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Cancer care is coordinated with partner hospitals. The treating team decides eligibility, the treatment plan, and what can safely be continued at home.",
     ],
     estimates: [
@@ -109,6 +115,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Ask the hospital when it is safe to fly after a heart procedure. Do not book a return date until the treating team advises.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Heart care in Hyderabad is coordinated with partner heart institutes. The hospital confirms the procedure and recovery advice.",
     ],
     estimates: [
@@ -143,6 +150,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "A companion is especially useful after joint surgery, when walking, stairs, and airport transfers need extra help.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Orthopedic planning in Hyderabad can combine hospital surgery with a recovery-friendly stay, arranged around the treating team's advice.",
     ],
     estimates: [
@@ -177,6 +185,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Ask the hospital about diet and activity after abdominal or bariatric surgery before you book the return flight.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "GI and liver care is arranged with partner hospitals in Hyderabad. The hospital decides the procedure and the recovery plan.",
     ],
     estimates: [
@@ -211,6 +220,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "A companion is important after brain or spine surgery. Ask the hospital about mobility, wound care, and when flying is safe.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Neurosurgery and spine care are coordinated with partner hospitals. The treating team decides the procedure and recovery plan.",
     ],
     estimates: [
@@ -245,6 +255,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Vision can be blurred for a short time after eye surgery. A companion helps with airport transfers and the first days of recovery.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Eye care is coordinated with partner hospitals. The ophthalmology team decides the procedure and when you can travel.",
     ],
     estimates: [
@@ -277,11 +288,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "A donor can travel or donate only after the authorised centre confirms eligibility under Indian law.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Transplant evaluation is arranged only at authorised centres, as per Indian law. The centre decides acceptance and treatment.",
     ],
     estimates: [],
     estimateNote:
-      "Evaluation at authorised transplant centres, as per Indian law. The centre confirms evaluation charges after reviewing your reports.",
+      "Evaluation at authorised transplant centres, as per Indian law. A package range is not listed here, because acceptance, donor rules, ICU stay, and the centre's authorisation process decide the charge. The centre confirms evaluation charges after reviewing your reports.",
   },
   {
     slug: "ivf",
@@ -306,6 +318,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Cycle dates can change after the clinic reviews you in person. Keep travel dates flexible until the clinic confirms the plan.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Fertility care is coordinated with registered ART clinics. The clinic decides eligibility and treatment under Indian law.",
     ],
     estimates: [
@@ -339,6 +352,7 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       "Some dental plans need a later review visit. Ask the clinic before you assume one trip will complete every stage.",
     ],
     hyderabad: [
+      ...SHARED_HYDERABAD,
       "Dental and cosmetic care is arranged with partner clinics or hospitals. The treating clinician decides the plan and the healing timeline.",
     ],
     estimates: [

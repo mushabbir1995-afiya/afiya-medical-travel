@@ -29,6 +29,7 @@ type QuoteFields = {
   specialty: string;
   procedure: string;
   timeframe: string;
+  language: string;
   medicalSummary: string;
   website: string;
 };
@@ -51,6 +52,7 @@ async function readSubmission(request: Request): Promise<{ fields: QuoteFields; 
         specialty: String(form.get("specialty") ?? ""),
         procedure: String(form.get("procedure") ?? ""),
         timeframe: String(form.get("timeframe") ?? ""),
+        language: String(form.get("language") ?? ""),
         medicalSummary: String(form.get("medicalSummary") ?? ""),
         website: String(form.get("website") ?? ""),
       },
@@ -73,6 +75,7 @@ async function readSubmission(request: Request): Promise<{ fields: QuoteFields; 
       specialty: String(body.specialty ?? ""),
       procedure: String(body.procedure ?? ""),
       timeframe: String(body.timeframe ?? ""),
+      language: String(body.language ?? ""),
       medicalSummary: String(body.medicalSummary ?? ""),
       website: String(body.website ?? ""),
     },
