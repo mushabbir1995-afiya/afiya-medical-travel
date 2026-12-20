@@ -14,6 +14,9 @@ export default function TreatmentsIndexPage() {
       <h1 className="serif section-title">Care pathways in Hyderabad</h1>
       <p className="section-copy max-w-3xl">
         Read what each specialty covers, the usual timeline, and what to send before you travel.
+        The first message can be short: country, treatment or diagnosis, whether reports are ready,
+        travel timeframe, and whether a companion will travel. One companion can be planned with the
+        stay and airport pickup. Do not send passport numbers in the first message.
         Afiya Medical Travel is a facilitator, not a hospital. Each guide includes typical cost estimates.
         Those figures are not a quote or a guarantee. The hospital figure is confirmed after report review.
       </p>

@@ -46,7 +46,7 @@ const SHARED_RECORDS = [
 ];
 
 const SHARED_USEFUL = [
-  "Most patients travel with one companion. Planning can cover rooms, local transport, and interpreter support for both of you.",
+  "One companion can be planned with the stay and airport pickup. Say yes or no when you first write. Rooms, local transport, and interpreter support can be planned for both of you.",
   "We can coordinate the recovery stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
   "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
   "Typical stays on this site are planning guides only. The treating hospital decides the actual length of stay after reviewing your reports.",

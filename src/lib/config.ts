@@ -26,3 +26,11 @@ export const SITE = {
   city: "Hyderabad, India",
   tagline: "Treatment in Hyderabad, coordinated from first report to recovery.",
 };
+
+export function getSiteUrl(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.URL?.trim() ||
+    "https://afiya-medical-travel.netlify.app";
+  return raw.replace(/\/$/, "");
+}

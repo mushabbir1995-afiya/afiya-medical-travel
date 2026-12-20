@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { StartGuide } from "@/components/StartGuide";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 import { SPECIALTIES } from "@/lib/specialties";
@@ -179,6 +180,14 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       <section className="card mt-5 p-6">
         <h2 className="serif text-3xl text-teal-deep">Arranged on request</h2>
         <p className="mt-3 leading-7 text-ink-soft">{ARRANGED_SUPPORT}</p>
+      </section>
+
+      <section className="mt-8">
+        <p className="eyebrow">Before you write</p>
+        <h2 className="serif section-title">What to send first</h2>
+        <div className="mt-6">
+          <StartGuide />
+        </div>
       </section>
 
       <section className="hero mt-8 rounded-[28px] px-6 py-10 md:px-10">
