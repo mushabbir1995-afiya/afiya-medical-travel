@@ -5,7 +5,7 @@ import { whatsappHref } from "@/lib/config";
 
 const TRUST = [
   { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad. The hospital remains responsible for treatment." },
-  { title: "Interpreters", text: "Arabic, French, Swahili, and other languages for consultations and ward rounds." },
+  { title: "Interpreters", text: "English, Spanish, German, Arabic, French, Swahili, and other languages for consultations and ward rounds." },
   { title: "Hyderabad airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
   { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review, not from a published price list." },
 ];
@@ -21,7 +21,7 @@ const HYDERABAD_PROS = [
   },
   {
     title: "Language support on the ground",
-    text: "Hospital teams commonly work in English. We arrange Arabic, French, Swahili, and other interpreters for consultations, admission, and ward rounds.",
+    text: "We arrange interpreters in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
   },
   {
     title: "A written quote before you travel",
@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: "Which languages do interpreters cover?",
-    a: "Arabic, French, and Swahili are regularly arranged. Other languages can be requested when you submit your quote.",
+    a: "English, Spanish, German, Arabic, French, and Swahili are regularly arranged. Other languages can be requested when you submit your quote.",
   },
   {
     q: "How do I follow my request after I submit it?",
@@ -127,10 +127,10 @@ export default function HomePage() {
               <li>Which Hyderabad hospital fits this diagnosis?</li>
               <li>What will the package cost, and what is included?</li>
               <li>How soon can we travel, and who meets us at Hyderabad airport?</li>
-              <li>Will someone interpret in Arabic, French, or Swahili?</li>
+              <li>Will someone interpret in English, Spanish, German, Arabic, or another language?</li>
             </ul>
             <p className="mt-6 text-sm text-white/75">
-              أهلاً وسهلاً · Karibu · Bienvenue · Welcome
+              Welcome · Hola · Willkommen · أهلاً وسهلاً · Bienvenue · Karibu
             </p>
           </aside>
         </div>
