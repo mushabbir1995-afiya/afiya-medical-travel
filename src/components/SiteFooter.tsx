@@ -4,6 +4,22 @@ import { Logo } from "./Logo";
 export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
   return (
     <footer className="mt-16 border-t border-line bg-teal-deep text-white">
+      <div className="border-b border-white/10 bg-[#083532]">
+        <div className="wrap py-4 text-sm leading-6 text-white">
+          <p>
+            <strong>We are a facilitator, not a hospital.</strong> Afiya Medical Travel coordinates
+            appointments, travel support, and communication. Diagnosis, treatment, and hospital charges
+            are decided by the treating hospital and its clinicians.
+          </p>
+          <p className="mt-2">
+            Read our{" "}
+            <Link href="/privacy" className="underline">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
       <div className="wrap grid gap-8 py-12 md:grid-cols-3">
         <div>
           <Logo light />
@@ -30,15 +46,14 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
             <Link href="/quote" className="underline">Free treatment quote</Link>
             <Link href="/portal" className="underline">Patient portal</Link>
             <Link href="/sign-up" className="underline">Create an account</Link>
+            <Link href="/privacy" className="underline">Privacy policy</Link>
           </div>
         </div>
       </div>
       <div className="border-t border-white/10">
         <p className="wrap py-4 text-xs leading-5 text-white/70">
-          Indicative costs are estimates in USD for planning only. Final hospital packages depend on
-          diagnosis, implants, room category, and length of stay. Afiya Medical Travel is a facilitation
-          service and does not replace a licensed physician’s advice. In an emergency, contact local
-          emergency services.
+          Hospital quotes are issued after a clinical review of your reports. Typical stays are planning
+          guides only. In an emergency, contact local emergency services.
         </p>
       </div>
     </footer>

@@ -4,14 +4,14 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 
 const TRUST = [
-  { title: "Accredited partners", text: "JCI and NABH-accredited hospitals across Hyderabad’s medical corridor." },
+  { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad. The hospital remains responsible for treatment." },
   { title: "Interpreters", text: "Arabic, French, Swahili, and other languages for consultations and ward rounds." },
   { title: "HYD airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
-  { title: "Clear pricing", text: "Written estimates before you travel, with inclusions explained in plain language." },
+  { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review, not from a published price list." },
 ];
 
 const JOURNEY = [
-  { step: "01", title: "Free report review", text: "Share your reports. A coordinator and partner clinician outline a treatment plan and indicative cost." },
+  { step: "01", title: "Free report review", text: "Share your reports. A coordinator helps arrange hospital review and a written quote for your case." },
   { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we issue the invitation letter used for an Indian medical visa." },
   { step: "03", title: "Airport pickup & stay", text: "Arrival transfer, a recovery-friendly stay, and local orientation for you and your companion." },
   { step: "04", title: "Hospital & interpreter", text: "Appointments, admission, and daily coordination, with an interpreter beside you when you need one." },
@@ -43,8 +43,12 @@ const MARKETS = [
 
 const FAQS = [
   {
-    q: "Are the prices on this site final?",
-    a: "No. The cost guide shows indicative USD ranges for common procedures. Your written estimate follows a review of reports, implants or devices, room category, and expected length of stay.",
+    q: "Why are there no prices on this site?",
+    a: "Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. We do not publish sample USD ranges. Request a quote and the partner hospital can provide a written figure after reviewing your reports.",
+  },
+  {
+    q: "Are you a hospital?",
+    a: "No. Afiya Medical Travel is a facilitator, not a hospital. We coordinate appointments, travel support, and communication. Treatment is provided by the hospital or clinic.",
   },
   {
     q: "Do you arrange the medical visa?",
@@ -77,9 +81,8 @@ export default function HomePage() {
               Specialist treatment in Hyderabad, guided from first report to recovery.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-white/85">
-              Afiya Medical Travel helps international patients reach accredited hospitals for cardiac,
-              orthopaedic, cancer, fertility, transplant, and other complex care — with a coordinator,
-              interpreter, and a written plan before you fly.
+              Afiya Medical Travel helps international patients reach accredited hospitals in Hyderabad
+              for specialist care, with a coordinator, interpreter, and a written hospital quote before you fly.
             </p>
             <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
               <Link className="btn btn-primary" href="/quote">
@@ -116,11 +119,11 @@ export default function HomePage() {
       </section>
 
       <section id="specialties" className="wrap scroll-mt-24 py-16">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Specialties & cost guide</p>
+        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Specialties</p>
         <h2 className="serif mt-2 text-4xl text-teal-deep">Nine major Hyderabad specialties</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Filter or search common procedures. Every figure is an indicative estimate in US dollars.
-          Request a quote to receive a case-specific plan.
+          Filter or search common procedures, then request a quote. Hospital charges are confirmed
+          after report review. Typical stays are planning guides only.
         </p>
         <div className="mt-8">
           <SpecialtyExplorer />
@@ -173,7 +176,7 @@ export default function HomePage() {
         <div className="hero rounded-[28px] px-6 py-10 md:px-10">
           <h2 className="serif text-3xl md:text-4xl">Ready for a written treatment plan?</h2>
           <p className="mt-3 max-w-2xl text-white/85">
-            Send a short summary and we will reply with next steps, hospital options, and an indicative estimate.
+            Send a short summary and we will reply with next steps, hospital options, and a written quote after review.
           </p>
           <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
             <Link className="btn btn-primary" href="/quote">Get a Free Treatment Quote</Link>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SPECIALTIES, formatUsdRange } from "@/lib/specialties";
+import { SPECIALTIES } from "@/lib/specialties";
 
 export function SpecialtyExplorer() {
   const [query, setQuery] = useState("");
@@ -16,6 +16,7 @@ export function SpecialtyExplorer() {
       const haystack = [
         specialty.name,
         specialty.summary,
+        specialty.note ?? "",
         ...specialty.procedures.map((p) => p.name),
       ]
         .join(" ")
@@ -36,7 +37,7 @@ export function SpecialtyExplorer() {
             placeholder="e.g. knee replacement, IVF, cataract"
           />
         </div>
-        <p className="hint">Costs are indicative USD estimates, not a final hospital quote.</p>
+        <p className="hint">Hospital quotes are prepared after report review. This site does not publish price lists.</p>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by specialty">
@@ -66,20 +67,17 @@ export function SpecialtyExplorer() {
                 <div>
                   <h3 className="serif text-2xl text-teal-deep">{specialty.name}</h3>
                   <p className="mt-1 text-sm text-ink-soft">{specialty.summary}</p>
+                  {specialty.note ? <p className="mt-2 text-sm leading-6 text-ink-soft">{specialty.note}</p> : null}
                 </div>
-                <Link
-                  className="btn btn-primary shrink-0"
-                  href={`/quote?specialty=${specialty.id}`}
-                >
-                  Request quote
+                <Link className="btn btn-primary shrink-0" href={`/quote?specialty=${specialty.id}`}>
+                  Request a quote
                 </Link>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[640px] text-left text-sm">
+                <table className="w-full min-w-[520px] text-left text-sm">
                   <thead className="text-ink-soft">
                     <tr>
                       <th className="px-5 py-3 font-semibold">Common procedure</th>
-                      <th className="px-5 py-3 font-semibold">Indicative cost (USD)</th>
                       <th className="px-5 py-3 font-semibold">Typical stay</th>
                       <th className="px-5 py-3 font-semibold"> </th>
                     </tr>
@@ -88,14 +86,13 @@ export function SpecialtyExplorer() {
                     {specialty.procedures.map((procedure) => (
                       <tr key={procedure.name} className="border-t border-line">
                         <td className="px-5 py-3 font-medium">{procedure.name}</td>
-                        <td className="px-5 py-3">{formatUsdRange(procedure.costMin, procedure.costMax)}</td>
                         <td className="px-5 py-3">{procedure.stay}</td>
                         <td className="px-5 py-3">
                           <Link
                             className="font-semibold text-teal underline"
                             href={`/quote?specialty=${specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
                           >
-                            Request quote
+                            Request a quote
                           </Link>
                         </td>
                       </tr>

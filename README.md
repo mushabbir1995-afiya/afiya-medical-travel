@@ -26,6 +26,8 @@ If neither is set, the site uses the placeholder `910000000000` so WhatsApp butt
 
 Patients can browse and request quotes without an account. Optional email-and-password accounts let them track request status and add follow-up notes.
 
+The public site does not publish USD price ranges. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The site states on every page that Afiya Medical Travel is a facilitator, not a hospital.
+
 ## Scripts
 
 - `npm run dev` — development server

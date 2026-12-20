@@ -24,7 +24,7 @@ export default async function QuoteReceivedPage({
         )}
         <p className="mt-4 leading-7 text-ink-soft">
           Status starts as Received. Create a patient account with the same email on this device to follow
-          the request, add visa or medical updates, and see when an estimate is ready.
+          the request, add visa or medical updates, and see when a hospital quote is ready.
         </p>
         <div className="mt-8 flex flex-col gap-3">
           <Link className="btn btn-primary" href="/sign-up">Create a patient account</Link>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { COUNTRIES, SPECIALTIES, TIMEFRAMES, getSpecialty } from "@/lib/specialties";
@@ -159,6 +160,7 @@ export function QuoteForm({
         />
         <p className="hint">
           Please do not include passport numbers. You can share detailed reports after we confirm a secure channel.
+          See our <Link href="/privacy" className="font-semibold text-teal underline">privacy policy</Link>.
         </p>
       </div>
       <div className="hidden" aria-hidden="true">
