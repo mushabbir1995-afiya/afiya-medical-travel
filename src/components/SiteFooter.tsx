@@ -43,6 +43,7 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
         <div>
           <h2 className="serif text-xl">Patients</h2>
           <div className="mt-3 flex flex-col gap-2 text-sm">
+            <Link href="/treatments" className="underline">Treatment guides</Link>
             <Link href="/quote" className="underline">Free treatment quote</Link>
             <a href={whatsappHref} className="underline" target="_blank" rel="noopener noreferrer">
               Chat on WhatsApp

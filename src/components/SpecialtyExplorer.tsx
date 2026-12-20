@@ -65,9 +65,18 @@ export function SpecialtyExplorer() {
             <article key={specialty.id} className="card overflow-hidden">
               <div className="flex flex-col gap-3 border-b border-line bg-sand/60 px-5 py-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h3 className="serif text-2xl text-teal-deep">{specialty.name}</h3>
+                  <h3 className="serif text-2xl text-teal-deep">
+                    <Link href={`/treatments/${specialty.id}`} className="no-underline hover:underline">
+                      {specialty.name}
+                    </Link>
+                  </h3>
                   <p className="mt-1 text-sm text-ink-soft">{specialty.summary}</p>
                   {specialty.note ? <p className="mt-2 text-sm leading-6 text-ink-soft">{specialty.note}</p> : null}
+                  <p className="mt-2">
+                    <Link href={`/treatments/${specialty.id}`} className="text-sm font-semibold text-teal underline">
+                      Read the treatment guide
+                    </Link>
+                  </p>
                 </div>
                 <Link className="btn btn-primary shrink-0" href={`/quote?specialty=${specialty.id}`}>
                   Request a quote
