@@ -29,7 +29,7 @@ const HYDERABAD_PROS = [
   },
   {
     title: "Support around the hospital stay",
-    text: "A coordinator helps with the invitation letter used for a medical visa, airport pickup, a recovery-friendly stay, and remote follow-up after you return home.",
+    text: "A coordinator helps get the hospital's invitation letter for your medical visa, plus airport pickup, a recovery-friendly stay, and remote follow-up after you return home.",
   },
   {
     title: "Care for you and a companion",
@@ -39,32 +39,91 @@ const HYDERABAD_PROS = [
 
 const JOURNEY = [
   { step: "01", title: "Free report review", text: "Share your reports. A coordinator helps arrange hospital review and a written quote for your case." },
-  { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we issue the invitation letter used for an Indian medical visa." },
+  { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa." },
   { step: "03", title: "Airport pickup & stay", text: "Arrival transfer, a recovery-friendly stay, and local orientation for you and your companion." },
   { step: "04", title: "Hospital & interpreter", text: "Appointments, admission, and daily coordination, with an interpreter beside you when you need one." },
   { step: "05", title: "Tele-follow-up", text: "After you return home, we help schedule remote reviews with the treating team." },
 ];
 
-const MARKETS = [
+const COUNTRY_GROUPS = [
   {
-    title: "Middle East desk",
-    places: "UAE, Oman, Saudi Arabia, Kuwait, Iraq, Yemen",
-    text: "Arabic-speaking coordination, family-travel planning, and hospital options used by Gulf patients.",
+    title: "East Africa",
+    countries: [
+      { name: "Somalia", flag: "🇸🇴" },
+      { name: "Kenya", flag: "🇰🇪" },
+      { name: "Ethiopia", flag: "🇪🇹" },
+      { name: "Tanzania", flag: "🇹🇿" },
+      { name: "Uganda", flag: "🇺🇬" },
+      { name: "Rwanda", flag: "🇷🇼" },
+      { name: "Sudan", flag: "🇸🇩" },
+      { name: "South Sudan", flag: "🇸🇸" },
+      { name: "Djibouti", flag: "🇩🇯" },
+    ],
   },
   {
-    title: "Africa desk",
-    places: "Kenya, Tanzania, Ethiopia, Nigeria, Ghana",
-    text: "English, French, and Swahili support, with guidance on visas, escorts, and longer recovery stays.",
+    title: "West & Central Africa",
+    countries: [
+      { name: "Nigeria", flag: "🇳🇬" },
+      { name: "Ghana", flag: "🇬🇭" },
+      { name: "Cameroon", flag: "🇨🇲" },
+      { name: "DR Congo", flag: "🇨🇩" },
+      { name: "Côte d'Ivoire", flag: "🇨🇮" },
+    ],
   },
   {
-    title: "South & Central Asia desk",
-    places: "Bangladesh, Maldives, Sri Lanka, Nepal, Uzbekistan",
-    text: "Short-haul planning for patients who want specialist care in Hyderabad without a long-haul journey.",
+    title: "Southern Africa & Islands",
+    countries: [
+      { name: "Zambia", flag: "🇿🇲" },
+      { name: "Zimbabwe", flag: "🇿🇼" },
+      { name: "Malawi", flag: "🇲🇼" },
+      { name: "Mozambique", flag: "🇲🇿" },
+      { name: "Mauritius", flag: "🇲🇺" },
+      { name: "Seychelles", flag: "🇸🇨" },
+    ],
   },
   {
-    title: "Global / NRI desk",
-    places: "US, UK, Canada, Australia, and diaspora families",
-    text: "Self-pay pathways, second opinions, and scheduling that respects work and family calendars abroad.",
+    title: "Middle East",
+    countries: [
+      { name: "Iraq", flag: "🇮🇶" },
+      { name: "Yemen", flag: "🇾🇪" },
+      { name: "Oman", flag: "🇴🇲" },
+      { name: "Saudi Arabia", flag: "🇸🇦" },
+      { name: "UAE", flag: "🇦🇪" },
+      { name: "Kuwait", flag: "🇰🇼" },
+      { name: "Qatar", flag: "🇶🇦" },
+      { name: "Bahrain", flag: "🇧🇭" },
+    ],
+  },
+  {
+    title: "Central Asia",
+    countries: [
+      { name: "Uzbekistan", flag: "🇺🇿" },
+      { name: "Turkmenistan", flag: "🇹🇲" },
+      { name: "Tajikistan", flag: "🇹🇯" },
+      { name: "Kazakhstan", flag: "🇰🇿" },
+      { name: "Kyrgyzstan", flag: "🇰🇬" },
+    ],
+  },
+  {
+    title: "South Asia",
+    countries: [
+      { name: "Bangladesh", flag: "🇧🇩" },
+      { name: "Nepal", flag: "🇳🇵" },
+      { name: "Sri Lanka", flag: "🇱🇰" },
+      { name: "Maldives", flag: "🇲🇻" },
+      { name: "Afghanistan", flag: "🇦🇫" },
+      { name: "Myanmar", flag: "🇲🇲" },
+    ],
+  },
+  {
+    title: "Global & NRI",
+    countries: [
+      { name: "USA", flag: "🇺🇸" },
+      { name: "UK", flag: "🇬🇧" },
+      { name: "Canada", flag: "🇨🇦" },
+      { name: "Australia", flag: "🇦🇺" },
+      { name: "Indian diaspora", flag: "🇮🇳" },
+    ],
   },
 ];
 
@@ -79,7 +138,7 @@ const FAQS = [
   },
   {
     q: "Do you arrange the medical visa?",
-    a: "We provide the hospital invitation letter and a document checklist. The visa itself is issued by the Indian mission or e-visa system for your country.",
+    a: "We get the hospital's invitation letter for your medical visa and share a document checklist. The visa itself is issued by the Indian mission or e-visa system for your country.",
   },
   {
     q: "Can a family member travel with me?",
@@ -91,7 +150,7 @@ const FAQS = [
   },
   {
     q: "How do I follow my request after I submit it?",
-    a: "You receive a tracking reference immediately. Create a patient account with the same email on the device you used to submit, and the request appears in your portal.",
+    a: "You receive a tracking reference immediately. Message us on WhatsApp with that reference and we will update you.",
   },
 ];
 
@@ -190,18 +249,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="markets" className="wrap scroll-mt-24 py-16">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Markets we serve</p>
-        <h2 className="serif mt-2 text-4xl text-teal-deep">Regional desks for the journeys patients actually take</h2>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {MARKETS.map((market) => (
-            <article key={market.title} className="card p-6">
-              <h3 className="serif text-2xl text-teal-deep">{market.title}</h3>
-              <p className="mt-1 text-sm font-semibold text-copper">{market.places}</p>
-              <p className="mt-3 leading-7 text-ink-soft">{market.text}</p>
+      <section id="countries" className="wrap scroll-mt-24 py-16">
+        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">International patients</p>
+        <h2 className="serif mt-2 text-4xl text-teal-deep">Countries we serve</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {COUNTRY_GROUPS.map((group) => (
+            <article key={group.title} className="card p-5">
+              <h3 className="serif text-2xl text-teal-deep">{group.title}</h3>
+              <ul className="country-chips mt-4">
+                {group.countries.map((country) => (
+                  <li key={country.name} className="country-chip">
+                    <span aria-hidden="true">{country.flag}</span>
+                    <span>{country.name}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
+        <p className="mt-6 text-ink-soft">
+          Not listed? Message us on{" "}
+          <a className="font-semibold text-teal underline" href={wa} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          . We help patients from any country.
+        </p>
       </section>
 
       <section id="faq" className="wrap scroll-mt-24 pb-8">
@@ -224,7 +296,10 @@ export default function HomePage() {
           </p>
           <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
             <Link className="btn btn-primary" href="/quote">Get a Free Treatment Quote</Link>
-            <Link className="btn btn-ghost" href="/sign-up">Create a patient account</Link>
+            <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              WhatsApp a coordinator
+            </a>
           </div>
         </div>
       </section>

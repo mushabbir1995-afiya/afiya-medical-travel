@@ -175,7 +175,7 @@ export function QuoteForm({
         <p className="hint">
           {signedIn
             ? "This request will be saved to your patient account."
-            : "You will receive a tracking reference. Create an account with the same email on this device to follow the case."}
+            : "You will receive a tracking reference. Message us on WhatsApp with that reference to follow the case."}
         </p>
         <button className="btn btn-primary" type="submit" disabled={pending}>
           {pending ? "Sending…" : "Submit free quote request"}
