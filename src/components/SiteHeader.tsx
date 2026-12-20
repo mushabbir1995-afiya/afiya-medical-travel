@@ -60,9 +60,9 @@ export function SiteHeader({ whatsappHref }: { whatsappHref: string }) {
         </div>
       </div>
       {open ? (
-        <div id="mobile-nav" className="mobile-nav wrap flex flex-col gap-3 pb-4">
+        <div id="mobile-nav" className="mobile-nav wrap flex flex-col gap-1 pb-4">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="font-semibold no-underline" onClick={() => setOpen(false)}>
+            <Link key={item.href} href={item.href} className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           ))}
