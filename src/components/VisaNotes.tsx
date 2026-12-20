@@ -6,11 +6,10 @@ export function VisaNotes() {
   return (
     <section className="card p-6">
       <p className="eyebrow">Medical visa</p>
-      <h2 className="serif text-2xl text-teal-deep">The Indian mission issues the visa</h2>
+      <h2 className="block-title">The Indian mission issues the visa</h2>
       <p className="mt-3 leading-7 text-ink-soft">
-        Afiya Medical Travel is a facilitator, not a hospital, and Afiya does not issue visas. The Indian
-        embassy or consulate for your country decides the medical visa and any attendant visa. A hospital
-        invitation letter is not a visa, and a visa is not guaranteed.
+        Afiya does not issue visas. The Indian embassy or consulate for your country decides the medical
+        visa and any attendant visa. A hospital invitation letter is not a visa, and a visa is not guaranteed.
       </p>
       <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
         <li>

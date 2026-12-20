@@ -49,15 +49,11 @@ const SHARED_USEFUL = [
   "One companion can be planned with the stay and airport pickup. Say yes or no when you first write. Rooms, local transport, and interpreter support can be planned for both of you.",
   "We can coordinate the recovery stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
   "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
-  "Typical stays on this site are planning guides only. The treating hospital decides the actual length of stay after reviewing your reports.",
-  "Typical cost figures on the treatment guide are Hyderabad NRI and international-patient estimates only, not a quote or a guarantee. The hospital figure is confirmed after report review.",
 ];
 
 const SHARED_HYDERABAD = [
-  "Afiya Medical Travel is a facilitator, not a hospital. We match reports to a partner hospital; the hospital provides the treatment and decides the plan of care.",
   "Hyderabad has hospitals with specialist teams across the procedures listed on this site. We work with accredited hospitals.",
   "Rajiv Gandhi International Airport connects Hyderabad with the Gulf, East Africa, and South Asia, which can mean a shorter journey for many families.",
-  "A coordinator helps get the hospital's invitation letter for your medical visa, plus airport pickup, a stay coordinated to your requested class, budget, and other preferences, and remote follow-up after you return home.",
 ];
 
 export const TREATMENT_GUIDES: TreatmentGuide[] = [

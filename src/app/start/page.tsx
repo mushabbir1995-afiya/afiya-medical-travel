@@ -27,17 +27,14 @@ export default async function StartPage({
     if (detected) redirect(`/countries/${detected.slug}`);
   }
 
-  const wa = whatsappHref(
-    "Hello Afiya Medical Travel, I would like to start with a short summary for care in Hyderabad.",
-  );
+  const wa = whatsappHref();
 
   return (
     <main className="wrap page-main">
       <p className="eyebrow">Before you write</p>
       <h1 className="serif section-title">What to send first</h1>
       <p className="section-copy max-w-3xl">
-        A short first message is enough to start. Afiya Medical Travel is a facilitator, not a hospital.
-        Use WhatsApp or the quote form. Do not send passport numbers in the first message.
+        A short first message is enough to start. Use WhatsApp or the quote form.
         If your country is listed, you can open a short page for that country. If the country is unknown,
         this general page is the place to start.
       </p>
@@ -45,7 +42,7 @@ export default async function StartPage({
         <CountrySwitch />
       </div>
       <div className="mt-8">
-        <StartGuide />
+        <StartGuide detailsTitle="Include these details" />
       </div>
       <div className="mt-8">
         <VisaNotes />

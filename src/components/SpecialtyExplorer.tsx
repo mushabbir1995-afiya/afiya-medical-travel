@@ -65,7 +65,7 @@ export function SpecialtyExplorer() {
             <article key={specialty.id} className="card overflow-hidden">
               <div className="flex flex-col gap-3 border-b border-line bg-sand/60 px-5 py-4 md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h3 className="serif text-2xl text-teal-deep">
+                  <h3 className="block-title">
                     <Link href={`/treatments/${specialty.id}`} className="no-underline hover:underline">
                       {specialty.name}
                     </Link>

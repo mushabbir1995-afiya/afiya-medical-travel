@@ -1,5 +1,4 @@
 import { QuoteForm } from "@/components/QuoteForm";
-import { StartGuide } from "@/components/StartGuide";
 import { getSessionUser } from "@/lib/auth";
 import { getSpecialty } from "@/lib/specialties";
 
@@ -25,9 +24,6 @@ export default async function QuotePage({
         Do not attach passport scans.
         {specialty ? ` Specialty pre-selected: ${getSpecialty(specialty)?.name}.` : ""}
       </p>
-      <div className="mt-8">
-        <StartGuide />
-      </div>
       <div className="mt-8">
         <QuoteForm
           defaultSpecialty={specialty}
