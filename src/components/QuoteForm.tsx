@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { HoneypotField } from "@/components/HoneypotField";
+import { PATIENT_LANGUAGES } from "@/lib/languages";
+import { setPatientLanguage, usePatientLanguage } from "@/lib/use-patient-language";
 import { REPORT_ACCEPT, REPORT_MAX_BYTES, REPORT_MAX_FILES } from "@/lib/report-limits";
 import { COUNTRIES, SPECIALTIES, TIMEFRAMES, getSpecialty } from "@/lib/specialties";
 
@@ -30,6 +32,7 @@ export function QuoteForm({
 }: Props) {
   const router = useRouter();
   const [specialty, setSpecialty] = useState(defaultSpecialty);
+  const language = usePatientLanguage();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -109,6 +112,22 @@ export function QuoteForm({
       <div className="field">
         <label htmlFor="phone">WhatsApp / phone number</label>
         <input id="phone" name="phone" type="tel" autoComplete="tel" required defaultValue={defaultPhone} placeholder="+971 50 000 0000" />
+      </div>
+      <div className="field">
+        <label htmlFor="language">Preferred language</label>
+        <select
+          id="language"
+          name="language"
+          value={language}
+          onChange={(event) => setPatientLanguage(event.target.value)}
+        >
+          <option value="">Select language</option>
+          {PATIENT_LANGUAGES.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
       </div>
       <p className="form-group md:col-span-2">Care request</p>
       <div className="field">

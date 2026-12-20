@@ -19,8 +19,8 @@ const serif = Fraunces({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Afiya Medical Travel | Treatment in Hyderabad",
-    template: "%s | Afiya Medical Travel",
+    default: "Niyyah Medical Travel | Treatment in Hyderabad",
+    template: "%s | Niyyah Medical Travel",
   },
   description:
     "World-class treatment in Hyderabad, fully arranged. Free treatment quotes, visa invitation letters, interpreters, and hospital coordination for international patients.",

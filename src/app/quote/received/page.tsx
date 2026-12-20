@@ -10,7 +10,7 @@ export default async function QuoteReceivedPage({
   searchParams: Promise<{ ref?: string }>;
 }) {
   const { ref } = await searchParams;
-  const reference = ref && /^AFIYA-[A-Z0-9]{6,12}$/.test(ref) ? ref : null;
+  const reference = ref && /^(?:AFIYA|NIYYAH)-[A-Z0-9]{6,12}$/.test(ref) ? ref : null;
   const wa = whatsappHref(reference ? whatsappInquiry({ reference }) : undefined);
 
   return (
@@ -26,7 +26,7 @@ export default async function QuoteReceivedPage({
           <p className="mt-5">Your request was saved. Keep the confirmation from the form submission.</p>
         )}
         <p className="mt-4 leading-7 text-ink-soft">
-          Status starts as Received. Afiya Medical Travel is a facilitator, not a hospital. If you attached
+          Status starts as Received. If you attached
           medical reports, they were stored privately for the site owner. Do not send passport scans.
           Message us on WhatsApp with your tracking reference to follow the request.
         </p>

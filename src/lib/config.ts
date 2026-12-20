@@ -27,7 +27,7 @@ export function whatsappInquiry(options?: { specialty?: string; reference?: stri
   const help = options?.specialty
     ? `I would like help with ${options.specialty} in Hyderabad.`
     : "I would like help with treatment in Hyderabad.";
-  const lines = ["Hello Afiya Medical Travel,", help];
+  const lines = ["Hello Niyyah Medical Travel,", help];
   if (options?.reference) lines.push(`Tracking reference: ${options.reference}`);
   lines.push(WHATSAPP_DETAILS);
   return lines.join("\n");
@@ -40,7 +40,7 @@ export function whatsappHref(message = WHATSAPP_INQUIRY): string {
 }
 
 export const SITE = {
-  name: "Afiya Medical Travel",
+  name: "Niyyah Medical Travel",
   city: "Hyderabad, India",
   tagline: "Treatment in Hyderabad, coordinated from first report to recovery.",
 };

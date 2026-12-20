@@ -7,9 +7,7 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
       <div className="footer-note">
         <div className="wrap py-4 text-sm leading-6 text-white">
           <p>
-            <strong>We are a facilitator, not a hospital.</strong> Afiya Medical Travel coordinates
-            appointments, travel support, and communication. Diagnosis, treatment, and hospital charges
-            are decided by the treating hospital and its clinicians.
+            <strong>We are a facilitator, not a hospital.</strong> Treatment is provided by the hospital or clinic.
           </p>
           <p className="mt-2">
             Read our{" "}
@@ -24,7 +22,7 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
         <div>
           <Logo light />
           <p className="mt-4 max-w-sm text-sm leading-6 text-white/75">
-            Afiya Medical Travel coordinates treatment in Hyderabad for international patients:
+            Niyyah Medical Travel coordinates treatment in Hyderabad for international patients:
             hospital matching, visa letters, interpreters, and recovery support.
           </p>
         </div>

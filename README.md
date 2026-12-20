@@ -1,6 +1,6 @@
-# Afiya Medical Travel
+# Niyyah Medical Travel
 
-Public website and patient portal for Afiya Medical Travel, a medical tourism concierge based in Hyderabad, India.
+Public website and patient portal for Niyyah Medical Travel, a medical tourism concierge based in Hyderabad, India.
 
 ## Local development
 
@@ -46,7 +46,7 @@ The owner reviews every quote at `/admin` with `ADMIN_PASSWORD`. Each new quote 
 
 On this computer, if `ADMIN_PASSWORD` is unset, the first admin visit creates a local password in `.admin-local-password`. That file is not committed.
 
-Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. Those figures are not a quote or a guarantee. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The first-message guide is at `/start`. If the host can detect a listed visitor country, `/start` opens that country page. Each listed country also has a page at `/countries/<name>`. Public pages are listed in `/sitemap.xml`, and `/robots.txt` points crawlers to that sitemap. The site states on every page that Afiya Medical Travel is a facilitator, not a hospital.
+Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. Those figures are not a quote or a guarantee. Patients request a quote, and hospital figures are shared after report review. A privacy policy is at `/privacy`. The first-message guide is at `/start`. If the host can detect a listed visitor country, `/start` opens that country page. Each listed country also has a page at `/countries/<name>`. Public pages are listed in `/sitemap.xml`, and `/robots.txt` points crawlers to that sitemap. The site states on every page that Niyyah Medical Travel is a facilitator, not a hospital.
 
 ## Scripts
 

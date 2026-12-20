@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { CountrySwitch } from "@/components/CountrySwitch";
 import { StartGuide } from "@/components/StartGuide";
-import { VisaNotes } from "@/components/VisaNotes";
+import { CountryVisaNotes } from "@/components/CountryVisaNotes";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 import { countryByIso, countryCodeFromHeaders } from "@/lib/country-pages";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "What to send first",
   description:
-    "What to include in a first message to Afiya Medical Travel, how companion travel is planned, and how the first reply works.",
+    "What to include in a first message to Niyyah Medical Travel, how companion travel is planned, and how the first reply works.",
 };
 
 export default async function StartPage({
@@ -45,7 +45,7 @@ export default async function StartPage({
         <StartGuide detailsTitle="Include these details" />
       </div>
       <div className="mt-8">
-        <VisaNotes />
+        <CountryVisaNotes />
       </div>
       <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
         <Link className="btn btn-primary" href="/quote">

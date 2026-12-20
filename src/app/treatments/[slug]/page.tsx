@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!guide) return { title: "Treatment guide" };
   return {
     title: guide.specialty.name,
-    description: `${guide.specialty.summary} Afiya Medical Travel is a facilitator, not a hospital.`,
+    description: `${guide.specialty.summary} Coordinated by Niyyah Medical Travel in Hyderabad.`,
   };
 }
 
@@ -46,10 +46,6 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       {guide.specialty.note ? (
         <p className="mt-3 max-w-3xl leading-7 text-ink-soft">{guide.specialty.note}</p>
       ) : null}
-      <p className="mt-3 max-w-3xl leading-7 text-ink-soft">
-        Afiya Medical Travel is a facilitator, not a hospital. The treating hospital or clinic decides
-        diagnosis, treatment, and hospital charges.
-      </p>
       <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
         <Link className="btn btn-primary" href={quoteHref}>
           Get a free quote
@@ -134,21 +130,11 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="card mt-5 p-6">
-        <h2 className="block-title">How Afiya stands out</h2>
-        <p className="mt-3 leading-7 text-ink-soft">
-          We coordinate specialist hospital care in Hyderabad, review reports before you travel, get the
-          hospital&apos;s invitation letter for your medical visa, and arrange airport pickup and interpreters.
-          Stay and practical support can be arranged on request. Coordination is written, and you can reach
-          a coordinator on WhatsApp.
-        </p>
-      </section>
-
-      <section className="card mt-5 p-6">
         <h2 className="block-title">Typical cost range</h2>
         <p className="mt-3 leading-7 text-ink-soft">
           {guide.estimates.length > 0
-            ? "These figures are typical Hyderabad NRI and international-patient estimates for planning. They are not a quote and not a guarantee. NRI and international hospital charges can differ from local rates. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."
-            : "This page does not show a package estimate. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."}
+            ? "These figures are typical Hyderabad NRI and international-patient estimates for planning. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp."
+            : "The authorised centre confirms evaluation charges after reviewing your reports. Request a quote or message us on WhatsApp."}
         </p>
         {estimateRange ? (
           <p className="mt-4 text-lg font-semibold text-teal-deep">

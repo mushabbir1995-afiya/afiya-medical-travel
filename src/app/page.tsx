@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { SpecialtyExplorer } from "@/components/SpecialtyExplorer";
-import { VisaNotes } from "@/components/VisaNotes";
-import { countrySlugForName } from "@/lib/country-pages";
+import { CountryVisaNotes } from "@/components/CountryVisaNotes";
 import { StartGuide } from "@/components/StartGuide";
+import { countrySlugForName } from "@/lib/country-pages";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 
 const TRUST = [
-  { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad. The hospital remains responsible for treatment." },
+  { title: "We work with accredited hospitals", text: "Care is arranged with accredited partner hospitals in Hyderabad." },
   { title: "Interpreters", text: "English, Spanish, German, Arabic, French, Swahili, and other languages for consultations and ward rounds." },
   { title: "Hyderabad airport", text: "Rajiv Gandhi International Airport connections, with pickup arranged on arrival." },
   { title: "Hospital quotes", text: "Request a quote for your case. Written hospital figures come after report review. Treatment guides show typical estimates only." },
@@ -16,7 +16,7 @@ const TRUST = [
 const HYDERABAD_PROS = [
   {
     title: "Specialist hospital care",
-    text: "Hyderabad has hospitals with teams in heart surgery, joint replacement, cancer care, transplants, fertility, eye care, and spine treatment. We match your reports to a partner hospital; the hospital provides the treatment.",
+    text: "Hyderabad has hospitals with teams in heart surgery, joint replacement, cancer care, transplants, fertility, eye care, and spine treatment. We match your reports to a partner hospital.",
   },
   {
     title: "Shorter journeys for many patients",
@@ -33,33 +33,6 @@ const HYDERABAD_PROS = [
   {
     title: "Care for you and a companion",
     text: "One companion can be planned with the stay and airport pickup. Say yes or no when you first write.",
-  },
-];
-
-const AFIYA_STANDS_OUT = [
-  {
-    title: "Hyderabad specialist hospitals",
-    text: "We work with accredited hospitals in Hyderabad and match your reports to a partner team. The hospital provides the treatment.",
-  },
-  {
-    title: "Report review before travel",
-    text: "A coordinator helps arrange hospital review of your reports and a written quote before you book flights.",
-  },
-  {
-    title: "Medical visa invitation letter",
-    text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa.",
-  },
-  {
-    title: "Stay and practical support on request",
-    text: "We can coordinate the stay to your requested class, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request.",
-  },
-  {
-    title: "Written coordination",
-    text: "Next steps, hospital options, and the written hospital quote are shared in writing after report review.",
-  },
-  {
-    title: "WhatsApp access",
-    text: "You can message a coordinator on WhatsApp to ask about treatment, travel, or the stay.",
   },
 ];
 
@@ -156,15 +129,15 @@ const COUNTRY_GROUPS = [
 const FAQS = [
   {
     q: "Are the cost ranges a quote?",
-    a: "No. Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. They are not a quote or a guarantee. Hospital charges depend on diagnosis, implants or devices, room category, and length of stay. The hospital figure is confirmed after report review. Request a quote or message us on WhatsApp.",
+    a: "Treatment pages show typical Hyderabad NRI and international-patient USD estimates for planning. The hospital figure is confirmed after report review, and that written figure is the quote for your case.",
   },
   {
-    q: "Are you a hospital?",
-    a: "No. Afiya Medical Travel is a facilitator, not a hospital. We coordinate appointments, travel support, and communication. Treatment is provided by the hospital or clinic.",
+    q: "Who provides the treatment?",
+    a: "Niyyah Medical Travel coordinates appointments, travel support, and communication with the hospital or clinic.",
   },
   {
     q: "Do you arrange the medical visa?",
-    a: "We can help get the hospital's invitation letter after a hospital accepts the case. The Indian mission issues the visa. The medical visa notes above cover the hospital letter and attendant rules.",
+    a: "We can help get the hospital's invitation letter after a hospital accepts the case. The Indian mission issues the visa. Check current rules with the Indian embassy or consulate that serves your country.",
   },
   {
     q: "Can a family member travel with me?",
@@ -172,7 +145,7 @@ const FAQS = [
   },
   {
     q: "Can you arrange the stay?",
-    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
+    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp.",
   },
   {
     q: "Which languages do interpreters cover?",
@@ -197,7 +170,7 @@ export default function HomePage() {
               Specialist treatment in Hyderabad, guided from first report to recovery.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-white/80">
-              Afiya Medical Travel helps international patients reach accredited hospitals in Hyderabad
+              Niyyah Medical Travel helps international patients reach accredited hospitals in Hyderabad
               for specialist care, with a coordinator, interpreter, and a written hospital quote before you fly.
             </p>
             <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
@@ -244,22 +217,6 @@ export default function HomePage() {
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {HYDERABAD_PROS.map((item) => (
-            <article key={item.title} className="card p-5">
-              <h3 className="card-title">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="stands-out" className="wrap section-block scroll-mt-24 pt-0">
-        <p className="eyebrow">Why patients coordinate with us</p>
-        <h2 className="serif section-title">How Afiya stands out</h2>
-        <p className="section-copy">
-          These are the parts of treatment in Hyderabad we arrange around the hospital&apos;s care.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {AFIYA_STANDS_OUT.map((item) => (
             <article key={item.title} className="card p-5">
               <h3 className="card-title">{item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-ink-soft">{item.text}</p>
@@ -350,7 +307,7 @@ export default function HomePage() {
       </section>
 
       <section className="wrap pb-8">
-        <VisaNotes />
+        <CountryVisaNotes />
       </section>
 
       <section id="faq" className="wrap scroll-mt-24 pb-8">

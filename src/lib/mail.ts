@@ -6,7 +6,7 @@ function notifyEmail(): string {
 }
 
 function fromAddress(): string {
-  return process.env.EMAIL_FROM?.trim() || "Afiya Medical Travel <beth.t@example.com>";
+  return process.env.EMAIL_FROM?.trim() || "Niyyah Medical Travel <beth.t@example.com>";
 }
 
 export async function notifyNewQuote(quote: QuoteRecord, fileCount = 0): Promise<void> {

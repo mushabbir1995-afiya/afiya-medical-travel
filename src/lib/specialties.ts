@@ -91,7 +91,7 @@ export const SPECIALTIES: Specialty[] = [
     name: "Organ Transplants (Liver, Kidney, Bone Marrow)",
     short: "Transplants",
     summary: "Evaluation at authorised transplant centres, as per Indian law.",
-    note: "Foreign patients needing a transplant must go through the hospital authorisation process, with strict donor rules. Afiya Medical Travel can help arrange evaluation at an authorised centre. Acceptance, donor eligibility, and treatment are decided by that centre under Indian law.",
+    note: "Foreign patients needing a transplant go through the hospital authorisation process, with strict donor rules. Niyyah Medical Travel can help arrange evaluation at an authorised centre. Acceptance, donor eligibility, and treatment are decided by that centre under Indian law.",
     procedures: [
       { name: "Kidney transplant evaluation", stay: "As advised by the centre" },
       { name: "Liver transplant evaluation", stay: "As advised by the centre" },
