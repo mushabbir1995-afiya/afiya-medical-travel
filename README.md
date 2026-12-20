@@ -11,7 +11,21 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Local data is stored in `.pglite/` when `DATABASE_URL` is unset. Published hosting uses Postgres.
+Local data is stored in `.pglite/` when `DATABASE_URL` is unset.
+
+## Free hosting
+
+This business site should not go on Vercel Hobby, because that free plan is limited to personal, non-commercial use.
+
+A $0 setup that allows a business site:
+
+1. Create a free [Neon](https://neon.com) project and copy its Postgres connection string.
+2. Create a free [Netlify](https://www.netlify.com) account. The Free plan does not take a card and cannot charge overage.
+3. Connect this repository in Netlify. The build command is `npm run build`.
+4. In Netlify, set `DATABASE_URL` to the Neon connection string, and set `WHATSAPP_NUMBER` to the live WhatsApp Business number.
+5. Deploy. The build runs the SQL migrations in `migrations/`.
+
+Neon Free sleeps after idle time and has monthly compute and storage limits. Netlify Free includes 300 credits a month and pauses the site if those credits run out. Neither free plan is a substitute for a paid production host if patient traffic grows.
 
 ## WhatsApp Business number
 

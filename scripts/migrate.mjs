@@ -9,8 +9,11 @@ if (url === "" || files.length === 0) {
   console.log("migrate: nothing to do");
   process.exit(0);
 }
+const connectionString = process.env.DATABASE_URL_UNPOOLED?.trim() || url;
+const needsSsl = /sslmode=require|neon\.tech/i.test(connectionString);
 const client = new pg.Client({
-  connectionString: process.env.DATABASE_URL_UNPOOLED?.trim() || url,
+  connectionString,
+  ssl: needsSsl ? { rejectUnauthorized: true } : undefined,
 });
 await client.connect();
 try {

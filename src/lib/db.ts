@@ -6,18 +6,27 @@ const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const cache = globalThis as unknown as { dbPool?: pg.Pool; dbLocal?: Promise<PGlite> };
 
+function poolConfig(connectionString: string): pg.PoolConfig {
+  const needsSsl = /sslmode=require|neon\.tech/i.test(connectionString);
+  return {
+    connectionString,
+    max: 5,
+    ssl: needsSsl ? { rejectUnauthorized: true } : undefined,
+  };
+}
+
 export async function sql<T = Record<string, unknown>>(
   text: string,
   params: unknown[] = [],
 ): Promise<T[]> {
   if (databaseUrl !== "") {
-    cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
+    cache.dbPool ??= new pg.Pool(poolConfig(databaseUrl));
     return (await cache.dbPool.query(text, params)).rows as T[];
   }
   const building =
     process.env.npm_lifecycle_event === "build" || process.env.NEXT_PHASE === "phase-production-build";
-  if (published && !building) {
-    throw new Error("DATABASE_URL is not set: declare the database in cursor-app.json and publish again");
+  if ((published || process.env.NODE_ENV === "production") && !building) {
+    throw new Error("DATABASE_URL is not set");
   }
   cache.dbLocal ??= startLocal().catch((error: unknown) => {
     cache.dbLocal = undefined;
