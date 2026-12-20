@@ -18,9 +18,9 @@ export default async function QuoteReceivedPage({
   );
 
   return (
-    <main className="wrap py-16">
+    <main className="wrap page-main">
       <div className="card mx-auto max-w-xl p-8 text-center">
-        <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Request received</p>
+        <p className="eyebrow">Request received</p>
         <h1 className="serif mt-3 text-4xl text-teal-deep">Thank you. Your case is with our team.</h1>
         {reference ? (
           <p className="mt-5 text-lg">

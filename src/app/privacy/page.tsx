@@ -4,10 +4,10 @@ export const metadata = { title: "Privacy policy" };
 
 export default function PrivacyPage() {
   return (
-    <main className="wrap py-12">
-      <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">Privacy policy</p>
-      <h1 className="serif mt-2 text-4xl text-teal-deep">How Afiya Medical Travel handles your information</h1>
-      <p className="mt-4 max-w-3xl leading-7 text-ink-soft">
+    <main className="wrap page-main">
+      <p className="eyebrow">Privacy policy</p>
+      <h1 className="serif section-title">How Afiya Medical Travel handles your information</h1>
+      <p className="section-copy max-w-3xl">
         Afiya Medical Travel is a facilitation service based in Hyderabad, India. We are not a hospital
         and we do not provide medical treatment. This policy explains what we collect when you request
         a quote, create a patient account, or contact us.

@@ -37,15 +37,27 @@ export function SiteHeader({ whatsappHref }: { whatsappHref: string }) {
             Get a free quote
           </Link>
         </div>
-        <button
-          className="btn btn-outline menu-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="mobile-header-actions">
+          <a
+            className="btn btn-whatsapp header-wa"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Afiya Medical Travel on WhatsApp"
+          >
+            <WhatsAppIcon />
+            WhatsApp
+          </a>
+          <button
+            className="btn btn-outline menu-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
       {open ? (
         <div id="mobile-nav" className="mobile-nav wrap flex flex-col gap-3 pb-4">

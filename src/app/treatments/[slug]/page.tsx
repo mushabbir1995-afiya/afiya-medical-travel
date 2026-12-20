@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappHref } from "@/lib/config";
 import { SPECIALTIES } from "@/lib/specialties";
-import { getTreatmentGuide, TREATMENT_GUIDES } from "@/lib/treatments";
+import {
+  ARRANGED_SUPPORT,
+  formatUsdEstimate,
+  getTreatmentGuide,
+  specialtyEstimateRange,
+  TREATMENT_GUIDES,
+} from "@/lib/treatments";
 
 export function generateStaticParams() {
   return TREATMENT_GUIDES.map((guide) => ({ slug: guide.slug }));
@@ -25,18 +31,19 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
   if (!guide) notFound();
 
   const quoteHref = `/quote?specialty=${guide.specialty.id}`;
+  const estimateRange = specialtyEstimateRange(guide.estimates);
   const wa = whatsappHref(
     `Hello Afiya Medical Travel, I would like a free treatment quote for ${guide.specialty.name} in Hyderabad.`,
   );
 
   return (
-    <main className="wrap py-12">
-      <p className="text-sm font-semibold tracking-[0.16em] text-copper uppercase">
+    <main className="wrap page-main">
+      <p className="eyebrow">
         <Link href="/treatments" className="no-underline hover:underline">
           Treatment guides
         </Link>
       </p>
-      <h1 className="serif mt-2 max-w-3xl text-4xl text-teal-deep md:text-5xl">{guide.specialty.name}</h1>
+      <h1 className="serif mt-2 max-w-3xl text-4xl leading-tight text-teal-deep md:text-5xl">{guide.specialty.name}</h1>
       <p className="mt-4 max-w-3xl text-lg leading-8 text-ink-soft">{guide.specialty.summary}</p>
       {guide.specialty.note ? (
         <p className="mt-3 max-w-3xl leading-7 text-ink-soft">{guide.specialty.note}</p>
@@ -130,11 +137,55 @@ export default async function TreatmentPage({ params }: { params: Promise<{ slug
         </ul>
       </section>
 
+      <section className="card mt-5 p-6">
+        <h2 className="serif text-3xl text-teal-deep">How Afiya stands out</h2>
+        <p className="mt-3 leading-7 text-ink-soft">
+          Afiya Medical Travel is a facilitator, not a hospital. We coordinate specialist hospital care in
+          Hyderabad, review reports before you travel, get the hospital&apos;s invitation letter for your
+          medical visa, and arrange airport pickup and interpreters. Stay and practical support can be
+          arranged on request. Coordination is written, and you can reach a coordinator on WhatsApp.
+        </p>
+      </section>
+
+      <section className="card mt-5 p-6">
+        <h2 className="serif text-3xl text-teal-deep">Typical cost range</h2>
+        <p className="mt-3 leading-7 text-ink-soft">
+          These figures are estimates for planning. They are not a quote and not a guarantee. The hospital
+          figure is confirmed after report review.
+        </p>
+        {estimateRange ? (
+          <p className="mt-4 text-lg font-semibold text-teal-deep">
+            Estimate for the procedures on this page: {estimateRange}
+          </p>
+        ) : null}
+        {guide.estimateNote ? (
+          <p className="mt-3 leading-7 text-ink-soft">{guide.estimateNote}</p>
+        ) : null}
+        {guide.estimates.length > 0 ? (
+          <ul className="mt-5 grid gap-3">
+            {guide.estimates.map((estimate) => (
+              <li key={estimate.procedure} className="estimate-row">
+                <p className="font-semibold text-teal-deep">{estimate.procedure}</p>
+                <p className="text-sm text-ink-soft">
+                  Estimate: {formatUsdEstimate(estimate.min, estimate.max)}
+                  {estimate.unit ? ` ${estimate.unit}` : ""}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
+
+      <section className="card mt-5 p-6">
+        <h2 className="serif text-3xl text-teal-deep">Arranged on request</h2>
+        <p className="mt-3 leading-7 text-ink-soft">{ARRANGED_SUPPORT}</p>
+      </section>
+
       <section className="hero mt-8 rounded-[28px] px-6 py-10 md:px-10">
         <h2 className="serif text-3xl md:text-4xl">Ready for a written quote?</h2>
         <p className="mt-3 max-w-2xl text-white/85">
           Send a short summary for {guide.specialty.name}. We will reply with next steps and a written
-          hospital quote after review. This site does not publish price lists.
+          hospital quote after review. Figures on this page are estimates, not a quote.
         </p>
         <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
           <Link className="btn btn-primary" href={quoteHref}>

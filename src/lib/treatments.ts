@@ -1,5 +1,12 @@
 import { getSpecialty, type Specialty } from "@/lib/specialties";
 
+export type CostEstimate = {
+  procedure: string;
+  min: number;
+  max: number;
+  unit?: string;
+};
+
 export type TreatmentGuide = {
   slug: string;
   covers: string[];
@@ -7,7 +14,29 @@ export type TreatmentGuide = {
   records: string[];
   useful: string[];
   hyderabad: string[];
+  estimates: CostEstimate[];
+  estimateNote?: string;
 };
+
+export const ARRANGED_SUPPORT =
+  "Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp.";
+
+export function formatUsdEstimate(min: number, max: number): string {
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(n);
+  return `${fmt(min)} – ${fmt(max)}`;
+}
+
+export function specialtyEstimateRange(estimates: CostEstimate[]): string | null {
+  if (estimates.length === 0) return null;
+  const min = Math.min(...estimates.map((item) => item.min));
+  const max = Math.max(...estimates.map((item) => item.max));
+  return formatUsdEstimate(min, max);
+}
 
 const SHARED_RECORDS = [
   "A short written summary of the diagnosis and the question you want the hospital to answer.",
@@ -21,7 +50,7 @@ const SHARED_USEFUL = [
   "We can coordinate the recovery stay as you request, including class of stay, budget, and other preferences. Ask on the quote form or WhatsApp. Afiya does not own hotels, run a fixed stay package, or guarantee a specific property.",
   "Interpreters can be arranged in English, Spanish, German, Arabic, French, Swahili, and other languages for consultations, admission, and ward rounds.",
   "Typical stays on this site are planning guides only. The treating hospital decides the actual length of stay after reviewing your reports.",
-  "Hospital charges are confirmed in a written quote after report review. This site does not publish price lists.",
+  "Typical cost figures on the treatment guide are estimates only, not a quote or a guarantee. The hospital figure is confirmed after report review.",
 ];
 
 const SHARED_HYDERABAD = [
@@ -58,6 +87,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Heart care in Hyderabad is coordinated with partner heart institutes. The hospital remains responsible for the procedure and recovery advice.",
     ],
+    estimates: [
+      { procedure: "Coronary angioplasty with stent", min: 3500, max: 5500 },
+      { procedure: "Coronary artery bypass (CABG)", min: 5500, max: 8500 },
+      { procedure: "Heart valve replacement", min: 7000, max: 12000 },
+      { procedure: "Pacemaker implantation", min: 4000, max: 7000 },
+    ],
   },
   {
     slug: "orthopedics",
@@ -84,6 +119,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     hyderabad: [
       ...SHARED_HYDERABAD,
       "Orthopedic planning in Hyderabad can combine hospital surgery with a recovery-friendly stay, arranged around the treating team's advice.",
+    ],
+    estimates: [
+      { procedure: "Total knee replacement (one knee)", min: 5500, max: 8000 },
+      { procedure: "Total hip replacement", min: 6000, max: 9000 },
+      { procedure: "ACL reconstruction", min: 3500, max: 5500 },
+      { procedure: "Shoulder arthroscopy", min: 3000, max: 5000 },
     ],
   },
   {
@@ -112,6 +153,14 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Cancer care is coordinated with partner hospitals. The treating team decides eligibility, the treatment plan, and what can safely be continued at home.",
     ],
+    estimates: [
+      { procedure: "Chemotherapy cycle planning", min: 800, max: 2500, unit: "per cycle" },
+      { procedure: "Radiation therapy course", min: 3000, max: 6500 },
+      { procedure: "Surgical tumour resection", min: 5000, max: 12000 },
+      { procedure: "Immunotherapy cycle planning", min: 2000, max: 6000, unit: "per cycle" },
+    ],
+    estimateNote:
+      "Chemotherapy and immunotherapy figures are per cycle. A full course depends on the plan the hospital sets after reviewing your reports.",
   },
   {
     slug: "gastro",
@@ -138,6 +187,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     hyderabad: [
       ...SHARED_HYDERABAD,
       "GI and liver care is arranged with partner hospitals in Hyderabad. The hospital decides the procedure and the recovery plan.",
+    ],
+    estimates: [
+      { procedure: "Laparoscopic gallbladder removal", min: 2500, max: 4000 },
+      { procedure: "ERCP", min: 1500, max: 3000 },
+      { procedure: "Bariatric / metabolic surgery", min: 4500, max: 7500 },
+      { procedure: "Liver resection", min: 6000, max: 11000 },
     ],
   },
   {
@@ -166,6 +221,13 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Fertility care is coordinated with registered ART clinics. The clinic decides eligibility and treatment under Indian law.",
     ],
+    estimates: [
+      { procedure: "IVF cycle", min: 2500, max: 4000 },
+      { procedure: "ICSI cycle", min: 3000, max: 4500 },
+      { procedure: "Egg freezing", min: 2000, max: 3500 },
+    ],
+    estimateNote:
+      "These estimates cover the listed clinic procedures only. Medicines, extra tests, and cycle changes can alter the clinic figure confirmed after review.",
   },
   {
     slug: "dental-cosmetic",
@@ -193,6 +255,14 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Dental and cosmetic care is arranged with partner clinics or hospitals. The treating clinician decides the plan and the healing timeline.",
     ],
+    estimates: [
+      { procedure: "Dental implant (per implant)", min: 600, max: 1200, unit: "per implant" },
+      { procedure: "Full-mouth rehabilitation", min: 6000, max: 12000 },
+      { procedure: "Porcelain veneers (per tooth)", min: 250, max: 450, unit: "per tooth" },
+      { procedure: "Rhinoplasty", min: 2200, max: 3800 },
+    ],
+    estimateNote:
+      "Implant and veneer figures are per implant or per tooth. A full plan depends on how many teeth the clinic treats.",
   },
   {
     slug: "ophthalmology",
@@ -220,6 +290,13 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Eye care is coordinated with partner hospitals. The ophthalmology team decides the procedure and when you can travel.",
     ],
+    estimates: [
+      { procedure: "Cataract surgery (per eye)", min: 800, max: 1600, unit: "per eye" },
+      { procedure: "LASIK / refractive surgery (both eyes)", min: 1200, max: 2200 },
+      { procedure: "Retinal surgery", min: 2500, max: 4800 },
+    ],
+    estimateNote:
+      "Corneal transplant evaluation is listed on this page as evaluation, not as a priced transplant. The hospital confirms that charge after report review.",
   },
   {
     slug: "transplants",
@@ -247,6 +324,9 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
       ...SHARED_HYDERABAD,
       "Transplant evaluation is arranged only at authorised centres, as per Indian law. The centre decides acceptance and treatment.",
     ],
+    estimates: [],
+    estimateNote:
+      "This page is about evaluation at an authorised transplant centre, as per Indian law. It is not an offer of a transplant, and this site does not publish a transplant package range. The centre confirms evaluation charges after reviewing your reports.",
   },
   {
     slug: "neuro",
@@ -273,6 +353,12 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     hyderabad: [
       ...SHARED_HYDERABAD,
       "Neurosurgery and spine care are coordinated with partner hospitals. The treating team decides the procedure and recovery plan.",
+    ],
+    estimates: [
+      { procedure: "Brain tumour surgery", min: 7000, max: 14000 },
+      { procedure: "Spine decompression / fusion", min: 5500, max: 10000 },
+      { procedure: "Aneurysm clipping or coiling", min: 8000, max: 15000 },
+      { procedure: "Deep brain stimulation", min: 16000, max: 26000 },
     ],
   },
 ];
