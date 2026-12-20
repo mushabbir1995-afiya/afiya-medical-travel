@@ -32,7 +32,7 @@ function makeReference(): string {
   const bytes = randomBytes(6);
   let out = "";
   for (const byte of bytes) out += ALPHABET[byte % ALPHABET.length];
-  return `AFIYA-${out}`;
+  return `NIYYAH-${out}`;
 }
 
 export async function createQuote(input: {

@@ -32,8 +32,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       <p className="eyebrow">Patients from {country.name}</p>
       <h1 className="serif section-title">{country.greeting}</h1>
       <p className="section-copy max-w-3xl">
-        Afiya Medical Travel is a facilitator, not a hospital. This page is for patients travelling from{" "}
-        {country.name} to Hyderabad. There is no Afiya office or local desk in {country.name}.
+        Niyyah Medical Travel coordinates treatment in Hyderabad for patients travelling from {country.name}.
       </p>
 
       <div className="mt-8">

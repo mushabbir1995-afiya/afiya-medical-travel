@@ -15,8 +15,7 @@ export default function TreatmentsIndexPage() {
       <p className="section-copy max-w-3xl">
         Listed in the order international patients most often ask about for care in Hyderabad. Read what each
         specialty covers, the usual timeline, and what to send before you travel.
-        Each guide includes typical Hyderabad NRI and international-patient cost estimates. Those figures are
-        not a quote or a guarantee. The hospital figure is confirmed after report review.
+        Each guide includes typical Hyderabad NRI and international-patient cost estimates. The hospital figure is confirmed after report review.
         {" "}
         <Link href="/start?view=general" className="font-semibold text-teal underline">
           See what to send first

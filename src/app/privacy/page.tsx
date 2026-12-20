@@ -6,11 +6,10 @@ export default function PrivacyPage() {
   return (
     <main className="wrap page-main">
       <p className="eyebrow">Privacy policy</p>
-      <h1 className="serif section-title">How Afiya Medical Travel handles your information</h1>
+      <h1 className="serif section-title">How Niyyah Medical Travel handles your information</h1>
       <p className="section-copy max-w-3xl">
-        Afiya Medical Travel is a facilitation service based in Hyderabad, India. We are not a hospital
-        and we do not provide medical treatment. This policy explains what we collect when you request
-        a quote, create a patient account, or contact us.
+        Niyyah Medical Travel coordinates treatment in Hyderabad, India. This policy explains what we
+        collect when you request a quote, create a patient account, or contact us.
       </p>
 
       <div className="mt-8 grid gap-5">
@@ -64,14 +63,6 @@ export default function PrivacyPage() {
               quote form
             </Link>{" "}
             or WhatsApp and include your tracking reference.
-          </p>
-        </section>
-
-        <section className="card p-6">
-          <h2 className="serif text-2xl text-teal-deep">Facilitator notice</h2>
-          <p className="mt-3 leading-7 text-ink-soft">
-            We are a facilitator, not a hospital. Clinical decisions, admission, donor or ART eligibility,
-            and final charges are the responsibility of the authorised hospital or registered clinic.
           </p>
         </section>
       </div>

@@ -3,6 +3,7 @@ import { rememberClaim } from "@/lib/claim";
 import { notifyNewQuote } from "@/lib/mail";
 import { createQuote, deleteQuote, saveQuoteFiles } from "@/lib/quotes";
 import { readReportFiles, REPORT_MAX_BYTES } from "@/lib/report-files";
+import { isPatientLanguage } from "@/lib/languages";
 import {
   COUNTRIES,
   SPECIALTY_IDS,
@@ -91,7 +92,7 @@ export async function POST(request: Request) {
   const { fields, files } = submission;
 
   if (honeypotFilled({ website: fields.website })) {
-    return Response.json({ ok: true, reference: "AFIYA-RECEIVED" });
+    return Response.json({ ok: true, reference: "NIYYAH-RECEIVED" });
   }
 
   const fullName = cleanText(fields.fullName, 120);
@@ -101,6 +102,7 @@ export async function POST(request: Request) {
   const specialty = cleanText(fields.specialty, 40);
   const procedure = cleanText(fields.procedure, 160);
   const timeframe = cleanText(fields.timeframe, 80);
+  const language = cleanText(fields.language, 40);
   const medicalSummary = cleanMultiline(fields.medicalSummary, 4000);
 
   if (fullName.length < 2) return jsonError("Please enter your full name.", 400);
@@ -116,6 +118,12 @@ export async function POST(request: Request) {
   if (medicalSummary.length < 12) {
     return jsonError("Please share a short medical summary so our team can review your case.", 400);
   }
+  if (language && !isPatientLanguage(language)) {
+    return jsonError("Please choose a preferred language.", 400);
+  }
+  const summaryWithLanguage = language
+    ? `Preferred language: ${language}\n\n${medicalSummary}`
+    : medicalSummary;
 
   const reports = await readReportFiles(files);
   if (reports.error) return jsonError(reports.error, 400);
@@ -130,7 +138,7 @@ export async function POST(request: Request) {
     specialty,
     procedure,
     timeframe,
-    medicalSummary,
+    medicalSummary: summaryWithLanguage,
   });
 
   try {

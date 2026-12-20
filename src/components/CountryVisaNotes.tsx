@@ -6,9 +6,10 @@ export function CountryVisaNotes() {
       <p className="eyebrow">Medical visa</p>
       <h2 className="block-title">The Indian mission issues the visa</h2>
       <p className="mt-3 leading-7 text-ink-soft">
-        Afiya Medical Travel does not issue visas. A hospital invitation letter is not a visa, and a visa
-        is not guaranteed. Once a hospital accepts your case, Afiya can help get that invitation letter.
-        You apply to the Indian mission.
+        After a hospital accepts your case, Niyyah Medical Travel can help arrange the hospital
+        invitation letter for your medical visa. You apply to the Indian embassy or consulate for
+        your country. An attendant visa can be requested for a companion when the hospital letter
+        supports it.
       </p>
       <p className="mt-3 leading-7 text-ink-soft">
         India&apos;s official e-Visa portal:{" "}
