@@ -68,6 +68,7 @@ export async function notifyPartnerInquiry(inquiry: PartnerInquiry): Promise<voi
     `New partner inquiry ${inquiry.reference}`,
     "",
     `Name: ${inquiry.full_name}`,
+    `Applying as: ${inquiry.applicant_type || "Organisation"}`,
     `Organisation: ${inquiry.organisation}`,
     `Country: ${inquiry.country}`,
     `Email: ${inquiry.email}`,

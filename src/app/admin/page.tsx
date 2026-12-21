@@ -123,7 +123,7 @@ export default async function AdminPage() {
                 <p className="text-sm font-semibold text-copper">{item.reference}</p>
                 <h3 className="serif text-2xl text-teal-deep">{item.full_name}</h3>
                 <p className="mt-1 text-sm text-ink-soft">
-                  {item.organisation} · {item.country}
+                  {item.applicant_type || "Organisation"} · {item.organisation} · {item.country}
                 </p>
                 <p className="mt-1 text-sm text-ink-soft">
                   {item.email} · {item.phone}

@@ -11,7 +11,10 @@ export function PartnerPageContent() {
       <p className="eyebrow">{t("Become a partner")}</p>
       <h1 className="serif section-title">{t("Partner with Niyyah Medical Travel")}</h1>
       <p className="section-copy max-w-3xl">
-        {t("Hospitals, clinics, and organisations can send a short inquiry. We reply using the details you provide.")}
+        {t("Hospitals, clinics, organisations, and agents in each country can send a short inquiry. We reply using the details you provide.")}
+      </p>
+      <p className="mt-3 max-w-3xl leading-7 text-ink-soft">
+        {t("Choose the country you work in. An agent can apply for that country.")}
       </p>
       <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-soft">
         {SITE.name}, {SITE.address}.

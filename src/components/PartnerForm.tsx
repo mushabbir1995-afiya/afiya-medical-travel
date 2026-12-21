@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { HoneypotField } from "@/components/HoneypotField";
+import { PARTNER_APPLICANT_TYPES } from "@/lib/partner-types";
 import { COUNTRIES } from "@/lib/specialties";
 import { useI18n } from "@/lib/use-i18n";
 
@@ -24,6 +25,7 @@ export function PartnerForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           fullName: String(form.get("fullName") ?? ""),
+          applicantType: String(form.get("applicantType") ?? ""),
           organisation: String(form.get("organisation") ?? ""),
           country: String(form.get("country") ?? ""),
           email: String(form.get("email") ?? ""),
@@ -52,7 +54,20 @@ export function PartnerForm() {
         <input id="fullName" name="fullName" autoComplete="name" required />
       </div>
       <div className="field">
-        <label htmlFor="organisation">{t("Organisation")}</label>
+        <label htmlFor="applicantType">{t("Applying as")}</label>
+        <select id="applicantType" name="applicantType" required defaultValue="">
+          <option value="" disabled>
+            {t("Select one")}
+          </option>
+          {PARTNER_APPLICANT_TYPES.map((type) => (
+            <option key={type} value={type}>
+              {t(type)}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="organisation">{t("Organisation, hospital, clinic, or agency")}</label>
         <input id="organisation" name="organisation" autoComplete="organization" required />
       </div>
       <div className="field">
@@ -80,6 +95,7 @@ export function PartnerForm() {
         <label htmlFor="message">{t("Short message")}</label>
         <textarea id="message" name="message" required />
         <p className="hint">
+          {t("If you are an agent, choose your country and name the agency or the name you work under.")}{" "}
           {t("Do not include passport numbers or medical reports in a partner inquiry.")}{" "}
           {t("See our")}{" "}
           <Link href="/privacy" className="font-semibold text-teal underline">
