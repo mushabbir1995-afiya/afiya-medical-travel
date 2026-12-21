@@ -18,7 +18,7 @@ export function PrivacyContent() {
           <h2 className="serif text-2xl text-teal-deep">{t("What we collect")}</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-ink-soft">
             <li>{t("Quote details: name, country of residence, email, WhatsApp or phone number, specialty, procedure, travel timeframe, the medical summary you choose to share, and any medical reports you attach. Reports are stored privately. Only the site owner can open them from the admin page.")}</li>
-            <li>{t("Partner inquiry details: name, organisation, country, email, phone or WhatsApp, and the short message you send.")}</li>
+            <li>{t("Partner inquiry details: name, whether you are a hospital, clinic, organisation, or agent, organisation or agency, country, email, phone or WhatsApp, and the short message you send.")}</li>
             <li>{t("Consultation request details: name, country, email, phone, request type, specialty, preferred language, and the short note you send.")}</li>
             <li>{t("Account details: name, email, and a hashed password if you create a patient portal account.")}</li>
             <li>{t("Follow-up notes you add to a saved request, such as travel dates or medical updates.")}</li>

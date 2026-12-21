@@ -1,4 +1,5 @@
 import { notifyPartnerInquiry } from "@/lib/mail";
+import { PARTNER_APPLICANT_TYPES } from "@/lib/partner-types";
 import { createPartnerInquiry } from "@/lib/partners";
 import { COUNTRIES } from "@/lib/specialties";
 import {
@@ -36,13 +37,19 @@ export async function POST(request: Request) {
 
   const fullName = cleanText(body.fullName, 120);
   const organisation = cleanText(body.organisation, 160);
+  const applicantType = cleanText(body.applicantType, 40);
   const country = cleanText(body.country, 80);
   const email = cleanText(body.email, 254).toLowerCase();
   const phone = cleanText(body.phone, 40);
   const message = cleanMultiline(body.message, 2000);
 
   if (fullName.length < 2) return jsonError("Please enter your full name.", 400);
-  if (organisation.length < 2) return jsonError("Please enter your organisation.", 400);
+  if (!PARTNER_APPLICANT_TYPES.includes(applicantType as (typeof PARTNER_APPLICANT_TYPES)[number])) {
+    return jsonError("Please choose whether you are a hospital, clinic, organisation, or agent.", 400);
+  }
+  if (organisation.length < 2) {
+    return jsonError("Please enter your organisation, hospital, clinic, or agency.", 400);
+  }
   if (!COUNTRIES.includes(country as (typeof COUNTRIES)[number])) {
     return jsonError("Please choose your country.", 400);
   }
@@ -53,6 +60,7 @@ export async function POST(request: Request) {
   const inquiry = await createPartnerInquiry({
     fullName,
     organisation,
+    applicantType: applicantType as (typeof PARTNER_APPLICANT_TYPES)[number],
     country,
     email,
     phone,
