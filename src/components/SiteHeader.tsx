@@ -189,6 +189,12 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
               {t(item.label)}
             </Link>
           ))}
+          <Link href="/consult" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Video consultation")}
+          </Link>
+          <Link href="/partner" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Become a partner")}
+          </Link>
           <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />
             WhatsApp

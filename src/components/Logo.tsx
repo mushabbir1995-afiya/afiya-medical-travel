@@ -10,19 +10,19 @@ export function LogoMark() {
     <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
       <rect width="64" height="64" rx="16" fill="#0B3330" />
       <rect x="3.2" y="3.2" width="57.6" height="57.6" rx="13.2" fill="none" stroke="#C4A15A" strokeWidth="1.3" />
-      <rect x="13.2" y="50.6" width="37.6" height="2.15" rx="0.55" fill="#C4A15A" />
-      <path
-        fill="#F4F0E6"
-        fillRule="evenodd"
-        d="M16.4 50.6V30.4C16.4 21.2 22.4 14.6 32 9.8c9.6 4.8 15.6 11.4 15.6 20.6v20.2H16.4ZM24.4 50.6V32.2c0-6.6 3.2-10.8 7.6-13.8 4.4 3 7.6 7.2 7.6 13.8v18.4H24.4Z"
-      />
-      <path
-        fill="none"
-        stroke="#C4A15A"
-        strokeWidth="1.05"
-        strokeLinejoin="round"
-        d="M24.4 50.6V32.2c0-6.6 3.2-10.8 7.6-13.8 4.4 3 7.6 7.2 7.6 13.8v18.4"
-      />
+      <g fill="#F4F0E6">
+        <rect x="8.2" y="18.2" width="6.4" height="33.6" rx="1.1" />
+        <rect x="18.2" y="22.4" width="5.6" height="29.4" rx="1" />
+        <rect x="40.2" y="22.4" width="5.6" height="29.4" rx="1" />
+        <rect x="49.4" y="18.2" width="6.4" height="33.6" rx="1.1" />
+        <path d="M8.2 18.2c0-3.5 1.4-5.8 3.2-5.8s3.2 2.3 3.2 5.8Z" />
+        <path d="M18.2 22.4c0-2.9 1.2-4.8 2.8-4.8s2.8 1.9 2.8 4.8Z" />
+        <path d="M40.2 22.4c0-2.9 1.2-4.8 2.8-4.8s2.8 1.9 2.8 4.8Z" />
+        <path d="M49.4 18.2c0-3.5 1.4-5.8 3.2-5.8s3.2 2.3 3.2 5.8Z" />
+        <rect x="23.4" y="28.6" width="17.2" height="23.2" />
+        <path fill="#0B3330" d="M27.1 51.8V40.4c0-3.5 1.9-6.4 4.9-8.6 3 2.2 4.9 5.1 4.9 8.6v11.4Z" />
+      </g>
+      <rect x="7.4" y="51.8" width="49.2" height="2" rx="0.5" fill="#C4A15A" />
     </svg>
   );
 }

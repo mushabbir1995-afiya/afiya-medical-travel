@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CountryFlightNotes } from "@/components/CountryFlightNotes";
 import { CountrySwitch } from "@/components/CountrySwitch";
 import { CountryVisaNotes } from "@/components/CountryVisaNotes";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
@@ -47,7 +48,11 @@ export function CountryPageContent({ country, wa }: { country: CountryPage; wa: 
       </div>
 
       <div className="mt-5">
-        <CountryVisaNotes />
+        <CountryFlightNotes country={country} />
+      </div>
+
+      <div className="mt-5">
+        <CountryVisaNotes country={country} />
       </div>
 
       <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">

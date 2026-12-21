@@ -333,6 +333,7 @@ export function HomeContent({ wa }: { wa: string }) {
           </p>
           <div className="hero-actions mt-6 flex flex-col gap-3 sm:flex-row">
             <Link className="btn btn-primary" href="/quote">{t("Get a Free Treatment Quote")}</Link>
+            <Link className="btn btn-outline" href="/consult">{t("Video consultation")}</Link>
             <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />
               {t("WhatsApp a coordinator")}
