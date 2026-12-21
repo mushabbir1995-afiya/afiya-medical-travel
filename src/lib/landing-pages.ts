@@ -13,11 +13,15 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: "NRI Parent Care",
     title: "Coordinate care in Hyderabad for parents living in India",
     intro:
-      "Adult children abroad can ask Niyyah Medical Travel to coordinate a parent’s hospital review, appointments, and practical support in Hyderabad. We work with accredited hospitals. The hospital decides the treatment plan.",
+      "Adult children abroad can ask Niyyah Medical Travel to coordinate a parent’s hospital review, appointments, and practical support in Hyderabad. We work with accredited hospitals. The hospital decides the treatment plan. Niyyah Medical Travel will take care of elderly parents, or recovering parents, in designated elderly care centres.",
     sections: [
       {
         title: "What we coordinate",
         text: "Share the parent’s reports and the question you want the hospital to answer. A coordinator helps arrange hospital review, a written quote after that review, appointments, interpreter support, and local travel for the visit.",
+      },
+      {
+        title: "Elderly and recovering parents",
+        text: "Niyyah Medical Travel will take care of elderly parents, or recovering parents, in designated elderly care centres.",
       },
       {
         title: "Who travels",

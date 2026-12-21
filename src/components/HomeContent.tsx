@@ -132,7 +132,7 @@ const CARE_PATHS = [
   {
     href: "/nri-parent-care",
     title: "NRI Parent Care",
-    text: "Coordinate hospital review and practical support in Hyderabad for parents.",
+    text: "Coordinate hospital review and practical support in Hyderabad for parents. Niyyah Medical Travel will take care of elderly parents, or recovering parents, in designated elderly care centres.",
   },
   {
     href: "/health-checkups",
