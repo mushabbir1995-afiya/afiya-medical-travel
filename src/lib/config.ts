@@ -42,13 +42,23 @@ export function whatsappHref(message = WHATSAPP_INQUIRY): string {
 export const SITE = {
   name: "Niyyah Medical Travel",
   city: "Hyderabad, India",
+  address: "Pillar 207, Rajendranagar, Hyderabad",
   tagline: "Treatment in Hyderabad, coordinated from first report to recovery.",
 };
+
+const SITE_URL = "https://niyyah-medical-travel.netlify.app";
+const LEGACY_SITE_HOST = "afiya-medical-travel.netlify.app";
 
 export function getSiteUrl(): string {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     process.env.URL?.trim() ||
-    "https://afiya-medical-travel.netlify.app";
-  return raw.replace(/\/$/, "");
+    SITE_URL;
+  const url = raw.replace(/\/$/, "");
+  try {
+    if (new URL(url).hostname === LEGACY_SITE_HOST) return SITE_URL;
+  } catch {
+    return SITE_URL;
+  }
+  return url;
 }

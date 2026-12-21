@@ -1,5 +1,6 @@
 import { QuoteForm } from "@/components/QuoteForm";
 import { getSessionUser } from "@/lib/auth";
+import { SITE } from "@/lib/config";
 import { getSpecialty } from "@/lib/specialties";
 
 export const metadata = { title: "Free treatment quote" };
@@ -23,6 +24,9 @@ export default async function QuotePage({
         You can add a written summary and, if you wish, attach PDF or image medical reports.
         Do not attach passport scans.
         {specialty ? ` Specialty pre-selected: ${getSpecialty(specialty)?.name}.` : ""}
+      </p>
+      <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-soft">
+        {SITE.name}, {SITE.address}.
       </p>
       <div className="mt-8">
         <QuoteForm
