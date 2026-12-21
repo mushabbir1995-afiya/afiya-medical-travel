@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE } from "@/lib/config";
 import { Logo } from "./Logo";
 
 export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
@@ -29,6 +30,8 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
         <div>
           <h2 className="serif text-lg">Visit & contact</h2>
           <p className="mt-3 text-sm leading-6 text-white/75">
+            {SITE.address}
+            <br />
             Hyderabad, Telangana, India
             <br />
             Rajiv Gandhi International Airport, Hyderabad
