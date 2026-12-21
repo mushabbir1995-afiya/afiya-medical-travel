@@ -5,7 +5,7 @@ import { TREATMENT_GUIDES } from "@/lib/treatments";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSiteUrl();
-  const pages = ["/", "/start", "/treatments", "/quote", "/privacy"];
+  const pages = ["/", "/start", "/treatments", "/quote", "/consult", "/partner", "/privacy"];
 
   return [
     ...pages.map((path) => ({

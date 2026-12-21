@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: country ? `Patients from ${country.name}` : "Country page",
     description: country
-      ? `Travel notes for patients from ${country.name} seeking treatment in Hyderabad. The Indian mission issues the medical visa.`
+      ? `Flights, e-Medical Visa notes, and travel guidance for patients from ${country.name} seeking treatment in Hyderabad.`
       : "Country page",
   };
 }

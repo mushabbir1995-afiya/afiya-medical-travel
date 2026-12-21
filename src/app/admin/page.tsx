@@ -3,6 +3,8 @@ import { AdminLoginForm } from "@/components/AdminLoginForm";
 import { AdminSignOut } from "@/components/AdminSignOut";
 import { AdminStatusForm } from "@/components/AdminStatusForm";
 import { isAdmin, prepareLocalAdminPassword } from "@/lib/admin";
+import { listConsultRequests } from "@/lib/consults";
+import { listPartnerInquiries } from "@/lib/partners";
 import { listAllQuotes } from "@/lib/quotes";
 import { getSpecialty } from "@/lib/specialties";
 
@@ -37,6 +39,8 @@ export default async function AdminPage() {
   }
 
   const quotes = await listAllQuotes();
+  const partners = await listPartnerInquiries();
+  const consults = await listConsultRequests();
 
   return (
     <main className="wrap py-12">
@@ -81,6 +85,55 @@ export default async function AdminPage() {
           ))}
         </ul>
       )}
+
+      <section className="mt-12">
+        <h2 className="serif text-3xl text-teal-deep">Consultation requests</h2>
+        <p className="mt-2 text-ink-soft">{consults.length} consultation request{consults.length === 1 ? "" : "s"} on file.</p>
+        {consults.length === 0 ? (
+          <p className="card mt-6 p-6 text-ink-soft">No consultation requests yet.</p>
+        ) : (
+          <ul className="mt-6 grid gap-4">
+            {consults.map((item) => (
+              <li key={item.id} className="card p-5">
+                <p className="text-sm font-semibold text-copper">{item.reference}</p>
+                <h3 className="serif text-2xl text-teal-deep">{item.full_name}</h3>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {item.request_type} · {getSpecialty(item.specialty)?.name ?? item.specialty} · {item.country}
+                </p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {item.email} · {item.phone}
+                  {item.language ? ` · ${item.language}` : ""}
+                </p>
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-ink-soft">{item.note}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section className="mt-12">
+        <h2 className="serif text-3xl text-teal-deep">Partner inquiries</h2>
+        <p className="mt-2 text-ink-soft">{partners.length} partner inquir{partners.length === 1 ? "y" : "ies"} on file.</p>
+        {partners.length === 0 ? (
+          <p className="card mt-6 p-6 text-ink-soft">No partner inquiries yet.</p>
+        ) : (
+          <ul className="mt-6 grid gap-4">
+            {partners.map((item) => (
+              <li key={item.id} className="card p-5">
+                <p className="text-sm font-semibold text-copper">{item.reference}</p>
+                <h3 className="serif text-2xl text-teal-deep">{item.full_name}</h3>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {item.organisation} · {item.country}
+                </p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  {item.email} · {item.phone}
+                </p>
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-ink-soft">{item.message}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </main>
   );
 }
