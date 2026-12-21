@@ -22,6 +22,17 @@ export function TeleconsultPageContent({ embed }: { embed: CalcomEmbed | null })
         {SITE.name}, {SITE.address}.
       </p>
       <CalScheduler embed={embed} />
+      <section className="card mt-8 p-6">
+        <h2 className="block-title">{t("Remote care and follow-up")}</h2>
+        <p className="mt-3 leading-7 text-ink-soft">
+          {t("After a visit, follow-up teleconsults, coordination of lab tests in the home country, and reminders for repeat visits and check-ups can be arranged. A paid second opinion or video consult starts on this page.")}
+        </p>
+        <p className="mt-3">
+          <Link href="/#support" className="font-semibold text-teal underline">
+            {t("See the support we can arrange")}
+          </Link>
+        </p>
+      </section>
       <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row">
         <Link className="btn btn-primary" href="/consult">
           {t("Send a consultation request")}

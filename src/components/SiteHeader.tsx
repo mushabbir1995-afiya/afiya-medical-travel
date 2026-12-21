@@ -189,6 +189,9 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
               {t(item.label)}
             </Link>
           ))}
+          <Link href="/#support" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Support we can arrange")}
+          </Link>
           <Link href="/consult" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
             {t("Video consultation")}
           </Link>

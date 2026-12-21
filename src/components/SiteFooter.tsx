@@ -49,6 +49,7 @@ export function SiteFooter({ whatsappHref }: { whatsappHref: string }) {
           <h2 className="serif text-lg">{t("Patients")}</h2>
           <div className="footer-links mt-3 flex flex-col gap-2 text-sm">
             <Link href="/treatments">{t("Treatment guides")}</Link>
+            <Link href="/#support">{t("Support we can arrange")}</Link>
             <Link href="/start">{t("What to send first")}</Link>
             <Link href="/quote">{t("Free treatment quote")}</Link>
             <Link href="/consult">{t("Video consultation")}</Link>

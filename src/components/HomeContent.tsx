@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ServiceGroups } from "@/components/ServiceGroups";
 import { SpecialtyExplorer } from "@/components/SpecialtyExplorer";
 import { CountryVisaNotes } from "@/components/CountryVisaNotes";
 import { StartGuide } from "@/components/StartGuide";
@@ -41,9 +42,9 @@ const HYDERABAD_PROS = [
 const JOURNEY = [
   { step: "01", title: "Free report review", text: "Share your reports. A coordinator helps arrange hospital review and a written quote for your case." },
   { step: "02", title: "Medical visa letter", text: "Once a hospital accepts your case, we get the hospital's invitation letter for your medical visa." },
-  { step: "03", title: "Airport pickup & stay", text: "Arrival transfer and a recovery stay coordinated to your request, including class of stay, budget, and other preferences." },
-  { step: "04", title: "Hospital & interpreter", text: "Appointments, admission, and daily coordination, with an interpreter beside you when you need one." },
-  { step: "05", title: "Tele-follow-up", text: "After you return home, we help schedule remote reviews with the treating team." },
+  { step: "03", title: "Airport pickup & stay", text: "Airport meet-and-greet, local travel, and a recovery stay coordinated to your request, including class of stay, budget, and other preferences." },
+  { step: "04", title: "Hospital & interpreter", text: "A case manager coordinates appointments, admission, interpreters, and hospital communication." },
+  { step: "05", title: "Tele-follow-up", text: "After you return home, follow-up teleconsults and check-up reminders can be arranged with the treating team." },
 ];
 
 const COUNTRY_GROUPS = [
@@ -170,7 +171,7 @@ const FAQS = [
   },
   {
     q: "Can you arrange the stay?",
-    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp.",
+    a: "Yes. We can coordinate the stay as you request, including class of stay, budget, and other preferences. Stay and recovery, meals, and other practical support are grouped on this page and can be arranged on request. Ask on the quote form or WhatsApp.",
   },
   {
     q: "Which languages do interpreters cover?",
@@ -254,6 +255,15 @@ export function HomeContent({ wa }: { wa: string }) {
         </div>
       </section>
 
+      <section id="support" className="wrap section-block scroll-mt-24" aria-labelledby="support-title">
+        <p className="eyebrow">{t("Around the hospital stay")}</p>
+        <h2 id="support-title" className="serif section-title">{t("Support we can arrange")}</h2>
+        <p className="section-copy">
+          {t("Ask for the help that fits your trip. These groups can be arranged on request, through the quote form or WhatsApp.")}
+        </p>
+        <ServiceGroups />
+      </section>
+
       <section className="trust-band" aria-label={t("Why Hyderabad")}>
         <div className="wrap trust-strip">
           {TRUST.map((item) => (
@@ -308,6 +318,11 @@ export function HomeContent({ wa }: { wa: string }) {
               </li>
             ))}
           </ol>
+          <p className="mt-6">
+            <Link href="/#support" className="font-semibold text-teal underline">
+              {t("See the support we can arrange")}
+            </Link>
+          </p>
         </div>
       </section>
 

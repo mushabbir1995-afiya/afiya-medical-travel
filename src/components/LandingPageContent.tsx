@@ -20,6 +20,13 @@ export function LandingPageContent({ page }: { page: LandingPage }) {
           <section key={section.title} className="card p-6">
             <h2 className="block-title">{t(section.title)}</h2>
             <p className="mt-3 leading-7 text-ink-soft">{t(section.text)}</p>
+            {section.title === "Support around the parent’s stay" ? (
+              <p className="mt-3">
+                <Link href="/#support" className="font-semibold text-teal underline">
+                  {t("See the support we can arrange")}
+                </Link>
+              </p>
+            ) : null}
           </section>
         ))}
       </div>

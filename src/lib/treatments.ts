@@ -19,7 +19,7 @@ export type TreatmentGuide = {
 };
 
 export const ARRANGED_SUPPORT =
-  "Flats, to-and-fro commute, meal planners, physiotherapy, and other practical support that fits a medical stay can be arranged on request. Ask on the quote form or WhatsApp.";
+  "Stay and recovery, case management, arrival and travel, meals and faith, remote care and follow-up, and family visits during the stay can be arranged on request. Ask on the quote form or WhatsApp.";
 
 export function formatUsdEstimate(min: number, max: number): string {
   const fmt = (n: number) =>
