@@ -1,6 +1,8 @@
 import { ConsultPageContent } from "@/components/ConsultPageContent";
 import { getConsultBookingUrl, getConsultPaymentUrl } from "@/lib/booking";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Video consultation and second opinion",
   description:

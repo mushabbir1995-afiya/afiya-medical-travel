@@ -31,7 +31,8 @@ export function PrivacyContent() {
           <p className="mt-3 leading-7 text-ink-soft">
             {t("We use this information to review your request, coordinate with partner hospitals, prepare a hospital quote, arrange invitation letters and travel support, and reply to you. When a new quote request is saved, we send an email notice to the coordination team. The site owner can review requests and update their status on a password-protected admin page. We do not sell patient information.")}{" "}
             {t("When a partner inquiry is saved, we send an email notice to the same coordination team that receives quote requests.")}{" "}
-            {t("When a consultation request is saved, we send an email notice to the same coordination team that receives quote requests.")}
+            {t("When a consultation request is saved, we send an email notice to the same coordination team that receives quote requests.")}{" "}
+            {t("If the teleconsult page shows a Cal.com calendar and you book a time there, Cal.com collects the booking details under its own terms.")}
           </p>
         </section>
 

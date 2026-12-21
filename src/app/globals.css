@@ -145,6 +145,29 @@ a { color: inherit; }
   padding-block: 2.75rem 3.5rem;
 }
 
+.cal-embed-inline {
+  width: 100%;
+  min-height: 720px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+
+.cal-embed-inline iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 0;
+}
+
+.cal-embed-empty {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  background: var(--sand);
+}
+
 .block-title {
   margin: 0;
   color: var(--teal-deep);

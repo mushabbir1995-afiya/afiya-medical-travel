@@ -309,6 +309,29 @@ export function HomeContent({ wa }: { wa: string }) {
       </section>
 
       <section className="wrap pb-8">
+        <p className="eyebrow">{t("More ways we help")}</p>
+        <h2 className="serif section-title">{t("Care for families, visitors, and partners")}</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <Link href="/nri-parent-care" className="card p-5 no-underline">
+            <h3 className="block-title">{t("NRI Parent Care")}</h3>
+            <p className="mt-2 leading-7 text-ink-soft">{t("Coordinate hospital review and practical support in Hyderabad for parents.")}</p>
+          </Link>
+          <Link href="/health-checkups" className="card p-5 no-underline">
+            <h3 className="block-title">{t("Health Checkups for Visitors")}</h3>
+            <p className="mt-2 leading-7 text-ink-soft">{t("Ask about a hospital health checkup during a visit to Hyderabad.")}</p>
+          </Link>
+          <Link href="/dental-eye-care" className="card p-5 no-underline">
+            <h3 className="block-title">{t("Dental & Eye Care Trips")}</h3>
+            <p className="mt-2 leading-7 text-ink-soft">{t("Plan a dental or eye care trip, with the clinician deciding the treatment plan.")}</p>
+          </Link>
+          <Link href="/corporate-partnerships" className="card p-5 no-underline">
+            <h3 className="block-title">{t("Corporate & Insurer Partnerships")}</h3>
+            <p className="mt-2 leading-7 text-ink-soft">{t("Companies and insurance organisations can send a partnership inquiry.")}</p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="wrap pb-8">
         <CountryVisaNotes />
       </section>
 
