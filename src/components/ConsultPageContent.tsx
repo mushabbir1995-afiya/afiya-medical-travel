@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ConsultForm } from "@/components/ConsultForm";
 import { SITE } from "@/lib/config";
 import { useI18n } from "@/lib/use-i18n";
@@ -39,6 +40,11 @@ export function ConsultPageContent({
       ) : null}
       <p className="mt-4 max-w-3xl text-sm leading-6 text-ink-soft">
         {SITE.name}, {SITE.address}.
+      </p>
+      <p className="mt-4">
+        <Link href="/teleconsult" className="font-semibold text-teal underline">
+          {t("Open the teleconsult booking page")}
+        </Link>
       </p>
       <div className="mt-8">
         <ConsultForm />

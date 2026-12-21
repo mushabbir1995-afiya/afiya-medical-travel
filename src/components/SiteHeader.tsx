@@ -192,6 +192,21 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
           <Link href="/consult" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
             {t("Video consultation")}
           </Link>
+          <Link href="/teleconsult" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Teleconsult booking")}
+          </Link>
+          <Link href="/nri-parent-care" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("NRI Parent Care")}
+          </Link>
+          <Link href="/health-checkups" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Health Checkups for Visitors")}
+          </Link>
+          <Link href="/dental-eye-care" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Dental & Eye Care Trips")}
+          </Link>
+          <Link href="/corporate-partnerships" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
+            {t("Corporate & Insurer Partnerships")}
+          </Link>
           <Link href="/partner" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
             {t("Become a partner")}
           </Link>
