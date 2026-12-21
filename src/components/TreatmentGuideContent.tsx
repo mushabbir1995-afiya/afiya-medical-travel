@@ -154,6 +154,11 @@ export function TreatmentGuideContent({
       <section className="card mt-5 p-6">
         <h2 className="block-title">{t("Arranged on request")}</h2>
         <p className="mt-3 leading-7 text-ink-soft">{t(ARRANGED_SUPPORT)}</p>
+        <p className="mt-3">
+          <Link href="/#support" className="font-semibold text-teal underline">
+            {t("See the support we can arrange")}
+          </Link>
+        </p>
       </section>
 
       <p className="mt-8">

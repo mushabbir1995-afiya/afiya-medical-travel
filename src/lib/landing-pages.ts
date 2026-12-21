@@ -24,6 +24,10 @@ export const LANDING_PAGES: LandingPage[] = [
         text: "Niyyah Medical Travel will take care of elderly parents, or recovering parents, in designated elderly care centres.",
       },
       {
+        title: "Support around the parent’s stay",
+        text: "Around the hospital visit, a parent can ask for stay and recovery support, case management, arrival help, and meals that fit their diet and faith. The support groups are listed on the homepage.",
+      },
+      {
         title: "Who travels",
         text: "A parent can attend with a companion. Say who will travel when you first write. Stay, airport pickup, and interpreter support can be planned for the people making the trip.",
       },
