@@ -128,6 +128,29 @@ const COUNTRY_GROUPS = [
   },
 ];
 
+const CARE_PATHS = [
+  {
+    href: "/nri-parent-care",
+    title: "NRI Parent Care",
+    text: "Coordinate hospital review and practical support in Hyderabad for parents.",
+  },
+  {
+    href: "/health-checkups",
+    title: "Health Checkups for Visitors",
+    text: "Ask about a hospital health checkup during a visit to Hyderabad.",
+  },
+  {
+    href: "/dental-eye-care",
+    title: "Dental & Eye Care Trips",
+    text: "Plan a dental or eye care trip, with the clinician deciding the treatment plan.",
+  },
+  {
+    href: "/corporate-partnerships",
+    title: "Corporate & Insurer Partnerships",
+    text: "Companies and insurance organisations can send a partnership inquiry.",
+  },
+];
+
 const FAQS = [
   {
     q: "Are the cost ranges a quote?",
@@ -164,6 +187,19 @@ export function HomeContent({ wa }: { wa: string }) {
 
   return (
     <main>
+      <nav className="path-strip" aria-label={t("Pages for families, visitors, and partners")}>
+        <div className="wrap">
+          <p className="path-strip-label">{t("Start with the page that fits your visit")}</p>
+          <div className="path-strip-grid">
+            {CARE_PATHS.map((item) => (
+              <Link key={item.href} href={item.href} className="path-strip-link">
+                {t(item.title)}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </nav>
+
       <section className="hero">
         <div className="wrap grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
           <div>
@@ -196,6 +232,25 @@ export function HomeContent({ wa }: { wa: string }) {
               Welcome · Hola · Willkommen · أهلاً وسهلاً · Bienvenue · Karibu
             </p>
           </aside>
+        </div>
+      </section>
+
+      <section id="care-paths" className="path-band scroll-mt-24" aria-labelledby="care-paths-title">
+        <div className="wrap">
+          <p className="eyebrow">{t("Pages for families, visitors, and partners")}</p>
+          <h2 id="care-paths-title" className="serif section-title">{t("Care for families, visitors, and partners")}</h2>
+          <p className="section-copy">
+            {t("Choose a page for parents abroad, a visitor checkup, dental or eye care, or a partnership.")}
+          </p>
+          <div className="path-grid mt-6">
+            {CARE_PATHS.map((item) => (
+              <Link key={item.href} href={item.href} className="card path-card no-underline">
+                <h3 className="block-title">{t(item.title)}</h3>
+                <p className="mt-2 leading-7 text-ink-soft">{t(item.text)}</p>
+                <span className="path-open">{t("Open this page")}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -306,29 +361,6 @@ export function HomeContent({ wa }: { wa: string }) {
           </a>
           . {t("We help patients from any country.")}
         </p>
-      </section>
-
-      <section className="wrap pb-8">
-        <p className="eyebrow">{t("More ways we help")}</p>
-        <h2 className="serif section-title">{t("Care for families, visitors, and partners")}</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <Link href="/nri-parent-care" className="card p-5 no-underline">
-            <h3 className="block-title">{t("NRI Parent Care")}</h3>
-            <p className="mt-2 leading-7 text-ink-soft">{t("Coordinate hospital review and practical support in Hyderabad for parents.")}</p>
-          </Link>
-          <Link href="/health-checkups" className="card p-5 no-underline">
-            <h3 className="block-title">{t("Health Checkups for Visitors")}</h3>
-            <p className="mt-2 leading-7 text-ink-soft">{t("Ask about a hospital health checkup during a visit to Hyderabad.")}</p>
-          </Link>
-          <Link href="/dental-eye-care" className="card p-5 no-underline">
-            <h3 className="block-title">{t("Dental & Eye Care Trips")}</h3>
-            <p className="mt-2 leading-7 text-ink-soft">{t("Plan a dental or eye care trip, with the clinician deciding the treatment plan.")}</p>
-          </Link>
-          <Link href="/corporate-partnerships" className="card p-5 no-underline">
-            <h3 className="block-title">{t("Corporate & Insurer Partnerships")}</h3>
-            <p className="mt-2 leading-7 text-ink-soft">{t("Companies and insurance organisations can send a partnership inquiry.")}</p>
-          </Link>
-        </div>
       </section>
 
       <section className="wrap pb-8">
