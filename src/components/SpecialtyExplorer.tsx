@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SPECIALTIES } from "@/lib/specialties";
+import { useI18n } from "@/lib/use-i18n";
 
 export function SpecialtyExplorer() {
+  const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState("all");
 
@@ -17,32 +19,35 @@ export function SpecialtyExplorer() {
         specialty.name,
         specialty.summary,
         specialty.note ?? "",
-        ...specialty.procedures.map((p) => p.name),
+        t(specialty.name),
+        t(specialty.summary),
+        specialty.note ? t(specialty.note) : "",
+        ...specialty.procedures.flatMap((p) => [p.name, t(p.name)]),
       ]
         .join(" ")
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [active, query]);
+  }, [active, query, t]);
 
   return (
     <div>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="field max-w-md flex-1">
-          <label htmlFor="specialty-search">Search specialties or procedures</label>
+          <label htmlFor="specialty-search">{t("Search specialties or procedures")}</label>
           <input
             id="specialty-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. knee replacement, IVF, cataract"
+            placeholder={t("e.g. knee replacement, IVF, cataract")}
           />
         </div>
-        <p className="hint">Hospital quotes are prepared after report review. Treatment guides show typical estimates only.</p>
+        <p className="hint">{t("Hospital quotes are prepared after report review. Treatment guides show typical estimates only.")}</p>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by specialty">
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t("Filter by specialty")}>
         <button className="chip" type="button" aria-pressed={active === "all"} onClick={() => setActive("all")}>
-          All specialties
+          {t("All specialties")}
         </button>
         {SPECIALTIES.map((specialty) => (
           <button
@@ -52,14 +57,14 @@ export function SpecialtyExplorer() {
             aria-pressed={active === specialty.id}
             onClick={() => setActive(specialty.id)}
           >
-            {specialty.short}
+            {t(specialty.short)}
           </button>
         ))}
       </div>
 
       <div className="mt-6 grid gap-5">
         {filtered.length === 0 ? (
-          <p className="card p-6">No matching procedures. Try another search, or request a quote and we will advise.</p>
+          <p className="card p-6">{t("No matching procedures. Try another search, or request a quote and we will advise.")}</p>
         ) : (
           filtered.map((specialty) => (
             <article key={specialty.id} className="card overflow-hidden">
@@ -67,33 +72,33 @@ export function SpecialtyExplorer() {
                 <div>
                   <h3 className="block-title">
                     <Link href={`/treatments/${specialty.id}`} className="no-underline hover:underline">
-                      {specialty.name}
+                      {t(specialty.name)}
                     </Link>
                   </h3>
-                  <p className="mt-1 text-sm text-ink-soft">{specialty.summary}</p>
-                  {specialty.note ? <p className="mt-2 text-sm leading-6 text-ink-soft">{specialty.note}</p> : null}
+                  <p className="mt-1 text-sm text-ink-soft">{t(specialty.summary)}</p>
+                  {specialty.note ? <p className="mt-2 text-sm leading-6 text-ink-soft">{t(specialty.note)}</p> : null}
                   <p className="mt-2">
                     <Link href={`/treatments/${specialty.id}`} className="text-sm font-semibold text-teal underline">
-                      Read the treatment guide
+                      {t("Read the treatment guide")}
                     </Link>
                   </p>
                 </div>
                 <Link className="btn btn-primary shrink-0" href={`/quote?specialty=${specialty.id}`}>
-                  Request a quote
+                  {t("Request a quote")}
                 </Link>
               </div>
               <ul className="px-5">
                 {specialty.procedures.map((procedure) => (
                   <li key={procedure.name} className="procedure-row">
                     <div>
-                      <p className="font-semibold text-teal-deep">{procedure.name}</p>
-                      <p className="text-sm text-ink-soft">Typical stay: {procedure.stay}</p>
+                      <p className="font-semibold text-teal-deep">{t(procedure.name)}</p>
+                      <p className="text-sm text-ink-soft">{t("Typical stay: {stay}", { stay: t(procedure.stay) })}</p>
                     </div>
                     <Link
                       className="font-semibold text-teal underline"
                       href={`/quote?specialty=${specialty.id}&procedure=${encodeURIComponent(procedure.name)}`}
                     >
-                      Request a quote
+                      {t("Request a quote")}
                     </Link>
                   </li>
                 ))}

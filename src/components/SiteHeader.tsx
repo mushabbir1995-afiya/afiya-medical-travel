@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { whatsappInquiry } from "@/lib/config";
+import { LANGUAGE_NATIVE_LABEL } from "@/lib/i18n/locale";
 import { PATIENT_LANGUAGES } from "@/lib/languages";
-import { setPatientLanguage, usePatientLanguage } from "@/lib/use-patient-language";
 import { SPECIALTIES } from "@/lib/specialties";
+import { useI18n } from "@/lib/use-i18n";
+import { setPatientLanguage } from "@/lib/use-patient-language";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -42,7 +44,7 @@ function syncWhatsAppLinks(language: string) {
 export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref: string }) {
   const [open, setOpen] = useState(false);
   const [treatmentsOpen, setTreatmentsOpen] = useState(false);
-  const language = usePatientLanguage();
+  const { language, t } = useI18n();
   const wa = language ? withLanguage(initialWhatsappHref, language) : initialWhatsappHref;
 
   useEffect(() => {
@@ -57,10 +59,10 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
     <header className="site-header">
       <div className="wrap flex items-center justify-between gap-4 py-2.5">
         <Logo />
-        <nav className="desktop-nav items-center gap-5" aria-label="Primary">
+        <nav className="desktop-nav items-center gap-5" aria-label={t("Primary")}>
           {NAV.slice(0, 2).map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
           <div
@@ -75,12 +77,12 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
               aria-controls="treatment-menu"
               onClick={() => setTreatmentsOpen((value) => !value)}
             >
-              Treatments
+              {t("Treatments")}
             </button>
             {treatmentsOpen ? (
               <div id="treatment-menu" className="nav-dropdown-menu">
                 <Link href="/treatments" onClick={() => setTreatmentsOpen(false)}>
-                  All treatment guides
+                  {t("All treatment guides")}
                 </Link>
                 {SPECIALTIES.map((specialty) => (
                   <Link
@@ -88,7 +90,7 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
                     href={`/treatments/${specialty.id}`}
                     onClick={() => setTreatmentsOpen(false)}
                   >
-                    {specialty.short}
+                    {t(specialty.short)}
                   </Link>
                 ))}
               </div>
@@ -96,22 +98,22 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
           </div>
           {NAV.slice(2).map((item) => (
             <Link key={item.href} href={item.href}>
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
         </nav>
         <div className="desktop-actions items-center gap-2">
           <label className="header-language">
-            <span className="sr-only">Preferred language</span>
+            <span className="sr-only">{t("Language")}</span>
             <select
-              aria-label="Preferred language"
+              aria-label={t("Language")}
               value={language}
               onChange={(event) => chooseLanguage(event.target.value)}
             >
-              <option value="">Language</option>
+              <option value="">{t("Language")}</option>
               {PATIENT_LANGUAGES.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {item === "Other" ? t("Other") : LANGUAGE_NATIVE_LABEL[item]}
                 </option>
               ))}
             </select>
@@ -121,7 +123,7 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
             WhatsApp
           </a>
           <Link className="btn btn-primary" href="/quote">
-            Get a free quote
+            {t("Get a free quote")}
           </Link>
         </div>
         <div className="mobile-header-actions">
@@ -130,7 +132,7 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
             href={wa}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with Niyyah Medical Travel on WhatsApp"
+            aria-label={t("Chat with Niyyah Medical Travel on WhatsApp")}
           >
             <WhatsAppIcon />
             WhatsApp
@@ -142,35 +144,35 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? t("Close") : t("Menu")}
           </button>
         </div>
       </div>
       {open ? (
         <div id="mobile-nav" className="mobile-nav wrap flex flex-col gap-1 pb-4">
           <label className="header-language header-language-mobile">
-            <span>Preferred language</span>
+            <span>{t("Language")}</span>
             <select
-              aria-label="Preferred language"
+              aria-label={t("Language")}
               value={language}
               onChange={(event) => chooseLanguage(event.target.value)}
             >
-              <option value="">Choose a language</option>
+              <option value="">{t("Choose a language")}</option>
               {PATIENT_LANGUAGES.map((item) => (
                 <option key={item} value={item}>
-                  {item}
+                  {item === "Other" ? t("Other") : LANGUAGE_NATIVE_LABEL[item]}
                 </option>
               ))}
             </select>
           </label>
           {NAV.slice(0, 2).map((item) => (
             <Link key={item.href} href={item.href} className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
-          <p className="mobile-nav-label">Treatments</p>
+          <p className="mobile-nav-label">{t("Treatments")}</p>
           <Link href="/treatments" className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
-            All treatment guides
+            {t("All treatment guides")}
           </Link>
           {SPECIALTIES.map((specialty) => (
             <Link
@@ -179,12 +181,12 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
               className="mobile-nav-link mobile-nav-sub no-underline"
               onClick={() => setOpen(false)}
             >
-              {specialty.name}
+              {t(specialty.name)}
             </Link>
           ))}
           {NAV.slice(2).map((item) => (
             <Link key={item.href} href={item.href} className="mobile-nav-link font-semibold no-underline" onClick={() => setOpen(false)}>
-              {item.label}
+              {t(item.label)}
             </Link>
           ))}
           <a className="btn btn-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
@@ -192,7 +194,7 @@ export function SiteHeader({ whatsappHref: initialWhatsappHref }: { whatsappHref
             WhatsApp
           </a>
           <Link className="btn btn-primary" href="/quote">
-            Get a free quote
+            {t("Get a free quote")}
           </Link>
         </div>
       ) : null}

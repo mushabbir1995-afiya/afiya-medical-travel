@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "@/lib/use-i18n";
 
 export const LOGO_TAGLINE = "World-class treatment in Hyderabad, fully arranged";
 
@@ -25,17 +28,19 @@ export function LogoMark() {
 }
 
 export function Logo({ light = false }: { light?: boolean }) {
+  const { t } = useI18n();
+  const tagline = t(LOGO_TAGLINE);
   return (
     <Link
       href="/"
       className={`logo-lockup no-underline ${light ? "logo-lockup-light" : ""}`}
-      aria-label={`Niyyah Medical Travel home. ${LOGO_TAGLINE}`}
+      aria-label={`${t("Niyyah Medical Travel home")}. ${tagline}`}
     >
       <LogoMark />
       <span className="logo-copy">
         <span className="logo-name serif">Niyyah</span>
-        <span className="logo-kicker">Medical Travel</span>
-        <span className="logo-tagline">{LOGO_TAGLINE}</span>
+        <span className="logo-kicker">{t("Medical Travel")}</span>
+        <span className="logo-tagline">{tagline}</span>
       </span>
     </Link>
   );

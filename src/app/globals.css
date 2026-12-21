@@ -52,6 +52,34 @@ body {
   line-height: 1.6;
 }
 
+html[lang="ar"] body {
+  font-family: var(--font-arabic), var(--font-sans), "Segoe UI", sans-serif;
+}
+
+html[data-lang-pending] body {
+  visibility: hidden;
+}
+
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: 12px;
+}
+
+html[dir="rtl"] .nav-dropdown-menu {
+  left: auto;
+  right: -12px;
+}
+
+html[dir="rtl"] .mobile-nav-sub {
+  padding-left: 0;
+  padding-right: 12px;
+}
+
+html[dir="rtl"] .list-disc {
+  padding-left: 0;
+  padding-right: 1.25rem;
+}
+
 a { color: inherit; }
 
 :focus-visible {
@@ -471,9 +499,18 @@ a { color: inherit; }
 }
 
 @media (min-width: 1180px) {
+  .site-header .wrap {
+    width: min(1240px, calc(100% - 24px));
+    gap: 12px;
+  }
   .site-header .logo-tagline { display: none; }
-  .site-header .logo-lockup { max-width: 13.5rem; }
-  .desktop-nav { gap: 1rem; }
+  .site-header .logo-lockup { max-width: 11.5rem; }
+  .desktop-nav { gap: 0.7rem; min-width: 0; }
+  .desktop-nav a,
+  .nav-dropdown-toggle { font-size: 0.88rem; }
+  .desktop-actions { gap: 0.4rem; }
+  .desktop-actions .btn { padding-inline: 12px; }
+  .header-language select { max-width: 7.8rem; padding-inline: 10px; }
 }
 
 .hero {
